@@ -8,6 +8,8 @@
 
 The authoritative published inventory is the [approval registry](publications.json) plus the individual pack manifests; the [live Visual Atlas](https://superior-mi-labs.github.io/Superior-MI-Icon-Atlas/) derives its catalog from them. Do not maintain a competing hardcoded inventory here.
 
+Production releases use reviewed pull requests and the qualified Pages workflow; `publish-to-github.sh` is retired and refuses direct publication. The retention job records the exact catalog SHA-256. After Pages deployment, a read-only verification job fetches the official HTTPS catalog, requires byte-for-byte agreement with that digest, and validates representative content-addressed archive bytes. It retries bounded transient failures; a verification failure makes the workflow fail even if the Pages deployment API succeeded. It does not automatically roll back the website. The sample is not an exhaustive hosted archive audit. For a manual repeat check, run `python3 -m tools.verify_deployed --expected-sha256 SHA_FROM_RETENTION_LOG` from the repository root (optional repeated `--sample-pack COLLECTION_SLUG` overrides the bounded sample).
+
 The browser contains independently searchable icons, reusable composition layers, states, full-sheet previews and animations. The historic 2,073-icon archive is searchable and flagged for art/rights review, but is intentionally excluded from unfiltered homepage recommendations.
 
 See the [catalog coverage and metadata audit](docs/PUBLIC-CATALOG-COVERAGE-AUDIT.md) for details about published source coverage, the Wolfcat category-label pass, archival assets, tutorial packs and production files that are not standalone public assets.

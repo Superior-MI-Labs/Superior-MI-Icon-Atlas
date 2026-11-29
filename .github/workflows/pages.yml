@@ -17,11 +17,14 @@ concurrency:
   # PR qualification must not cancel an in-progress main-site deployment.
   # New commits to the same PR still supersede older runs to conserve minutes.
   group: github-pages-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.collection != '' && format('collection-{0}', inputs.collection) || 'full' }}
-  cancel-in-progress: true
+  # Never interrupt a running main retention/deploy transaction. GitHub may
+  # still supersede queued runs; only PR runs may cancel an active run.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   qualify-collection:
     if: github.event_name == 'workflow_dispatch' && inputs.collection != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Install collection QA dependencies
@@ -42,6 +45,7 @@ jobs:
   build:
     if: github.event_name != 'workflow_dispatch' || inputs.collection == ''
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Install image validation dependencies
@@ -86,6 +90,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.collection == '')
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      catalog_sha256: ${{ steps.catalog.outputs.sha256 }}
     permissions:
       contents: write
     steps:
@@ -96,6 +103,15 @@ jobs:
           path: site/
       - name: Append qualified archives to durable history
         run: bash tools/publish_retained.sh site
+      - name: Record exact retained catalog SHA-256
+        id: catalog
+        shell: bash
+        run: |
+          digest="$(sha256sum site/public-catalog.json)"
+          digest="${digest%% *}"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+          echo "Qualified catalog SHA-256: $digest"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -107,9 +123,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: retain
+    timeout-minutes: 20
     permissions:
       pages: write
       id-token: write
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    # A successful Pages API response is not proof of exact public bytes.
+    # Read-only, separate from the privileged deployment job.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.collection == '')
+    needs: [retain, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify exact hosted catalog and representative immutable archives
+        env:
+          EXPECTED_CATALOG_SHA256: ${{ needs.retain.outputs.catalog_sha256 }}
+        run: python3 -m tools.verify_deployed --expected-sha256 "$EXPECTED_CATALOG_SHA256"
