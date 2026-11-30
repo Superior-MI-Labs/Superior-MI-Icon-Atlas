@@ -1,0 +1,18 @@
+"use strict";
+const assert=require('node:assert/strict');
+const Picker=require('../web/slot-picker.js');
+const Search=require('../web/public-search.js');
+const slot={options:['health','mana','focus']};
+const assets=new Map([['health',{id:'health',name:'Health fill'}],['mana',{id:'mana',name:'Mana fill',tags:['magic']}],['focus',{id:'focus',name:'Focus fill'}],['extra',{id:'extra',name:'Mana extra'}]]);
+const get=id=>assets.get(id);
+const query=(text,selected='health')=>Picker.options(slot,selected,text,get,Search.score);
+assert.deepEqual(query('').rows.map(x=>x.id),slot.options);
+assert.equal(query('mana').matches,1);
+assert.deepEqual(query('mana').rows.map(x=>x.id),['mana','health']);
+assert.deepEqual(query('magic').rows.map(x=>x.id),['mana','health']);
+assert.deepEqual(query('unknown').rows.map(x=>x.id),['health']);
+assert.equal(query('unknown').matches,0);
+assert.deepEqual(query('mana','mana').rows.map(x=>x.id),['mana']);
+assert.ok(!query('mana').rows.some(x=>x.id==='extra'));
+assert.deepEqual(slot.options,['health','mana','focus']);
+console.log('Slot picker search stays inside authored choices and retains explicit selection: PASS');
