@@ -330,10 +330,11 @@
       sel.onchange=()=>apply(sel.value);slider.oninput=()=>apply(keys[Number(slider.value)]);
       lab.append(sel,slider,readout);area.append(lab);
     }
-    if(a.kind==='composition'&&a.presets){const lab=document.createElement('label');lab.textContent='Preset';const sel=document.createElement('select');sel.add(new Option('Default',''));for(const name of Object.keys(a.presets))sel.add(new Option(name,name));sel.value=preset||'';sel.onchange=()=>{preset=sel.value||null;controls={};clock=0;controlsFor(a)};lab.append(sel);area.append(lab);}
-    if(a.kind==='composition'&&a.slots){const selected=Slots.resolve(a,preset,slotChoices).slots;for(const [slotName,slot] of Object.entries(a.slots)){
-      const lab=document.createElement('label');lab.textContent=slot.label||slotName;const sel=document.createElement('select');for(const id of slot.options)sel.add(new Option(context(a.pack)?.assets.get(id)?.name||id,id));sel.value=selected[slotName];sel.onchange=()=>{slotChoices[slotName]=sel.value};lab.append(sel);area.append(lab);
-    }}
+    if(a.kind==='composition'&&a.presets){const lab=document.createElement('label');lab.textContent='Preset';const sel=document.createElement('select');sel.dataset.preset='';sel.add(new Option('Default',''));for(const name of Object.keys(a.presets))sel.add(new Option(name,name));sel.value=preset||'';sel.onchange=()=>{preset=sel.value||null;slotChoices={};controls={};clock=0;controlsFor(a)};lab.append(sel);area.append(lab);}
+    if(a.kind==='composition'&&a.slots){
+      const picker=VisualAtlasSlotPicker.create({asset:a,preset,overrides:slotChoices,getAsset:id=>context(a.pack)?.assets.get(id),onChange:(key,id)=>{slotChoices[key]=id;}});
+      if(picker)area.append(picker);
+    }
     const defaultValues=Inputs.reconcile(a,controls,Slots.resolve(a,preset).inputs);
     for(const [key,def] of Object.entries(a.inputs||{})){
       const lab=document.createElement('label');lab.textContent=key;let elem;
