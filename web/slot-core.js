@@ -120,6 +120,17 @@
    const inputs={...Object.fromEntries(Object.entries(asset.inputs||{}).map(([k,d])=>[k,d.default])),...(preset.inputs||{})};
    return {preset:name,slots:selection,inputs};
  }
+ // A nested layer can express an authored preset, not arbitrary slot overrides.
+ // Resolve exact slot selections to an existing preset, or fail explicitly.
+ function layerPreset(asset,presetName=null,overrides={}){
+   const wanted=resolve(asset,presetName,overrides),keys=Object.keys(wanted.slots);
+   const names=[wanted.preset,...Object.keys(asset.presets||{})];
+   for(const name of new Set(names)){
+     const candidate=resolve(asset,name);
+     if(keys.every(key=>candidate.slots[key]===wanted.slots[key]))return candidate.preset;
+   }
+   throw Error('This slot combination has no authored preset. Select a matching preset before adding a configured layer.');
+ }
  function refs(asset){return [...(asset.kind==='sequence'?(asset.frames||[]).map(f=>f.asset):asset.kind==='state_set'?Object.values(asset.states||{}):asset.kind==='composition'?[...(asset.layers||[]).filter(l=>l.asset).map(l=>l.asset),...Object.values(asset.slots||{}).flatMap(s=>s.options||[])]:[]),...spatialRefs(asset)];}
- return Object.freeze({validate,resolve,refs,accepts,spatialErrors,spatialRefs});
+ return Object.freeze({validate,resolve,layerPreset,refs,accepts,spatialErrors,spatialRefs});
 });
