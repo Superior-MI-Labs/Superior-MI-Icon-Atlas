@@ -563,6 +563,15 @@ def check_authored_discovery(browser, url):
         panel.locator("summary").first.click()
         expect(panel).to_contain_text("Current public catalog")
         expect(panel).to_contain_text("Declared requirements matched")
+        # Match navigation is explicit and never activates the offered capability.
+        match = panel.locator("details").filter(has=panel.locator("[data-discovery-preview]")).last
+        match.locator("summary").first.click()
+        preview = match.locator("[data-discovery-preview]").first
+        target_id = preview.get_attribute("data-discovery-preview")
+        assert target_id and target_id != asset_id
+        preview.click()
+        expect(page.locator("#preview-details")).to_contain_text(target_id, timeout=30000)
+        expect(page.locator("#layer-list .layer-entry")).to_have_count(0)
         # A repacked private ZIP with unchanged IDs must not inherit the public
         # identity. Its bytes differ even though all art and definitions agree.
         with TemporaryDirectory() as temp:
@@ -583,6 +592,17 @@ def check_authored_discovery(browser, url):
             expect(panel).to_contain_text("This exact imported ZIP only")
             expect(panel).to_contain_text("Declared requirements matched")
             expect(panel).not_to_contain_text("Current public catalog")
+            match = panel.locator("details").filter(has=panel.locator("[data-discovery-preview]")).last
+            match.locator("summary").first.click()
+            preview = match.locator("[data-discovery-preview]").first
+            target_id = preview.get_attribute("data-discovery-preview")
+            requests = []
+            page.on("request", lambda request: requests.append(request.url))
+            preview.click()
+            expect(page.locator("#preview-details")).to_contain_text(target_id)
+            expect(page.locator("#bag-count")).to_have_text("1 ZIP")
+            expect(page.locator("#layer-list .layer-entry")).to_have_count(0)
+            assert not any(u.endswith(".zip") for u in requests), requests
         assert not errors, errors
     finally:
         context.close()
