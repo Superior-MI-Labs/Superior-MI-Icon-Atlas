@@ -564,7 +564,7 @@ def check_authored_discovery(browser, url):
         expect(panel).to_contain_text("Current public catalog")
         expect(panel).to_contain_text("Declared requirements matched")
         # Match navigation is explicit and never activates the offered capability.
-        match = panel.locator("details").filter(has=panel.locator("[data-discovery-preview]")).last
+        match = panel.locator("details").filter(has=page.locator("[data-discovery-preview]")).last
         match.locator("summary").first.click()
         preview = match.locator("[data-discovery-preview]").first
         target_id = preview.get_attribute("data-discovery-preview")
@@ -592,7 +592,7 @@ def check_authored_discovery(browser, url):
             expect(panel).to_contain_text("This exact imported ZIP only")
             expect(panel).to_contain_text("Declared requirements matched")
             expect(panel).not_to_contain_text("Current public catalog")
-            match = panel.locator("details").filter(has=panel.locator("[data-discovery-preview]")).last
+            match = panel.locator("details").filter(has=page.locator("[data-discovery-preview]")).last
             match.locator("summary").first.click()
             preview = match.locator("[data-discovery-preview]").first
             target_id = preview.get_attribute("data-discovery-preview")
