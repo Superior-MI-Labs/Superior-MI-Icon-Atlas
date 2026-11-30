@@ -297,6 +297,7 @@
     const source=document.createElement('span');source.textContent=collections.get(a.pack)?.name||a.pack;
     meta.append(label,source);body.append(kind,name,meta);node.append(art,body);
     node.onclick=()=>openDetail(a);
+    wireAssetDrag(node,()=>a);
     if(cardObserver)cardObserver.observe(node);
     else paintCard(canvas,a).catch(()=>art.textContent='Preview unavailable');
     if(!demos.length)return node;
@@ -616,16 +617,50 @@
     })().catch(error=>{builderLoading=null;throw error;});
     return builderLoading;
   }
-  async function openBuilder(entry=null){
+  const assetDragType='application/x-smi-atlas-asset';
+  let activeAssetDrag=null;
+  function builderAsset(entry){
+    const ref=entry&&!entry.legacy&&entry.discovery!=='hidden'&&discoveryRef('asset',entry.id,entry.pack);
+    if(!ref)return null;
+    return {filename:collections.get(entry.pack).zip.split('/').at(-1),id:entry.id,archive_sha256:ref.archive_sha256};
+  }
+  function wireAssetDrag(element,entryFor){
+    element.draggable=true;
+    element.addEventListener('dragstart',e=>{
+      const entry=entryFor(),asset=builderAsset(entry);
+      if(!asset||!e.dataTransfer){e.preventDefault();return;}
+      activeAssetDrag={entry,asset};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData(assetDragType,JSON.stringify(asset));
+      $('composition-drop').classList.add('drag-ready');
+    });
+    element.addEventListener('dragend',clearAssetDrag);
+  }
+  function clearAssetDrag(){
+    activeAssetDrag=null;$('composition-drop').classList.remove('drag-ready','drag-over');
+  }
+  function wireCompositionDrop(){
+    const target=$('composition-drop');
+    const allowed=e=>activeAssetDrag&&Array.from(e.dataTransfer?.types||[]).includes(assetDragType);
+    target.addEventListener('dragover',e=>{if(allowed(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';target.classList.add('drag-over');}});
+    target.addEventListener('dragleave',()=>target.classList.remove('drag-over'));
+    target.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(!allowed(e)){clearAssetDrag();return;}
+      const {entry,asset}=activeAssetDrag;
+      const matches=e.dataTransfer.getData(assetDragType)===JSON.stringify(asset);
+      clearAssetDrag();
+      if(matches)openBuilder(entry,true);
+    });
+  }
+  async function openBuilder(entry=null,compose=false){
     setDock('builder');
     const status=$('builder-dock-status');status.textContent=builderSession?'':'Loading private workspace…';
     try{
       const session=await ensureBuilder();status.textContent='';
       if(entry){
-        const pack=collections.get(entry.pack),ref=discoveryRef('asset',entry.id,entry.pack);
-        if(!ref||entry.legacy||entry.discovery==='hidden')throw Error('Asset is not available in the published Builder');
-        status.textContent='Opening verified collection…';
-        await session.openAsset({filename:pack.zip.split('/').at(-1),id:entry.id,archive_sha256:ref.archive_sha256});
+        const asset=builderAsset(entry);
+        if(!asset)throw Error('Asset is not available in the published Builder');
+        status.textContent=compose?'Adding verified asset to composition…':'Opening verified collection…';
+        if(compose)await session.addAsset(asset);else await session.openAsset(asset);
         status.textContent='';
       }
     }catch(error){status.textContent='Builder: '+error.message;}
@@ -658,6 +693,8 @@
     $('builder-close').onclick=()=>setDock(null,true);
     $('builder-maximize').onclick=()=>setDockMaximized(!$('detail').classList.contains('dock-maximized'));
     $('send-builder').onclick=()=>{if(current)openBuilder(current);};
+    $('add-builder-layer').onclick=()=>{if(current)openBuilder(current,true);};
+    wireAssetDrag($('add-builder-layer'),()=>current);wireCompositionDrop();
     const resize=$('relationship-resize');let resizeDrag=null,toolSize=640;
     const setSize=value=>{
       toolSize=Math.max(360,Math.min(1000,Math.round(value)));
@@ -733,12 +770,12 @@
     const token=++activePreview;current=null;clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
     lastDetailSignature=null;$('play').textContent='Pause';$('time-value').textContent='0.0s';
     const canvas=$('detail-canvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.dataset.interactive='false';
-    $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;$('send-builder').disabled=true;
+    $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;$('send-builder').disabled=true;$('add-builder-layer').disabled=true;
     for(const id of ['download-png','download-asset','copy-id','copy-link'])$(id).disabled=true;
     $('detail-title').textContent=a.name;$('detail-type').textContent=a.kind.replace('_',' ').toUpperCase();$('detail-id').textContent=a.id;
     $('detail-pack').textContent=collections.get(a.pack)?.name||a.pack;
     $('download-pack').hidden=Boolean(a.legacy);
-    $('open-builder').hidden=Boolean(a.legacy);$('send-builder').hidden=Boolean(a.legacy||a.discovery==='hidden');
+    $('open-builder').hidden=Boolean(a.legacy);$('send-builder').hidden=Boolean(a.legacy||a.discovery==='hidden');$('add-builder-layer').hidden=$('send-builder').hidden;
     if(!a.legacy){$('download-pack').href=collections.get(a.pack).zip;
       $('open-builder').href=builderURL(collections.get(a.pack),a.id);}
     $('detail-meta').textContent=[a.category,facetLabel('style',a.style||''),a.license,
@@ -777,7 +814,7 @@
       current=a;controlsFor(assetFor(a));relatedAssets(a);$('detail-canvas').dataset.interactive=String(Interactions.canPoint(assetFor(a)));if(!$('detail').open)$('detail').show();
       if(!$('relationship-dialog').hidden){syncGraph(a,fromGraph);if(fromGraph&&(graphCompact.matches||$('detail').classList.contains('dock-maximized')))setGraphOpen(false,true);}
       else if(fromGraph)syncGraph(a,true);
-      $('send-builder').disabled=!discoveryRef('asset',a.id,a.pack)||a.legacy||a.discovery==='hidden';
+      $('send-builder').disabled=!builderAsset(a);$('add-builder-layer').disabled=$('send-builder').disabled;
       for(const id of ['download-asset','copy-id','copy-link'])$(id).disabled=false;
       const url=new URL(location.href);url.searchParams.set('asset',a.id);
       history.replaceState(null,'',url);
