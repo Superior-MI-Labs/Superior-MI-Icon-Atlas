@@ -256,9 +256,31 @@
       const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
       const index=Collections.createDiscoveryIndex(data,{catalog_sha256:digest});
       const packs=new Map(data.packs.map(p=>[p.id,p]));
-      publicDiscoveryEntries=new Map(data.assets.filter(a=>!a.legacy&&a.discovery!=='hidden'&&packs.get(a.pack)?.zip).map(a=>[a.id,{entry:a,digest:packs.get(a.pack).archive_sha256}]));
+      publicDiscoveryEntries=new Map(data.assets.filter(a=>!a.legacy&&a.discovery!=='hidden'&&packs.get(a.pack)?.zip).map(a=>[a.id,{entry:a,digest:packs.get(a.pack).archive_sha256,filename:packs.get(a.pack).zip.split('/').at(-1)}]));
       publicDiscovery=index;
     }catch(error){publicDiscovery=null;publicDiscoveryEntries.clear();}
+  }
+  // A semantic match is evidence, not permission to substitute a render slot.
+  // Choose only an exact asset or an explicitly labelled concept representative.
+  function discoveryPreviewTarget(ref,bag,isPublic){
+    if(!ref?.archive_sha256)return null;
+    const matches=a=>a&&a.discovery!=='hidden'&&!a.legacy&&
+      (ref.kind==='asset'?a.id===ref.id:ref.kind==='concept'&&a.concept_id===ref.id);
+    if(isPublic){
+      const candidates=[...publicDiscoveryEntries.values()].filter(x=>x.digest===ref.archive_sha256&&matches(x.entry));
+      const target=candidates.sort((a,b)=>a.entry.id<b.entry.id?-1:a.entry.id>b.entry.id?1:0)[0];
+      return target?{entry:target.entry,identity:{filename:target.filename,id:target.entry.id,archive_sha256:target.digest}}:null;
+    }
+    if(bag.discovery?.digest!==ref.archive_sha256)return null;
+    const target=bag.assetIds.map(id=>library.get(id)).filter(matches).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)[0];
+    return target?{entry:target,bagId:bag.id}:null;
+  }
+  async function openDiscoveryPreview(target){
+    if(target.identity){await acceptPublished(target.identity);return;}
+    const bag=bags.get(target.bagId);
+    if(!bag?.assetIds.includes(target.entry.id))throw Error('The original local collection is no longer available.');
+    openBag(bag.id);selectAsset(target.entry.id);refreshList();renderControlPanel();
+    setStatus('Previewing '+target.entry.id+' in the original local collection.');
   }
   function renderDiscovery(a){
     const panel=$('builder-discovery'),body=$('builder-discovery-results');panel.hidden=true;body.replaceChildren();
@@ -281,6 +303,15 @@
           const other=direction==='subject'?m.offer:m.subject;
           const item=el('details');item.append(el('summary',m.role+' · '+other.id+(other.offer_id?' · '+other.offer_id:'')));
           item.append(el('p','Exact archive: '+other.archive_sha256));
+          if(status==='compatible'){
+            const target=discoveryPreviewTarget(other,bag,isPublic);
+            if(target){
+              const preview=el('button',(other.kind==='concept'?'Preview representative: ':'Preview asset: ')+metaName(target.entry));
+              preview.type='button';preview.className='compact';preview.dataset.discoveryPreview=target.entry.id;
+              preview.onclick=async()=>{preview.disabled=true;try{await openDiscoveryPreview(target);}catch(error){setStatus(error.message,true);}finally{preview.disabled=false;}};
+              item.append(preview);
+            }
+          }
           for(const row of m.evidence)item.append(el('p',row.requirement.scope+' · '+row.requirement.key+' · '+row.status+(row.evidence?' · '+row.evidence.source.path:'')));
           section.append(item);
         }
