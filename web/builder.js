@@ -694,6 +694,14 @@
       gamepadHeld[command]=Boolean(pressed[command]);
     }
   }
+  function addCompositionLayer(id){
+    if(!id||!library.has(id))throw Error('Select an asset first.');
+    const [w,h]=sizeFor(id);
+    scene.layers.push({asset:id,x:0,y:0,enabled:true,values:{},tracks:[],w:Math.min(w,2048),h:Math.min(h,2048),opacity:1});
+    scene.selectedLayer=scene.layers.length-1;ui.isScene=true;
+    $('layer-list').closest('details').open=true;
+    layerInputs();refreshTimeline();renderControlPanel();
+  }
   function layerInputs(){
     const container=$('layer-list');container.replaceChildren();
     if(!scene.layers.length){const msg=document.createElement('p');msg.className='helper';msg.textContent='No layers yet. Select an asset and click Add selected asset as layer.';container.append(msg);}
@@ -912,7 +920,7 @@
       }
     });
     canvas.addEventListener('blur',e=>{if(driveActive&&e.relatedTarget!==$('test-drive')&&e.relatedTarget!==$('test-drive-profile'))stopDrive();});
-    $('add-layer').addEventListener('click',()=>{if(!ui.selected){setStatus('Select an asset first.',true);return;}scene.layers.push({asset:ui.selected,x:0,y:0,enabled:true,values:{},tracks:[],w:Math.min(sizeFor(ui.selected)[0],2048),h:Math.min(sizeFor(ui.selected)[1],2048),opacity:1});scene.selectedLayer=scene.layers.length-1;ui.isScene=true;layerInputs();refreshTimeline();renderControlPanel();});
+    $('add-layer').addEventListener('click',()=>{try{addCompositionLayer(ui.selected);}catch(error){setStatus(error.message,true);}});
     $('play').addEventListener('click',()=>{ui.playing=!ui.playing;$('play').textContent=ui.playing?'Pause':'Play';});
     $('step').addEventListener('click',()=>{ui.clock+=1000/12;ui.playing=false;$('play').textContent='Play';});
     $('speed').addEventListener('change',()=>{ui.speed=Number($('speed').value)||1;});
@@ -932,7 +940,7 @@
   wire();renderBag();refreshList();renderControlPanel();layerInputs();refreshTimeline();scheduleFrame();const restored=restoreBag();
   // One allowlisted entrypoint for manual selection and public deep links.
   let publicPacks=[],publicQueue=Promise.resolve();
-  function openPublished(requested,desired=null,expectedDigest=null){
+  function openPublished(requested,desired=null,expectedDigest=null,compose=false){
     const job=publicQueue.then(async()=>{
       const pack=/^[a-z0-9-]+\.zip$/.test(requested)&&publicPacks.find(p=>p.zip==='demo/'+requested);
       if(!pack||expectedDigest&&pack.archive_sha256!==expectedDigest)throw Error('Unknown, outdated or unpublished collection');
@@ -945,7 +953,8 @@
         if(!bag.assetIds.includes(desired))throw Error('Asset not found in approved collection');
         selectAsset(desired);refreshList();renderControlPanel();
       }
-      setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
+      if(compose){addCompositionLayer(desired);setStatus('Added '+desired+' to the composition. All files stay local to your browser.');}
+      else setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
     });
     publicQueue=job.catch(()=>{});return job;
   }
@@ -967,13 +976,15 @@
       return true;
     }catch(e){setStatus('Could not load published collections: '+e.message,true);return false;}
   })();
+  async function acceptPublished({filename,id,archive_sha256},compose=false){
+    if(typeof id!=='string'||!id||!/^[a-f0-9]{64}$/.test(archive_sha256||''))throw Error('Exact published asset identity required');
+    if(!await ready)throw Error('Published collections unavailable');
+    await restored;await openPublished(filename,id,archive_sha256,compose);
+  }
   const api=Object.freeze({
     setVisible,
-    async openAsset({filename,id,archive_sha256}){
-      if(typeof id!=='string'||!id||!/^[a-f0-9]{64}$/.test(archive_sha256||''))throw Error('Exact published asset identity required');
-      if(!await ready)throw Error('Published collections unavailable');
-      await restored;await openPublished(filename,id,archive_sha256);
-    }
+    openAsset:asset=>acceptPublished(asset),
+    addAsset:asset=>acceptPublished(asset,true)
   });
   mounted.set(root,api);return api;
   }
