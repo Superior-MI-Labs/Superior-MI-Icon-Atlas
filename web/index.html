@@ -70,24 +70,26 @@
 </main>
 <footer>Legacy icons are archive candidates and require rights review. Published assets carry their own licenses. <a href="builder.html">Import a ZIP privately</a> · <a href="ai-guide.html">AI authoring guide</a> · <a href="https://github.com/Superior-MI-Labs/Superior-MI-Icon-Atlas">Source repository</a></footer>
 </div>
-<dialog id="detail" class="asset-detail" aria-labelledby="detail-title"><div class="detail-head"><div><p class="eyebrow" id="detail-type">VISUAL ASSET</p><h2 id="detail-title">Asset preview</h2><p class="muted" id="detail-pack"></p></div><button type="button" id="close" aria-label="Close preview">✕</button></div>
+<dialog id="detail" class="asset-detail" aria-label="Asset workspace"><section id="detail-inspector" aria-labelledby="detail-title"><div class="detail-head"><div><p class="eyebrow" id="detail-type">VISUAL ASSET</p><h2 id="detail-title">Asset preview</h2><p class="muted" id="detail-pack"></p></div><button type="button" id="close" aria-label="Close preview">✕</button></div>
 <div class="asset-detail-body"><div><div class="detail-stage checker"><canvas id="detail-canvas" width="460" height="260" aria-label="Live manifest-driven asset preview"></canvas></div>
 <div class="preview-actions"><button type="button" id="play">Pause</button><button type="button" id="step">Step</button><span id="time-value" class="muted"></span></div><div id="controls" class="asset-controls"></div></div>
 <div class="asset-information"><span class="fieldlabel">Asset ID</span><code id="detail-id"></code><div id="detail-meta" class="asset-meta"></div>
 <dl id="detail-classification" aria-label="Asset classification"></dl>
 <div id="detail-tags" class="detail-tags" aria-label="Searchable keywords"></div>
 <div id="detail-showcases" class="detail-showcases" aria-label="Interactive demonstrations" hidden></div>
-<button type="button" class="primary" id="relationship-open" hidden>Explore relationship web</button><details id="detail-components" hidden><summary>Inspect dependencies and related assets</summary><div id="detail-related" class="detail-showcases"></div></details>
+<details id="detail-components" hidden><summary>Inspect dependencies and related assets</summary><div id="detail-related" class="detail-showcases"></div></details>
 <div class="detail-utilities"><button type="button" id="copy-id">Copy ID</button><button type="button" id="copy-link">Copy link</button></div>
 <label class="tint-control" id="tint-options" hidden><input id="tint-enabled" type="checkbox"> Recolor icon <input id="tint-color" type="color" value="#4b9cff" aria-label="Tint color"></label>
 <h3>Download</h3>
 <button id="download-png" type="button" class="primary" disabled>PNG (current frame)</button><button id="download-asset" type="button">This asset ZIP</button><a id="download-pack" href="#" download>Full collection ZIP</a>
 <a id="open-builder" href="builder.html">Open in full builder</a><p class="muted">An asset ZIP includes its manifest dependencies, required texture sheets and source license notices.</p></div></div>
-</dialog>
-<dialog id="relationship-dialog" class="relationship-dialog" aria-labelledby="relationship-title">
-<div class="relationship-heading"><div><p class="eyebrow">ATLAS RELATIONSHIP EXPLORER</p><h2 id="relationship-title">Relationship explorer</h2></div><button id="relationship-close" type="button">Close graph</button></div>
+</section>
+<nav id="detail-tools" aria-label="Inspector tools"><button type="button" id="relationship-open" aria-label="Explore relationship web" title="Relationships" aria-expanded="false" aria-controls="relationship-dialog" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 6M6 18l12-6"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="12" r="3"/></svg><span>Relations</span></button></nav>
+<section id="relationship-dialog" class="relationship-dialog" aria-labelledby="relationship-title" hidden>
+<div id="relationship-resize" role="separator" aria-label="Resize relationship panel" aria-orientation="vertical" aria-valuemin="360" aria-valuemax="1000" aria-valuenow="640" tabindex="0"></div>
+<div class="relationship-heading"><div><p class="eyebrow">ATLAS RELATIONSHIP EXPLORER</p><h2 id="relationship-title">Relationship explorer</h2></div><div class="relationship-window-actions"><button id="relationship-maximize" type="button" aria-pressed="false">Maximize</button><button id="relationship-close" type="button" aria-label="Collapse relationship panel">Collapse ›</button></div></div>
 <div class="relationship-toolbar"><button id="relationship-back" type="button">Back</button><button id="relationship-forward" type="button">Forward</button><label>Depth <select id="relationship-depth"><option value="1">Direct</option><option value="2">Two hops</option></select></label><button id="relationship-zoom-in" type="button" aria-label="Zoom in">+</button><button id="relationship-zoom-out" type="button" aria-label="Zoom out">−</button><button id="relationship-reset" type="button">Fit view</button></div>
 <div id="relationship-filters" class="relationship-filters" aria-label="Relationship types"></div>
 <p class="muted" id="relationship-status" role="status"></p><div class="relationship-layout"><div><svg id="relationship-svg" viewBox="0 0 1000 700" aria-label="Interactive relationship graph"></svg><p class="muted">Select a node to explore its neighborhood. Drag empty space to pan; use zoom controls or the wheel. Dashed links are suggestions or incomplete/contradicted evidence.</p><details><summary>Accessible node list</summary><div id="relationship-nodes" class="relationship-node-list"></div></details></div><aside id="relationship-evidence" aria-label="Focused node and relationship evidence"></aside></div>
 <p class="muted">Metadata navigation only. No actions, attachments, archive downloads or host behavior are authorized by graph links.</p>
-</dialog><div class="notice" id="notice" hidden aria-live="polite"></div></body></html>
+</section></dialog><div class="notice" id="notice" hidden aria-live="polite"></div></body></html>
