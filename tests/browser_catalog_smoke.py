@@ -651,6 +651,47 @@ def check_shared_slot_picker(browser, url):
     print("Shared slot picker: Inspector/Builder parity, filtering and explicit selection PASS")
 
 
+def check_composition_template(browser, url):
+    """Configured nested layers survive the existing portable ZIP round trip."""
+    meter = "smi.hud.royalforge02.widget.resource-meter"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(url + "builder.html?example=royal-forge-hud-resources.zip&asset=" + meter,
+                  wait_until="domcontentloaded")
+        expect(page.locator("#input-controls [data-preset]")).to_be_visible(timeout=30000)
+        page.locator("#input-controls [data-preset]").select_option("Royal Mana")
+        page.get_by_text("Advanced: assemble custom layers", exact=True).click()
+        page.locator("#add-layer").click()
+        expect(page.locator("#layer-list [data-layer-preset]")).to_have_value("Royal Mana")
+        page.locator("#layer-list [data-layer-preset]").select_option("Runic Mana")
+        page.locator("#composition-name").fill("Reusable meter")
+        with page.expect_download() as saved:
+            page.locator("#export").click()
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "template.zip"
+            saved.value.save_as(str(path))
+            with ZipFile(path) as archive:
+                manifest = json.loads(archive.read("manifest.json"))
+                root = next(a for a in manifest["assets"] if a["id"] == "smi.user.reusable-meter.composition")
+                assert root["layers"][0]["asset"] == meter
+                assert root["layers"][0]["preset"] == "Runic Mana"
+            page.goto(url + "builder.html", wait_until="domcontentloaded")
+            page.locator("#upload").set_input_files(str(path))
+            page.get_by_text("Advanced: assemble custom layers", exact=True).click()
+            expect(page.locator("#edit-composition-copy")).to_be_enabled(timeout=30000)
+            page.locator("#edit-composition-copy").click()
+            expect(page.locator("#composition-name")).to_have_value("Reusable meter copy")
+            expect(page.locator("#layer-list [data-layer-preset]")).to_have_value("Runic Mana")
+            expect(page.locator("#preview-name")).to_have_text("Composition")
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Configured composition export/import and editable copy PASS")
+
+
 def check_docked_builder(browser, url):
     """The same Builder controller survives switching tools and inspector assets."""
     fern = "smi.world.fantasy.woodland.seasonal-fern-20261125a"
@@ -804,6 +845,7 @@ def main():
                 check_capability_discovery(browser, url)
                 check_authored_discovery(browser, url)
                 check_shared_slot_picker(browser, url)
+                check_composition_template(browser, url)
                 check_relationship_explorer(browser, url)
                 check_docked_builder(browser, url)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
