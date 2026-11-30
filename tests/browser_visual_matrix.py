@@ -231,7 +231,7 @@ def main():
                 page.goto('http://localhost/atlas/builder.html', wait_until='domcontentloaded')
                 for css in ('styles.css','builder.css'):page.add_style_tag(content=(builder_root/css).read_text())
                 archive_bytes=archive.read_bytes()
-                payload={'registry':{'packs':[{'id':case['id'],'name':case['preview_name'],'zip':'demo/'+case['pack'],'archive_sha256':hashlib.sha256(archive_bytes).hexdigest()}]},'zip':base64.b64encode(archive_bytes).decode()}
+                payload={'registry':{'schema':'smi-public-catalog/1','assets':[],'concepts':[],'packs':[{'id':case['id'],'name':case['preview_name'],'zip':'demo/'+case['pack'],'archive_sha256':hashlib.sha256(archive_bytes).hexdigest()}]},'zip':base64.b64encode(archive_bytes).decode()}
                 page.evaluate('''(data)=>{
                   window.ICON_ATLAS_DATA={version:'visual-QA',sheets:[],icons:[]};
                   window.fetch=async url=>{
