@@ -1,7 +1,10 @@
 "use strict";
 /* Superior MI Visual Atlas builder R0. Browser-local: no upload, no server-side state. */
 (() => {
-  const $ = id => document.getElementById(id);
+  const mounted=new WeakMap();
+  function mount(root=document,{catalog=null,initialVisible=true,deepLink=root===document}={}){
+  if(mounted.has(root))return mounted.get(root);
+  const $ = id => root.getElementById(id);
   const Timeline = window.VisualAtlasTimeline, VisualCore = window.VisualAtlasVisualCore;
   if(!VisualCore)throw Error('Missing visual-core.js');
   const Collections = window.VisualAtlasCollections, BagStore = window.VisualAtlasBagStore, Interactions = window.VisualAtlasInteraction, Slots = window.VisualAtlasSlots, Inputs = window.VisualAtlasInputs, Search = window.VisualAtlasSearch, Stats = window.VisualAtlasStats;
@@ -12,7 +15,7 @@
   if(!Inputs)throw Error('Missing input-core.js');
   if(!Search)throw Error('Missing public-search.js');
   if(!Timeline)throw Error('Missing timeline-core.js');
-  if (!window.JSZip) { $('builder-status').textContent = 'Local ZIP library missing: vendor/jszip.min.js'; return; }
+  if (!window.JSZip) throw Error('Local ZIP library missing: vendor/jszip.min.js');
   const library = new Map(); // unique asset ID -> authored/legacy asset
   const textures = new Map(); // namespaced texture ID -> {path, blob?, image?}
   const imports = new Set();
@@ -726,14 +729,21 @@
     }catch(e){setStatus(e.message,true);}finally{ctx.restore();}
   }
   async function renderFrame(){await renderAt($('stage'),ui.clock,false);}
-  let rendering=false;
+  let rendering=false,visible=initialVisible,frameId=0;
+  function scheduleFrame(){if(visible&&!frameId&&!rendering)frameId=requestAnimationFrame(tick);}
   async function tick(now){
-    if(ui.last&&ui.playing)ui.clock+=(now-ui.last)*ui.speed;
-    ui.last=now;
-    updatePlayhead();
-    pollGamepad();
-    if(!rendering){rendering=true;try{await renderFrame()}finally{rendering=false;}}
-    requestAnimationFrame(tick);
+    frameId=0;if(!visible)return;
+    rendering=true;
+    try{
+      if(ui.last&&ui.playing)ui.clock+=(now-ui.last)*ui.speed;
+      ui.last=now;updatePlayhead();pollGamepad();await renderFrame();
+    }finally{rendering=false;scheduleFrame();}
+  }
+  function setVisible(next){
+    if(visible===Boolean(next))return;
+    visible=Boolean(next);ui.last=0;
+    if(!visible){if(frameId)cancelAnimationFrame(frameId);frameId=0;if(driveActive)stopDrive();}
+    else scheduleFrame();
   }
   function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
   function dependencies(id,closure=new Set()){
@@ -783,7 +793,7 @@
     const time=Timeline.timelineTime(ui.clock,timeline.duration,timeline.playback);
     $('time-display').textContent=(time/1000).toFixed(2)+'s / '+(timeline.duration/1000).toFixed(2)+'s';
     $('playhead').max=timeline.duration;
-    if(document.activeElement!==$('playhead'))$('playhead').value=Math.round(time);
+    if(root.activeElement!==$('playhead'))$('playhead').value=Math.round(time);
   }
   function refreshTimeline(){
     updatePlayhead();const container=$('keyframe-lanes');container.replaceChildren();
@@ -919,32 +929,54 @@
   }
   addOfficialIcons();
   try{$('save-bag').checked=localStorage.getItem(bagPersistenceKey)==='yes';}catch{}
-  wire();renderBag();refreshList();renderControlPanel();layerInputs();refreshTimeline();requestAnimationFrame(tick);const restored=restoreBag();
+  wire();renderBag();refreshList();renderControlPanel();layerInputs();refreshTimeline();scheduleFrame();const restored=restoreBag();
   // One allowlisted entrypoint for manual selection and public deep links.
-  let publicPacks=[];
-  async function openPublished(requested,desired=null){
-    const pack=/^[a-z0-9-]+\.zip$/.test(requested)&&publicPacks.find(p=>p.zip==='demo/'+requested);
-    if(!pack)throw Error('Unknown or unpublished collection');
-    const blob=await VisualAtlasZip.fetchVerifiedArchive(VisualAtlasZip.packLocator(pack),{base:location.href});
-    const file=new File([blob],requested,{type:'application/zip'});
-    const bag=await importZip(file);
-    if(desired){
-      if(!bag.assetIds.includes(desired))throw Error('Asset not found in approved collection');
-      selectAsset(desired);refreshList();renderControlPanel();
-    }
-    setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
-    return bag;
+  let publicPacks=[],publicQueue=Promise.resolve();
+  function openPublished(requested,desired=null,expectedDigest=null){
+    const job=publicQueue.then(async()=>{
+      const pack=/^[a-z0-9-]+\.zip$/.test(requested)&&publicPacks.find(p=>p.zip==='demo/'+requested);
+      if(!pack||expectedDigest&&pack.archive_sha256!==expectedDigest)throw Error('Unknown, outdated or unpublished collection');
+      let bag=desired&&[...bags.values()].find(b=>b.discovery?.digest===pack.archive_sha256&&b.assetIds.includes(desired));
+      if(!bag){
+        const blob=await VisualAtlasZip.fetchVerifiedArchive(VisualAtlasZip.packLocator(pack),{base:location.href});
+        bag=await importZip(new File([blob],requested,{type:'application/zip'}));
+      }else openBag(bag.id);
+      if(desired){
+        if(!bag.assetIds.includes(desired))throw Error('Asset not found in approved collection');
+        selectAsset(desired);refreshList();renderControlPanel();
+      }
+      setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
+    });
+    publicQueue=job.catch(()=>{});return job;
   }
-  (async()=>{
-    const requested=new URLSearchParams(location.search).get('example');
+  const ready=(async()=>{
+    const requested=deepLink?new URLSearchParams(location.search).get('example'):null;
     const select=$('public-example');
     try{
-      const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Published asset catalog unavailable');
-      const bytes=await response.arrayBuffer();const data=JSON.parse(new TextDecoder().decode(bytes));
+      let data,bytes;
+      if(catalog){({data,bytes}=catalog);}
+      else{
+        const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Published asset catalog unavailable');
+        bytes=await response.arrayBuffer();data=JSON.parse(new TextDecoder().decode(bytes));
+      }
+      if(data.schema!=='smi-public-catalog/1')throw Error('Unsupported public catalog');
       await preparePublicDiscovery(data,bytes);renderDiscovery(library.get(ui.selected));
       publicPacks=(data.packs||[]).filter(p=>/^demo\/[a-z0-9-]+\.zip$/.test(p.zip||''));
       for(const pack of publicPacks)select.add(new Option(pack.name||pack.id,pack.zip.split('/').at(-1)));
       if(requested){await restored;await openPublished(requested,new URLSearchParams(location.search).get('asset'));}
-    }catch(e){if(requested)setStatus('Could not open example: '+e.message,true);}
+      return true;
+    }catch(e){setStatus('Could not load published collections: '+e.message,true);return false;}
   })();
+  const api=Object.freeze({
+    setVisible,
+    async openAsset({filename,id,archive_sha256}){
+      if(typeof id!=='string'||!id||!/^[a-f0-9]{64}$/.test(archive_sha256||''))throw Error('Exact published asset identity required');
+      if(!await ready)throw Error('Published collections unavailable');
+      await restored;await openPublished(filename,id,archive_sha256);
+    }
+  });
+  mounted.set(root,api);return api;
+  }
+  window.VisualAtlasBuilder=Object.freeze({mount});
+  if(document.getElementById('tool-main'))mount();
 })();
