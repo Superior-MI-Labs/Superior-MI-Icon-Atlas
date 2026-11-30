@@ -230,3 +230,9 @@
   #relationship-dialog,#builder-panel{padding:12px}
   .relationship-heading{flex-wrap:wrap}
 }
+
+/* Explicit composition actions; dragging is a shortcut, never an inferred attachment. */
+.detail-builder-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.composition-drop{border:1px dashed var(--border);border-radius:8px;padding:12px;margin:12px 0;color:var(--muted);font-size:12px;text-align:center;background:var(--surface)}
+.composition-drop.drag-ready{border-color:var(--accent);color:var(--txt)}
+.composition-drop.drag-over{background:var(--active-bg);border-style:solid}
