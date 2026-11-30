@@ -236,3 +236,11 @@
 .composition-drop{border:1px dashed var(--border);border-radius:8px;padding:12px;margin:12px 0;color:var(--muted);font-size:12px;text-align:center;background:var(--surface)}
 .composition-drop.drag-ready{border-color:var(--accent);color:var(--txt)}
 .composition-drop.drag-over{background:var(--active-bg);border-style:solid}
+
+/* Same compact slot picker in the Inspector and in either Builder surface. */
+.slot-picker{flex:1 1 100%;min-width:0;width:100%;display:grid;gap:7px;padding:10px;border:1px solid var(--border);border-radius:8px}
+.slot-picker>small,.slot-picker-grid small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.slot-picker input[type=search]{max-width:100%;min-width:0;width:100%;min-height:32px}
+.slot-picker-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.slot-picker-grid label,.slot-picker-grid select{min-width:0!important;max-width:100%;width:100%}
+.slot-picker-grid label{display:flex;flex-direction:column;gap:4px}
