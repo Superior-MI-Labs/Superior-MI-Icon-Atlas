@@ -609,6 +609,46 @@ def check_authored_discovery(browser, url):
     print("Authored HUD discovery and private Builder provenance: PASS")
 
 
+def check_shared_slot_picker(browser, url):
+    """Filter authored HUD options, retain selection, then explicitly select."""
+    asset_id = "smi.hud.royalforge02.widget.resource-meter"
+    health = "smi.hud.royalforge02.bar.fill.health"
+    mana = "smi.hud.royalforge02.bar.fill.mana"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        for location, selector in [
+            (url + "?asset=" + asset_id, "#controls"),
+            (url + "builder.html?example=royal-forge-hud-resources.zip&asset=" + asset_id, "#input-controls"),
+        ]:
+            page.goto(location, wait_until="domcontentloaded")
+            group = page.locator(selector)
+            search = group.locator("[data-slot-search]")
+            fill = group.locator('[data-slot-key="fill"]')
+            expect(search).to_be_visible(timeout=30000)
+            group.locator("[data-preset]").select_option("Royal Health")
+            expect(fill).to_have_value(health)
+            search.fill("mana")
+            expect(fill).to_have_value(health)
+            expect(fill.locator("option")).to_have_count(2)
+            fill.select_option(mana)
+            expect(fill).to_have_value(mana)
+            expect(fill.locator("option")).to_have_count(1)
+            search.fill("nonexistent-slot-option")
+            expect(fill).to_have_value(mana)
+            expect(group.locator("[data-slot-search-status]")).to_contain_text("0 of")
+            search.fill("")
+            expect(fill.locator("option")).to_have_count(10)
+            group.locator("[data-preset]").select_option("Royal Health")
+            expect(fill).to_have_value(health)
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Shared slot picker: Inspector/Builder parity, filtering and explicit selection PASS")
+
+
 def check_docked_builder(browser, url):
     """The same Builder controller survives switching tools and inspector assets."""
     fern = "smi.world.fantasy.woodland.seasonal-fern-20261125a"
@@ -761,6 +801,7 @@ def main():
                 print("Desktop:", check(page,args.published_only))
                 check_capability_discovery(browser, url)
                 check_authored_discovery(browser, url)
+                check_shared_slot_picker(browser, url)
                 check_relationship_explorer(browser, url)
                 check_docked_builder(browser, url)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
