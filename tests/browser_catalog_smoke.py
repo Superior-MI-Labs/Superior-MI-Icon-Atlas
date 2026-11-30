@@ -619,7 +619,8 @@ def check_docked_builder(browser, url):
         page.locator("#send-builder").click()
         expect(mount.locator("#preview-details")).to_contain_text(fern + ".states")
         expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
-        expect(mount.locator("#bag-count")).to_have_text("1 ZIPs")
+        expect(page.locator("#builder-dock-status")).to_be_hidden(timeout=30000)
+        expect(mount.locator("#bag-count")).to_have_text("1 ZIP")
         page.set_viewport_size({"width":390,"height":844})
         assert page.locator("#detail-tool-pane").evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"), "Builder dock overflows"
         assert not errors, errors
