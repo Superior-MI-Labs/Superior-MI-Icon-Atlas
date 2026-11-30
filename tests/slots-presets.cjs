@@ -18,6 +18,10 @@ async function run(){
  assert.equal(Slots.resolve(a,'Mana').slots.fluid,'smi.fluid.mana');
  assert.equal(Slots.resolve(a,'Poison').slots.fluid,'smi.fluid.poison');
  assert.equal(Slots.resolve(a,'Mana',{fluid:'smi.fluid.green'}).slots.fluid,'smi.fluid.green');
+ assert.equal(Slots.layerPreset(a,'Mana',{}),'Mana');
+ assert.equal(Slots.layerPreset(a,'Mana',{fluid:'smi.fluid.poison'}),'Poison');
+ const unmatched=structuredClone(a);delete unmatched.presets.Poison;
+ assert.throws(()=>Slots.layerPreset(unmatched,'Mana',{fluid:'smi.fluid.poison'}),/no authored preset/);
  assert.throws(()=>Slots.resolve(a,'Mana',{fluid:'smi.unknown'}),/Incompatible slot/);
  assert.equal(Slots.refs(a).length,5); // base, glass, 3 permitted fluids
  assert.ok(Slots.refs(a).includes('smi.fluid.mana'));
