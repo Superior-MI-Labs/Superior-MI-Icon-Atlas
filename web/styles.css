@@ -200,27 +200,33 @@
 
 /* Contextual inspector workspace. The catalog remains interactive outside the dock. */
 .atlas-app #detail[open]{--inspector-size:460px;--tool-size:640px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"rail inspector";width:min(100vw,calc(var(--inspector-size) + 44px));padding:0;overflow:hidden;z-index:25;box-shadow:-12px 0 38px #0006}
-.atlas-app #detail.graph-open{width:min(100vw,calc(var(--inspector-size) + var(--tool-size) + 44px));grid-template-columns:minmax(0,1fr) 44px minmax(0,var(--inspector-size));grid-template-areas:"tool rail inspector"}
+.atlas-app #detail.dock-open{width:min(100vw,calc(var(--inspector-size) + var(--tool-size) + 44px));grid-template-columns:minmax(0,1fr) 44px minmax(0,var(--inspector-size));grid-template-areas:"tool rail inspector"}
 #detail-inspector{grid-area:inspector;min-width:0;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain}
 #detail-tools{grid-area:rail;display:flex;flex-direction:column;align-items:stretch;background:#0d1724;border-inline:1px solid var(--border);padding:8px 3px;gap:6px;min-width:0}
 #detail-tools button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 1px;border-radius:6px;font-size:9px;line-height:1.1;overflow-wrap:anywhere}
 #detail-tools button[hidden],#relationship-dialog[hidden]{display:none}
 #detail-tools button[aria-expanded=true]{background:var(--active-bg);border-color:var(--accent);color:#e8f6ff}
-#relationship-dialog{grid-area:tool;width:auto;max-width:none;max-height:none;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 16px 18px 22px}
+#detail-tool-pane{grid-area:tool;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#detail-tool-pane[hidden],#builder-panel[hidden]{display:none}
+#relationship-dialog{width:auto;max-width:none;max-height:none;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 16px 18px 22px}
 #relationship-dialog .relationship-layout{grid-template-columns:minmax(0,1fr)}
+#builder-panel{min-width:0;padding:18px 16px 18px 22px;overflow-wrap:anywhere}
+#builder-mount{min-width:0}
+#builder-dock-status{font-size:12px;color:var(--muted)}
+#builder-dock-status:empty{display:none}
 #relationship-evidence{max-height:none}
 .relationship-window-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .relationship-window-actions button{font-size:12px;padding:6px 9px}
 #relationship-resize{position:absolute;inset:0 auto 0 0;width:8px;cursor:col-resize;touch-action:none;z-index:1}
 #relationship-resize:hover,#relationship-resize:focus-visible{background:var(--accent);outline:none}
-.atlas-app #detail.graph-maximized{width:min(100vw,1400px);grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
-#detail.graph-maximized #detail-inspector,#detail.graph-maximized #relationship-resize{display:none}
+.atlas-app #detail.dock-maximized{width:min(100vw,1400px);grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
+#detail.dock-maximized #detail-inspector,#detail.dock-maximized #relationship-resize{display:none}
 .atlas-app .notice{z-index:40}
 @media(max-width:860px){
   .atlas-app #detail[open]{width:100vw}
-  .atlas-app #detail.graph-open{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
-  #detail.graph-open #detail-inspector,#relationship-resize,#relationship-maximize{display:none}
+  .atlas-app #detail.dock-open{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
+  #detail.dock-open #detail-inspector,#relationship-resize,#relationship-maximize,#builder-maximize{display:none}
   #detail-inspector{padding:14px}
-  #relationship-dialog{padding:12px}
+  #relationship-dialog,#builder-panel{padding:12px}
   .relationship-heading{flex-wrap:wrap}
 }
