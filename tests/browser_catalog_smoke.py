@@ -621,6 +621,20 @@ def check_docked_builder(browser, url):
         expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
         expect(page.locator("#builder-dock-status")).to_be_hidden(timeout=30000)
         expect(mount.locator("#bag-count")).to_have_text("1 ZIP")
+        page.locator("#add-builder-layer").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(2)
+        expect(mount.locator("#preview-name")).to_have_text("Composition")
+        # A real same-page drag reuses the same exact archive and layer path.
+        page.locator("#add-builder-layer").drag_to(page.locator("#composition-drop"))
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(3)
+        expect(mount.locator("#bag-count")).to_have_text("1 ZIP")
+        # A payload arriving from outside the active local gesture must not add anything.
+        page.locator("#composition-drop").evaluate("""e => {
+            const dt=new DataTransfer();
+            dt.setData('application/x-smi-atlas-asset', JSON.stringify({id:'invalid'}));
+            e.dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true}));
+        }""")
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(3)
         page.set_viewport_size({"width":390,"height":844})
         assert page.locator("#detail-tool-pane").evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"), "Builder dock overflows"
         assert not errors, errors
