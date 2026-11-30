@@ -641,6 +641,8 @@ def check_shared_slot_picker(browser, url):
             expect(group.locator("[data-slot-search-status]")).to_contain_text("0 of")
             search.fill("")
             expect(fill.locator("option")).to_have_count(10)
+            group.locator("[data-preset]").select_option("Royal Stamina")
+            expect(fill).to_have_value("smi.hud.royalforge02.bar.fill.stamina")
             group.locator("[data-preset]").select_option("Royal Health")
             expect(fill).to_have_value(health)
         assert not errors, errors
