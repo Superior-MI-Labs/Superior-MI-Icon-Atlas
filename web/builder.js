@@ -448,15 +448,8 @@
         select.onchange=()=>{ui.preset=select.value||null;ui.slots={};ui.controls={};renderControlPanel();setStatus('Loaded preset: '+(ui.preset||'default'));};
         label.append(select);controls.append(label);
       }
-      const resolved=Slots.resolve(a,ui.preset,ui.slots);
-      for(const [key,slot] of Object.entries(a.slots||{})){
-        const label=document.createElement('label');label.textContent=slot.label||key;
-        const select=document.createElement('select');select.dataset.slotKey=key;
-        for(const id of slot.options){const target=library.get(id);select.add(new Option(metaName(target||{id}),id));}
-        select.value=resolved.slots[key];
-        select.onchange=()=>{ui.slots[key]=select.value;setStatus('Selected '+key+': '+metaName(library.get(select.value)));};
-        label.append(select);controls.append(label);
-      }
+      const picker=VisualAtlasSlotPicker.create({asset:a,preset:ui.preset,overrides:ui.slots,getAsset:id=>library.get(id),onChange:(key,id)=>{ui.slots[key]=id;setStatus('Selected '+key+': '+metaName(library.get(id)));}});
+      if(picker)controls.append(picker);
     }
     if(a.kind==='state_set'){
       const label=document.createElement('label');label.textContent='State';
