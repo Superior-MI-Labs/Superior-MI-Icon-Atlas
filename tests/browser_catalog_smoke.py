@@ -589,6 +589,45 @@ def check_authored_discovery(browser, url):
     print("Authored HUD discovery and private Builder provenance: PASS")
 
 
+def check_docked_builder(browser, url):
+    """The same Builder controller survives switching tools and inspector assets."""
+    fern = "smi.world.fantasy.woodland.seasonal-fern-20261125a"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(url + "?asset=" + fern + ".states", wait_until="domcontentloaded")
+        expect(page.locator("#send-builder")).to_be_enabled(timeout=30000)
+        expect(page.locator("#builder-mount #tool-main")).to_have_count(0)
+        page.locator("#send-builder").click()
+        mount = page.locator("#builder-mount")
+        expect(mount.locator("#preview-details")).to_contain_text(fern + ".states", timeout=60000)
+        mount.get_by_text("Advanced: assemble custom layers", exact=True).click()
+        mount.locator("#add-layer").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        page.locator("#relationship-open").click()
+        expect(page.locator("#relationship-dialog")).to_be_visible()
+        expect(page.locator("#builder-panel")).to_be_hidden()
+        page.locator("#builder-open").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        expect(mount.locator("#preview-name")).to_have_text("Composition")
+        page.locator("#builder-maximize").click()
+        expect(page.locator("#detail-inspector")).to_be_hidden()
+        page.locator("#builder-maximize").click()
+        page.locator("#builder-close").click()
+        page.locator("#send-builder").click()
+        expect(mount.locator("#preview-details")).to_contain_text(fern + ".states")
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        expect(mount.locator("#bag-count")).to_have_text("1 ZIPs")
+        page.set_viewport_size({"width":390,"height":844})
+        assert page.locator("#detail-tool-pane").evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"), "Builder dock overflows"
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Docked Builder: verified public import, independent composition, tool switching and responsive layout PASS")
+
+
 def check_relationship_explorer(browser, url):
     """Navigate the actual catalog relationship graph without fetching neighbors."""
     fern = "smi.world.fantasy.woodland.seasonal-fern-20261125a"
@@ -688,6 +727,7 @@ def main():
                 check_capability_discovery(browser, url)
                 check_authored_discovery(browser, url)
                 check_relationship_explorer(browser, url)
+                check_docked_builder(browser, url)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)
