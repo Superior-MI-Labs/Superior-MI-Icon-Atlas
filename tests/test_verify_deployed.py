@@ -2,6 +2,7 @@
 import hashlib
 import json
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
 
@@ -53,6 +54,22 @@ class HostedVerificationTests(unittest.TestCase):
         self.assertEqual([p['pack'] for p in report['verified_archives']], ['surface', 'concept'])
         self.assertEqual([limit for _, limit in self.calls], [MAX_CATALOG, MAX_ZIP, MAX_ZIP])
         self.assertEqual(self.waits, [])
+
+    def test_verified_catalog_output_preserves_exact_bytes(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'verified.json'
+            self.run_verify(catalog_out=path)
+            self.assertEqual(path.read_bytes(), self.responses['public-catalog.json'])
+            self.assertEqual(sha(path.read_bytes()), self.expected)
+
+    def test_failed_archive_verification_does_not_write_catalog(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'verified.json'
+            target = next(p['immutable_zip'] for p in self.catalog['packs'] if p['id'] == 'surface')
+            self.responses[target] = b'corrupted'
+            with self.assertRaisesRegex(ValueError, 'archive SHA-256 mismatch'):
+                self.run_verify(attempts=1, catalog_out=path)
+            self.assertFalse(path.exists())
 
     def test_manual_selection(self):
         report = self.run_verify(sample_packs=['other'])
