@@ -197,3 +197,50 @@
 .relationship-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(210px,1fr);gap:14px}.relationship-layout>div{min-width:0}#relationship-svg{display:block;width:100%;aspect-ratio:10/7;background:radial-gradient(ellipse at center,#1d3046,#091320 75%);border:1px solid #3b536d;border-radius:12px;touch-action:none;cursor:grab}#relationship-svg:active{cursor:grabbing}.relationship-node{cursor:pointer;outline:none}.relationship-node:focus circle,.relationship-node:hover circle{stroke:white;stroke-width:3}.relationship-label{fill:#e9f4ff;paint-order:stroke;stroke:#0b1524;stroke-width:3;stroke-linejoin:round;pointer-events:none}
 #relationship-evidence{min-width:0;overflow-wrap:anywhere;border:1px solid #3b536d;border-radius:10px;padding:12px;font-size:12px;max-height:65vh;overflow:auto}#relationship-evidence h3{margin:0;font-size:15px}#relationship-evidence details{margin-top:8px}#relationship-evidence summary{cursor:pointer}.relationship-node-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.relationship-node-list button{font-size:12px;max-width:100%;overflow-wrap:anywhere}#relationship-open{margin:12px 0}
 @media(max-width:760px){.relationship-layout{grid-template-columns:minmax(0,1fr)}#relationship-evidence{max-height:none}.relationship-dialog{padding:10px}.relationship-toolbar button{font-size:12px}}
+
+/* Contextual inspector workspace. The catalog remains interactive outside the dock. */
+.atlas-app #detail[open]{--inspector-size:460px;--tool-size:640px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"rail inspector";width:min(100vw,calc(var(--inspector-size) + 44px));padding:0;overflow:hidden;z-index:25;box-shadow:-12px 0 38px #0006}
+.atlas-app #detail.dock-open{width:min(100vw,calc(var(--inspector-size) + var(--tool-size) + 44px));grid-template-columns:minmax(0,1fr) 44px minmax(0,var(--inspector-size));grid-template-areas:"tool rail inspector"}
+#detail-inspector{grid-area:inspector;min-width:0;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain}
+#detail-tools{grid-area:rail;display:flex;flex-direction:column;align-items:stretch;background:#0d1724;border-inline:1px solid var(--border);padding:8px 3px;gap:6px;min-width:0}
+#detail-tools button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 1px;border-radius:6px;font-size:9px;line-height:1.1;overflow-wrap:anywhere}
+#detail-tools button[hidden],#relationship-dialog[hidden]{display:none}
+#detail-tools button[aria-expanded=true]{background:var(--active-bg);border-color:var(--accent);color:#e8f6ff}
+#detail-tool-pane{grid-area:tool;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+#detail-tool-pane[hidden],#builder-panel[hidden]{display:none}
+#relationship-dialog{width:auto;max-width:none;max-height:none;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 16px 18px 22px}
+#relationship-dialog .relationship-layout{grid-template-columns:minmax(0,1fr)}
+#builder-panel{min-width:0;padding:18px 16px 18px 22px;overflow-wrap:anywhere}
+#builder-mount{min-width:0}
+#builder-dock-status{font-size:12px;color:var(--muted)}
+#builder-dock-status:empty{display:none}
+#relationship-evidence{max-height:none}
+.relationship-window-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.relationship-window-actions button{font-size:12px;padding:6px 9px}
+#relationship-resize{position:absolute;inset:0 auto 0 0;width:8px;cursor:col-resize;touch-action:none;z-index:1}
+#relationship-resize:hover,#relationship-resize:focus-visible{background:var(--accent);outline:none}
+.atlas-app #detail.dock-maximized{width:min(100vw,1400px);grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
+#detail.dock-maximized #detail-inspector,#detail.dock-maximized #relationship-resize{display:none}
+.atlas-app .notice{z-index:40}
+@media(max-width:860px){
+  .atlas-app #detail[open]{width:100vw}
+  .atlas-app #detail.dock-open{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"tool rail"}
+  #detail.dock-open #detail-inspector,#relationship-resize,#relationship-maximize,#builder-maximize{display:none}
+  #detail-inspector{padding:14px}
+  #relationship-dialog,#builder-panel{padding:12px}
+  .relationship-heading{flex-wrap:wrap}
+}
+
+/* Explicit composition actions; dragging is a shortcut, never an inferred attachment. */
+.detail-builder-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.composition-drop{border:1px dashed var(--border);border-radius:8px;padding:12px;margin:12px 0;color:var(--muted);font-size:12px;text-align:center;background:var(--surface)}
+.composition-drop.drag-ready{border-color:var(--accent);color:var(--txt)}
+.composition-drop.drag-over{background:var(--active-bg);border-style:solid}
+
+/* Same compact slot picker in the Inspector and in either Builder surface. */
+.slot-picker{flex:1 1 100%;min-width:0;width:100%;display:grid;gap:7px;padding:10px;border:1px solid var(--border);border-radius:8px}
+.slot-picker>small,.slot-picker-grid small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.slot-picker input[type=search]{max-width:100%;min-width:0;width:100%;min-height:32px}
+.slot-picker-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.slot-picker-grid label,.slot-picker-grid select{min-width:0!important;max-width:100%;width:100%}
+.slot-picker-grid label{display:flex;flex-direction:column;gap:4px}

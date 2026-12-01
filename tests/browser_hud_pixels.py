@@ -26,7 +26,7 @@ with sync_playwright() as p:
     page.add_style_tag(content=(site/'builder.css').read_text())
     archive=(site/'demo/interactive-hud.zip').read_bytes()
     data={
-      'index':{'packs':[{'id':'interactive-hud','name':'Interactive HUD','zip':'demo/interactive-hud.zip','archive_sha256':hashlib.sha256(archive).hexdigest()}]},
+      'index':{'schema':'smi-public-catalog/1','assets':[],'concepts':[],'packs':[{'id':'interactive-hud','name':'Interactive HUD','zip':'demo/interactive-hud.zip','archive_sha256':hashlib.sha256(archive).hexdigest()}]},
       'zip':base64.b64encode(archive).decode()
     }
     page.evaluate('''(data)=>{
@@ -42,7 +42,7 @@ with sync_playwright() as p:
         return new Response('',{status:404});
       };
     }''',data)
-    for name in ['vendor/jszip.min.js','timeline-core.js','visual-core.js','input-core.js','collection-core.js','zip-core.js','bag-store.js','interaction-core.js','stat-core.js','slot-core.js','asset-renderer.js','public-search.js','builder.js']:
+    for name in ['vendor/jszip.min.js','timeline-core.js','visual-core.js','input-core.js','collection-core.js','zip-core.js','bag-store.js','interaction-core.js','stat-core.js','slot-core.js','asset-renderer.js','public-search.js','slot-picker.js','builder.js']:
       src=(site/name).read_text()
       if name=='builder.js':src=src.replace("new URLSearchParams(location.search).get('example')", "'interactive-hud.zip'")
       page.add_script_tag(content=src)

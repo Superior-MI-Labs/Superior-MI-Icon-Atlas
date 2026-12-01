@@ -563,6 +563,15 @@ def check_authored_discovery(browser, url):
         panel.locator("summary").first.click()
         expect(panel).to_contain_text("Current public catalog")
         expect(panel).to_contain_text("Declared requirements matched")
+        # Match navigation is explicit and never activates the offered capability.
+        match = panel.locator("details").filter(has=page.locator("[data-discovery-preview]")).last
+        match.locator("summary").first.click()
+        preview = match.locator("[data-discovery-preview]").first
+        target_id = preview.get_attribute("data-discovery-preview")
+        assert target_id and target_id != asset_id
+        preview.click()
+        expect(page.locator("#preview-details")).to_contain_text(target_id, timeout=30000)
+        expect(page.locator("#layer-list .layer-entry")).to_have_count(0)
         # A repacked private ZIP with unchanged IDs must not inherit the public
         # identity. Its bytes differ even though all art and definitions agree.
         with TemporaryDirectory() as temp:
@@ -583,10 +592,158 @@ def check_authored_discovery(browser, url):
             expect(panel).to_contain_text("This exact imported ZIP only")
             expect(panel).to_contain_text("Declared requirements matched")
             expect(panel).not_to_contain_text("Current public catalog")
+            match = panel.locator("details").filter(has=page.locator("[data-discovery-preview]")).last
+            match.locator("summary").first.click()
+            preview = match.locator("[data-discovery-preview]").first
+            target_id = preview.get_attribute("data-discovery-preview")
+            requests = []
+            page.on("request", lambda request: requests.append(request.url))
+            preview.click()
+            expect(page.locator("#preview-details")).to_contain_text(target_id)
+            expect(page.locator("#bag-count")).to_have_text("1 ZIP")
+            expect(page.locator("#layer-list .layer-entry")).to_have_count(0)
+            assert not any(u.endswith(".zip") for u in requests), requests
         assert not errors, errors
     finally:
         context.close()
     print("Authored HUD discovery and private Builder provenance: PASS")
+
+
+def check_shared_slot_picker(browser, url):
+    """Filter authored HUD options, retain selection, then explicitly select."""
+    asset_id = "smi.hud.royalforge02.widget.resource-meter"
+    health = "smi.hud.royalforge02.bar.fill.health"
+    mana = "smi.hud.royalforge02.bar.fill.mana"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        for location, selector in [
+            (url + "?asset=" + asset_id, "#controls"),
+            (url + "builder.html?example=royal-forge-hud-resources.zip&asset=" + asset_id, "#input-controls"),
+        ]:
+            page.goto(location, wait_until="domcontentloaded")
+            group = page.locator(selector)
+            search = group.locator("[data-slot-search]")
+            fill = group.locator('[data-slot-key="fill"]')
+            expect(search).to_be_visible(timeout=30000)
+            group.locator("[data-preset]").select_option("Royal Health")
+            expect(fill).to_have_value(health)
+            search.fill("mana")
+            expect(fill).to_have_value(health)
+            expect(fill.locator("option")).to_have_count(2)
+            fill.select_option(mana)
+            expect(fill).to_have_value(mana)
+            expect(fill.locator("option")).to_have_count(1)
+            search.fill("nonexistent-slot-option")
+            expect(fill).to_have_value(mana)
+            expect(group.locator("[data-slot-search-status]")).to_contain_text("0 of")
+            search.fill("")
+            expect(fill.locator("option")).to_have_count(10)
+            group.locator("[data-preset]").select_option("Royal Stamina")
+            expect(fill).to_have_value("smi.hud.royalforge02.bar.fill.stamina")
+            group.locator("[data-preset]").select_option("Royal Health")
+            expect(fill).to_have_value(health)
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Shared slot picker: Inspector/Builder parity, filtering and explicit selection PASS")
+
+
+def check_composition_template(browser, url):
+    """Configured nested layers survive the existing portable ZIP round trip."""
+    meter = "smi.hud.royalforge02.widget.resource-meter"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(url + "builder.html?example=royal-forge-hud-resources.zip&asset=" + meter,
+                  wait_until="domcontentloaded")
+        expect(page.locator("#input-controls [data-preset]")).to_be_visible(timeout=30000)
+        page.locator("#input-controls [data-preset]").select_option("Royal Mana")
+        page.get_by_text("Advanced: assemble custom layers", exact=True).click()
+        page.locator("#add-layer").click()
+        expect(page.locator("#layer-list [data-layer-preset]")).to_have_value("Royal Mana")
+        page.locator("#layer-list [data-layer-preset]").select_option("Runic Mana")
+        page.locator("#composition-name").fill("Reusable meter")
+        with page.expect_download() as saved:
+            page.locator("#export").click()
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "template.zip"
+            saved.value.save_as(str(path))
+            with ZipFile(path) as archive:
+                manifest = json.loads(archive.read("manifest.json"))
+                root = next(a for a in manifest["assets"] if a["id"] == "smi.user.reusable-meter.composition")
+                assert root["layers"][0]["asset"] == meter
+                assert root["layers"][0]["preset"] == "Runic Mana"
+            page.goto(url + "builder.html", wait_until="domcontentloaded")
+            page.locator("#upload").set_input_files(str(path))
+            page.get_by_text("Advanced: assemble custom layers", exact=True).click()
+            expect(page.locator("#edit-composition-copy")).to_be_enabled(timeout=30000)
+            page.locator("#edit-composition-copy").click()
+            expect(page.locator("#composition-name")).to_have_value("Reusable meter copy")
+            expect(page.locator("#layer-list [data-layer-preset]")).to_have_value("Runic Mana")
+            expect(page.locator("#preview-name")).to_have_text("Composition")
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Configured composition export/import and editable copy PASS")
+
+
+def check_docked_builder(browser, url):
+    """The same Builder controller survives switching tools and inspector assets."""
+    fern = "smi.world.fantasy.woodland.seasonal-fern-20261125a"
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        page.goto(url + "?asset=" + fern + ".states", wait_until="domcontentloaded")
+        expect(page.locator("#send-builder")).to_be_enabled(timeout=30000)
+        expect(page.locator("#builder-mount #tool-main")).to_have_count(0)
+        page.locator("#send-builder").click()
+        mount = page.locator("#builder-mount")
+        expect(mount.locator("#preview-details")).to_contain_text(fern + ".states", timeout=60000)
+        mount.get_by_text("Advanced: assemble custom layers", exact=True).click()
+        mount.locator("#add-layer").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        page.locator("#relationship-open").click()
+        expect(page.locator("#relationship-dialog")).to_be_visible()
+        expect(page.locator("#builder-panel")).to_be_hidden()
+        page.locator("#builder-open").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        expect(mount.locator("#preview-name")).to_have_text("Composition")
+        page.locator("#builder-maximize").click()
+        expect(page.locator("#detail-inspector")).to_be_hidden()
+        page.locator("#builder-maximize").click()
+        page.locator("#builder-close").click()
+        page.locator("#send-builder").click()
+        expect(mount.locator("#preview-details")).to_contain_text(fern + ".states")
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(1)
+        expect(page.locator("#builder-dock-status")).to_be_hidden(timeout=30000)
+        expect(mount.locator("#bag-count")).to_have_text("1 ZIP")
+        page.locator("#add-builder-layer").click()
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(2)
+        expect(mount.locator("#preview-name")).to_have_text("Composition")
+        # A real same-page drag reuses the same exact archive and layer path.
+        page.locator("#add-builder-layer").drag_to(page.locator("#composition-drop"))
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(3)
+        expect(mount.locator("#bag-count")).to_have_text("1 ZIP")
+        # A payload arriving from outside the active local gesture must not add anything.
+        page.locator("#composition-drop").evaluate("""e => {
+            const dt=new DataTransfer();
+            dt.setData('application/x-smi-atlas-asset', JSON.stringify({id:'invalid'}));
+            e.dispatchEvent(new DragEvent('drop',{dataTransfer:dt,bubbles:true,cancelable:true}));
+        }""")
+        expect(mount.locator("#layer-list .layer-entry")).to_have_count(3)
+        page.set_viewport_size({"width":390,"height":844})
+        assert page.locator("#detail-tool-pane").evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"), "Builder dock overflows"
+        assert not errors, errors
+    finally:
+        context.close()
+    print("Docked Builder: verified public import, independent composition, tool switching and responsive layout PASS")
 
 
 def check_relationship_explorer(browser, url):
@@ -624,8 +781,24 @@ def check_relationship_explorer(browser, url):
         expect(page.locator("#relationship-title")).to_contain_text("Winter")
         assert not any(u.endswith(".zip") for u in requests[len(before):]), requests
         page.locator("#relationship-evidence").get_by_role("button", name="Open asset preview").click()
-        expect(dialog).to_be_hidden()
+        expect(dialog).to_be_visible()
         expect(page.locator("#detail-id")).to_have_text(fern + ".winter")
+        expect(page.locator("#detail-inspector")).to_be_visible()
+        expect(page.locator("#relationship-title")).to_contain_text("Winter")
+        page.locator("#relationship-close").click()
+        expect(dialog).to_be_hidden()
+        page.locator("#relationship-open").click()
+        expect(page.locator("#relationship-title")).to_contain_text("Winter")
+        expect(page.locator("#relationship-back")).to_be_enabled()
+        page.locator("#relationship-maximize").click()
+        expect(page.locator("#detail-inspector")).to_be_hidden()
+        page.locator("#relationship-maximize").click()
+        expect(page.locator("#detail-inspector")).to_be_visible()
+        separator = page.locator("#relationship-resize")
+        before_width = dialog.evaluate("(e)=>e.getBoundingClientRect().width")
+        separator.press("ArrowRight")
+        assert dialog.evaluate("(e)=>e.getBoundingClientRect().width") < before_width
+        assert not page.locator("#detail").evaluate("(e)=>e.matches(\":modal\")")
         page.goto(url + "?asset=smi.hud.royalforge02.bar.fill.mana", wait_until="domcontentloaded")
         expect(page.locator("#download-png")).to_be_enabled(timeout=30000)
         page.locator("#relationship-open").click()
@@ -636,12 +809,19 @@ def check_relationship_explorer(browser, url):
         expect(page.locator("#relationship-evidence")).not_to_contain_text("Declared match")
         page.locator("#relationship-close").click()
         expect(dialog).to_be_hidden()
+        page.locator("#relationship-open").click()
+        expect(page.locator("#relationship-filters input[value=compatible]")).not_to_be_checked()
+        page.locator("#relationship-close").click()
         page.set_viewport_size({"width":390,"height":844})
         page.locator("#relationship-open").click()
         expect(dialog).to_be_visible()
         assert dialog.evaluate("(e)=>e.scrollWidth<=e.clientWidth+2"), "Graph overflows on mobile"
         page.keyboard.press("Escape")
         expect(dialog).to_be_hidden()
+        expect(page.locator("#detail-inspector")).to_be_visible()
+        expect(page.locator("#relationship-open")).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(page.locator("#detail")).to_be_hidden()
         assert not errors, errors
     finally:
         context.close()
@@ -664,7 +844,10 @@ def main():
                 print("Desktop:", check(page,args.published_only))
                 check_capability_discovery(browser, url)
                 check_authored_discovery(browser, url)
+                check_shared_slot_picker(browser, url)
+                check_composition_template(browser, url)
                 check_relationship_explorer(browser, url)
+                check_docked_builder(browser, url)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)

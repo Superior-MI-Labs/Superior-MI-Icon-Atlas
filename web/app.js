@@ -120,7 +120,7 @@
     view=nextView;
     $('search').value=filters.query||'';$('scope').value=filters.scope||'';$('sort').value=filters.sort||'recommended';
     for(const key of FACETS)setControl(key,filters[key]||'');
-    if(push)history.pushState(null,'',browseURL(view,filters));
+    if(push){const url=new URL(browseURL(view,filters),location.href);if(current&&$('detail').open)url.searchParams.set('asset',current.id);history.pushState(null,'',url);}
     update();
     if(push){closeNavigation();window.scrollTo({top:0,behavior:'instant'});}
   }
@@ -297,6 +297,7 @@
     const source=document.createElement('span');source.textContent=collections.get(a.pack)?.name||a.pack;
     meta.append(label,source);body.append(kind,name,meta);node.append(art,body);
     node.onclick=()=>openDetail(a);
+    wireAssetDrag(node,()=>a);
     if(cardObserver)cardObserver.observe(node);
     else paintCard(canvas,a).catch(()=>art.textContent='Preview unavailable');
     if(!demos.length)return node;
@@ -329,10 +330,11 @@
       sel.onchange=()=>apply(sel.value);slider.oninput=()=>apply(keys[Number(slider.value)]);
       lab.append(sel,slider,readout);area.append(lab);
     }
-    if(a.kind==='composition'&&a.presets){const lab=document.createElement('label');lab.textContent='Preset';const sel=document.createElement('select');sel.add(new Option('Default',''));for(const name of Object.keys(a.presets))sel.add(new Option(name,name));sel.value=preset||'';sel.onchange=()=>{preset=sel.value||null;controls={};clock=0;controlsFor(a)};lab.append(sel);area.append(lab);}
-    if(a.kind==='composition'&&a.slots){const selected=Slots.resolve(a,preset,slotChoices).slots;for(const [slotName,slot] of Object.entries(a.slots)){
-      const lab=document.createElement('label');lab.textContent=slot.label||slotName;const sel=document.createElement('select');for(const id of slot.options)sel.add(new Option(context(a.pack)?.assets.get(id)?.name||id,id));sel.value=selected[slotName];sel.onchange=()=>{slotChoices[slotName]=sel.value};lab.append(sel);area.append(lab);
-    }}
+    if(a.kind==='composition'&&a.presets){const lab=document.createElement('label');lab.textContent='Preset';const sel=document.createElement('select');sel.dataset.preset='';sel.add(new Option('Default',''));for(const name of Object.keys(a.presets))sel.add(new Option(name,name));sel.value=preset||'';sel.onchange=()=>{preset=sel.value||null;slotChoices={};controls={};clock=0;controlsFor(a)};lab.append(sel);area.append(lab);}
+    if(a.kind==='composition'&&a.slots){
+      const picker=VisualAtlasSlotPicker.create({asset:a,preset,overrides:slotChoices,getAsset:id=>context(a.pack)?.assets.get(id),onChange:(key,id)=>{slotChoices[key]=id;}});
+      if(picker)area.append(picker);
+    }
     const defaultValues=Inputs.reconcile(a,controls,Slots.resolve(a,preset).inputs);
     for(const [key,def] of Object.entries(a.inputs||{})){
       const lab=document.createElement('label');lab.textContent=key;let elem;
@@ -489,7 +491,7 @@
   }
   // END capability discovery inspector
   // Relationship explorer: an on-demand view of the shared resolver.
-  let relationshipExplorer=null,graphRef=null,graphHistory=[],graphPosition=-1,graphModel=null,graphView={x:0,y:0,w:1000,h:700},graphDrag=null;
+  let relationshipExplorer=null,graphRef=null,graphHistory=[],graphPosition=-1,graphModel=null,graphView={x:0,y:0,w:1000,h:700},graphDrag=null,graphOrigin=null;
   const graphTypes={representation:['Representation','#60cbd2'],dependency:['Render dependency','#8da8ff'],authored:['Authored relationship','#d9a8ff'],compatible:['Declared match','#79d9a1'],similarity:['Similarity suggestion','#efc17d'],unknown:['Incomplete evidence','#9caac0'],incompatible:['Contradicted','#ef8991']};
   const graphSVG=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
   function graphViewport(){ $('relationship-svg').setAttribute('viewBox',[graphView.x,graphView.y,graphView.w,graphView.h].join(' ')); }
@@ -518,7 +520,7 @@
     if(!node.available)panel.append(discoveryElement('p','Unresolved or historical reference. Not redirected to a different archive.'));
     if(node.hidden)panel.append(discoveryElement('p','Hidden component; not a public navigation target.'));
     const entry=graphEntry(node);
-    if(entry){const open=discoveryElement('button','Open asset preview');open.type='button';open.onclick=()=>{$('relationship-dialog').close();openDetail(entry);};panel.append(open);}
+    if(entry){const open=discoveryElement('button','Open asset preview');open.type='button';open.onclick=()=>openDetail(entry,{fromGraph:true});panel.append(open);}
     for(const e of graphModel.edges.filter(e=>e.from===node.key||e.to===node.key)){
       const other=graphModel.nodes.find(n=>n.key===(e.from===node.key?e.to:e.from));
       const d=discoveryElement('details');d.append(discoveryElement('summary',graphTypes[e.type][0]+' · '+e.label+' · '+(other?.name||'Unknown')));
@@ -574,19 +576,143 @@
       graphNodeDetails(root);
     }catch(error){status.textContent='Relationship view unavailable: '+error.message;}
   }
+  const graphCompact=window.matchMedia('(max-width:860px)');
+  const dockTools={graph:{panel:'relationship-dialog',toggle:'relationship-open',maximize:'relationship-maximize'},builder:{panel:'builder-panel',toggle:'builder-open',maximize:'builder-maximize'}};
+  let activeDock=null,builderSession=null,builderLoading=null,publicSnapshot=null;
+  function setDock(tool,restoreFocus=false){
+    const previous=activeDock;activeDock=tool;
+    $('detail-tool-pane').hidden=!tool;
+    $('detail').classList.toggle('dock-open',Boolean(tool));
+    for(const [key,ids] of Object.entries(dockTools)){
+      $(ids.panel).hidden=key!==tool;$(ids.toggle).setAttribute('aria-expanded',String(key===tool));
+    }
+    if(tool!=='graph')graphDrag=null;
+    builderSession?.setVisible(tool==='builder');
+    if(!tool)setDockMaximized(false);
+    if(restoreFocus&&previous&&!$(dockTools[previous].toggle).hidden)$(dockTools[previous].toggle).focus();
+  }
+  function setDockMaximized(maximized){
+    $('detail').classList.toggle('dock-maximized',maximized);
+    for(const ids of Object.values(dockTools)){
+      $(ids.maximize).setAttribute('aria-pressed',String(maximized));
+      $(ids.maximize).textContent=maximized?'Restore':'Maximize';
+    }
+  }
+  function setGraphOpen(open,restoreFocus=false){
+    if(open)setDock('graph');
+    else if(activeDock==='graph')setDock(null,restoreFocus);
+  }
+  async function ensureBuilder(){
+    if(builderSession)return builderSession;
+    if(!builderLoading)builderLoading=(async()=>{
+      const response=await fetch('builder.html');if(!response.ok)throw Error('Builder interface unavailable');
+      const markup=new DOMParser().parseFromString(await response.text(),'text/html').querySelector('main#tool-main');
+      if(!markup)throw Error('Builder interface is incomplete');
+      const host=$('builder-mount'),root=host.shadowRoot||host.attachShadow({mode:'open'});
+      const shell=document.createElement('div');shell.className='atlas-theme atlas-builder builder-docked';
+      shell.append(document.importNode(markup,true));
+      const styles=['styles.css','builder.css'].map(href=>{const link=document.createElement('link');link.rel='stylesheet';link.href=href;return link;});
+      root.replaceChildren(...styles,shell);
+      builderSession=window.VisualAtlasBuilder.mount(root,{catalog:publicSnapshot,initialVisible:activeDock==='builder',deepLink:false});
+      return builderSession;
+    })().catch(error=>{builderLoading=null;throw error;});
+    return builderLoading;
+  }
+  const assetDragType='application/x-smi-atlas-asset';
+  let activeAssetDrag=null;
+  function builderAsset(entry){
+    const ref=entry&&!entry.legacy&&entry.discovery!=='hidden'&&discoveryRef('asset',entry.id,entry.pack);
+    if(!ref)return null;
+    return {filename:collections.get(entry.pack).zip.split('/').at(-1),id:entry.id,archive_sha256:ref.archive_sha256};
+  }
+  function wireAssetDrag(element,entryFor){
+    element.draggable=true;
+    element.addEventListener('dragstart',e=>{
+      const entry=entryFor(),asset=builderAsset(entry);
+      if(!asset||!e.dataTransfer){e.preventDefault();return;}
+      activeAssetDrag={entry,asset};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData(assetDragType,JSON.stringify(asset));
+      $('composition-drop').classList.add('drag-ready');
+    });
+    element.addEventListener('dragend',clearAssetDrag);
+  }
+  function clearAssetDrag(){
+    activeAssetDrag=null;$('composition-drop').classList.remove('drag-ready','drag-over');
+  }
+  function wireCompositionDrop(){
+    const target=$('composition-drop');
+    const allowed=e=>activeAssetDrag&&Array.from(e.dataTransfer?.types||[]).includes(assetDragType);
+    target.addEventListener('dragover',e=>{if(allowed(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';target.classList.add('drag-over');}});
+    target.addEventListener('dragleave',()=>target.classList.remove('drag-over'));
+    target.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(!allowed(e)){clearAssetDrag();return;}
+      const {entry,asset}=activeAssetDrag;
+      const matches=e.dataTransfer.getData(assetDragType)===JSON.stringify(asset);
+      clearAssetDrag();
+      if(matches)openBuilder(entry,true);
+    });
+  }
+  async function openBuilder(entry=null,compose=false){
+    setDock('builder');
+    const status=$('builder-dock-status');status.textContent=builderSession?'':'Loading private workspace…';
+    try{
+      const session=await ensureBuilder();status.textContent='';
+      if(entry){
+        const asset=builderAsset(entry);
+        if(!asset)throw Error('Asset is not available in the published Builder');
+        status.textContent=compose?'Adding verified asset to composition…':'Opening verified collection…';
+        if(compose)await session.addAsset(asset);else await session.openAsset(asset);
+        status.textContent='';
+      }
+    }catch(error){status.textContent='Builder: '+error.message;}
+  }
+  function syncGraph(a,fromGraph=false){
+    const ref=a&&!a.legacy&&a.discovery!=='hidden'&&relationshipExplorer?discoveryRef('asset',a.id,a.pack):null;
+    if(!ref){setGraphOpen(false);return false;}
+    const key=ref.id+'@'+ref.archive_sha256;
+    if(graphOrigin!==key){
+      graphOrigin=key;
+      if(!fromGraph||!graphRef)graphFocus(ref);
+    }
+    return true;
+  }
   function openRelationshipExplorer(a){
-    if(!relationshipExplorer||!a)return;const ref=discoveryRef('asset',a.id,a.pack);if(!ref)return;
-    graphHistory=[];graphPosition=-1;graphRef=null;graphFocus(ref);
-    if(!$('relationship-dialog').open)$('relationship-dialog').showModal();
+    if(!syncGraph(a))return;
+    setGraphOpen(true);
+    $('relationship-close').focus();
   }
   function wireGraph(){
-    const dialog=$('relationship-dialog'),svg=$('relationship-svg');
+    const panel=$('relationship-dialog'),svg=$('relationship-svg');
     for(const [type,[label,color]] of Object.entries(graphTypes)){
       const row=document.createElement('label'),input=document.createElement('input'),dot=document.createElement('span');
       input.type='checkbox';input.value=type;input.checked=!['unknown','incompatible'].includes(type);input.addEventListener('change',renderGraph);dot.className='relationship-dot';dot.style.background=color;row.append(input,dot,document.createTextNode(label));$('relationship-filters').append(row);
     }
-    $('relationship-open').onclick=()=>openRelationshipExplorer(current);
-    $('relationship-close').onclick=()=>dialog.close();
+    $('relationship-open').onclick=()=>panel.hidden?openRelationshipExplorer(current):setGraphOpen(false,true);
+    $('relationship-close').onclick=()=>setGraphOpen(false,true);
+    $('relationship-maximize').onclick=()=>setDockMaximized(!$('detail').classList.contains('dock-maximized'));
+    $('builder-open').onclick=()=>activeDock==='builder'?setDock(null,true):openBuilder();
+    $('builder-close').onclick=()=>setDock(null,true);
+    $('builder-maximize').onclick=()=>setDockMaximized(!$('detail').classList.contains('dock-maximized'));
+    $('send-builder').onclick=()=>{if(current)openBuilder(current);};
+    $('add-builder-layer').onclick=()=>{if(current)openBuilder(current,true);};
+    wireAssetDrag($('add-builder-layer'),()=>current);wireCompositionDrop();
+    const resize=$('relationship-resize');let resizeDrag=null,toolSize=640;
+    const setSize=value=>{
+      toolSize=Math.max(360,Math.min(1000,Math.round(value)));
+      $('detail').style.setProperty('--tool-size',toolSize+'px');
+      resize.setAttribute('aria-valuenow',String(toolSize));
+    };
+    resize.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      resizeDrag={id:e.pointerId,x:e.clientX,width:$('detail-tool-pane').getBoundingClientRect().width};
+      resize.setPointerCapture(e.pointerId);e.preventDefault();
+    });
+    resize.addEventListener('pointermove',e=>{if(resizeDrag?.id===e.pointerId)setSize(resizeDrag.width+resizeDrag.x-e.clientX);});
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])resize.addEventListener(ev,()=>{resizeDrag=null;});
+    resize.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+      setSize(e.key==='Home'?360:e.key==='End'?1000:$('detail-tool-pane').getBoundingClientRect().width+(e.key==='ArrowLeft'?40:-40));
+    });
     $('relationship-back').onclick=()=>{if(graphPosition>0)graphFocus(graphHistory[--graphPosition],false);};
     $('relationship-forward').onclick=()=>{if(graphPosition<graphHistory.length-1)graphFocus(graphHistory[++graphPosition],false);};
     $('relationship-depth').onchange=renderGraph;
@@ -595,7 +721,7 @@
     svg.addEventListener('pointerdown',e=>{if(e.target.closest('.relationship-node'))return;graphDrag={id:e.pointerId,x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);});
     svg.addEventListener('pointermove',e=>{if(graphDrag?.id!==e.pointerId)return;const r=svg.getBoundingClientRect(),scale=Math.max(graphView.w/r.width,graphView.h/r.height);graphView.x-=(e.clientX-graphDrag.x)*scale;graphView.y-=(e.clientY-graphDrag.y)*scale;graphDrag={id:e.pointerId,x:e.clientX,y:e.clientY};graphViewport();});
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,()=>{graphDrag=null;});
-    dialog.addEventListener('close',()=>{graphRef=null;graphModel=null;graphDrag=null;graphHistory=[];graphPosition=-1;svg.replaceChildren();$('relationship-nodes').replaceChildren();$('relationship-evidence').replaceChildren();});
+    // Collapsing the tool does not discard its graph history, filters or viewport.
   }
   function relatedAssets(a){
     const panel=$('detail-components'),list=$('detail-related');list.replaceChildren();panel.open=false;
@@ -641,16 +767,16 @@
     $('relationship-open').hidden=!relationshipExplorer||!discoveryRef('asset',a.id,a.pack)||a.legacy||a.discovery==='hidden';
     panel.hidden=!list.children.length;
   }
-  async function openDetail(a){
+  async function openDetail(a,{fromGraph=false}={}){
     const token=++activePreview;current=null;clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
     lastDetailSignature=null;$('play').textContent='Pause';$('time-value').textContent='0.0s';
     const canvas=$('detail-canvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.dataset.interactive='false';
-    $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;
+    $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;$('send-builder').disabled=true;$('add-builder-layer').disabled=true;
     for(const id of ['download-png','download-asset','copy-id','copy-link'])$(id).disabled=true;
     $('detail-title').textContent=a.name;$('detail-type').textContent=a.kind.replace('_',' ').toUpperCase();$('detail-id').textContent=a.id;
     $('detail-pack').textContent=collections.get(a.pack)?.name||a.pack;
     $('download-pack').hidden=Boolean(a.legacy);
-    $('open-builder').hidden=Boolean(a.legacy);
+    $('open-builder').hidden=Boolean(a.legacy);$('send-builder').hidden=Boolean(a.legacy||a.discovery==='hidden');$('add-builder-layer').hidden=$('send-builder').hidden;
     if(!a.legacy){$('download-pack').href=collections.get(a.pack).zip;
       $('open-builder').href=builderURL(collections.get(a.pack),a.id);}
     $('detail-meta').textContent=[a.category,facetLabel('style',a.style||''),a.license,
@@ -686,7 +812,10 @@
     $('tint-options').hidden=!a.legacy;$('tint-enabled').checked=false;
     try{
       await ready(a.pack);if(token!==activePreview)return;
-      current=a;controlsFor(assetFor(a));relatedAssets(a);$('detail-canvas').dataset.interactive=String(Interactions.canPoint(assetFor(a)));if(!$('detail').open)$('detail').showModal();
+      current=a;controlsFor(assetFor(a));relatedAssets(a);$('detail-canvas').dataset.interactive=String(Interactions.canPoint(assetFor(a)));if(!$('detail').open)$('detail').show();
+      if(!$('relationship-dialog').hidden){syncGraph(a,fromGraph);if(fromGraph&&(graphCompact.matches||$('detail').classList.contains('dock-maximized')))setGraphOpen(false,true);}
+      else if(fromGraph)syncGraph(a,true);
+      $('send-builder').disabled=!builderAsset(a);$('add-builder-layer').disabled=$('send-builder').disabled;
       for(const id of ['download-asset','copy-id','copy-link'])$(id).disabled=false;
       const url=new URL(location.href);url.searchParams.set('asset',a.id);
       history.replaceState(null,'',url);
@@ -747,7 +876,7 @@
     requestAnimationFrame(tick);
   }
   async function init(){
-    const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Public catalog unavailable');const bytes=await response.arrayBuffer();const index=JSON.parse(new TextDecoder().decode(bytes));if(index.schema!=='smi-public-catalog/1')throw Error('Unsupported public catalog');
+    const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Public catalog unavailable');const bytes=await response.arrayBuffer();const index=JSON.parse(new TextDecoder().decode(bytes));if(index.schema!=='smi-public-catalog/1')throw Error('Unsupported public catalog');publicSnapshot={data:index,bytes};
     entries=index.assets;if(!Array.isArray(entries)||!entries.length)throw Error('No assets in catalog');for(const entry of entries)entryById.set(entry.id,entry);for(const pack of index.packs)collections.set(pack.id,pack);for(const concept of index.concepts||[])conceptIndex.set(concept.id,concept);
     await prepareCapabilityDiscovery(index,bytes);
     try{relationshipExplorer=Collections.createRelationshipExplorer(index,capabilityDiscovery?.resolver||null);}catch(error){console.warn('Relationship explorer unavailable',error.message);}
@@ -786,7 +915,7 @@
     if(document.body.classList.contains('nav-open')&&!$('app-sidebar').contains(e.target)&&!$('nav-toggle').contains(e.target))closeNavigation();
   });
   $('sidebar-archive').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('assets',{status:'archive'})};
-  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeNavigation();$('search').focus()}if(e.key==='Escape'&&!$('detail').open)closeNavigation()});
+  document.addEventListener('keydown',e=>{if(e.defaultPrevented)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeNavigation();$('search').focus()}if(e.key==='Escape'){if($('detail').open){e.preventDefault();if(activeDock)setDock(null,true);else $('detail').close();}else closeNavigation()}});
   $('more').onclick=more;for(const id of ['search','sort','scope',...FACETS])$(id).addEventListener('input',()=>{view='assets';update()});
   document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(entries.length)navigate(a.dataset.view);else location.href=a.href}));
   window.addEventListener('popstate',()=>{if(entries.length)readRoute()});
@@ -794,7 +923,7 @@
   $('copy-id').onclick=()=>{if(current)navigator.clipboard.writeText(current.id).then(()=>notify('Asset ID copied')).catch(()=>notify('Clipboard unavailable'))};
   $('copy-link').onclick=()=>{if(current){const url=new URL(location.href);url.searchParams.set('asset',current.id);navigator.clipboard.writeText(url.href).then(()=>notify('Asset link copied')).catch(()=>notify('Clipboard unavailable'))}};
   $('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{
-    current=null;activePreview++;
+    setDock(null);current=null;activePreview++;
     const url=new URL(location.href);url.searchParams.delete('asset');url.searchParams.delete('icon');history.replaceState(null,'',url);
   });
   $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};

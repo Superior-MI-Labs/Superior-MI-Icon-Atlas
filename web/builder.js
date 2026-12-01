@@ -1,7 +1,10 @@
 "use strict";
 /* Superior MI Visual Atlas builder R0. Browser-local: no upload, no server-side state. */
 (() => {
-  const $ = id => document.getElementById(id);
+  const mounted=new WeakMap();
+  function mount(root=document,{catalog=null,initialVisible=true,deepLink=root===document}={}){
+  if(mounted.has(root))return mounted.get(root);
+  const $ = id => root.getElementById(id);
   const Timeline = window.VisualAtlasTimeline, VisualCore = window.VisualAtlasVisualCore;
   if(!VisualCore)throw Error('Missing visual-core.js');
   const Collections = window.VisualAtlasCollections, BagStore = window.VisualAtlasBagStore, Interactions = window.VisualAtlasInteraction, Slots = window.VisualAtlasSlots, Inputs = window.VisualAtlasInputs, Search = window.VisualAtlasSearch, Stats = window.VisualAtlasStats;
@@ -12,7 +15,7 @@
   if(!Inputs)throw Error('Missing input-core.js');
   if(!Search)throw Error('Missing public-search.js');
   if(!Timeline)throw Error('Missing timeline-core.js');
-  if (!window.JSZip) { $('builder-status').textContent = 'Local ZIP library missing: vendor/jszip.min.js'; return; }
+  if (!window.JSZip) throw Error('Local ZIP library missing: vendor/jszip.min.js');
   const library = new Map(); // unique asset ID -> authored/legacy asset
   const textures = new Map(); // namespaced texture ID -> {path, blob?, image?}
   const imports = new Set();
@@ -253,9 +256,31 @@
       const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
       const index=Collections.createDiscoveryIndex(data,{catalog_sha256:digest});
       const packs=new Map(data.packs.map(p=>[p.id,p]));
-      publicDiscoveryEntries=new Map(data.assets.filter(a=>!a.legacy&&a.discovery!=='hidden'&&packs.get(a.pack)?.zip).map(a=>[a.id,{entry:a,digest:packs.get(a.pack).archive_sha256}]));
+      publicDiscoveryEntries=new Map(data.assets.filter(a=>!a.legacy&&a.discovery!=='hidden'&&packs.get(a.pack)?.zip).map(a=>[a.id,{entry:a,digest:packs.get(a.pack).archive_sha256,filename:packs.get(a.pack).zip.split('/').at(-1)}]));
       publicDiscovery=index;
     }catch(error){publicDiscovery=null;publicDiscoveryEntries.clear();}
+  }
+  // A semantic match is evidence, not permission to substitute a render slot.
+  // Choose only an exact asset or an explicitly labelled concept representative.
+  function discoveryPreviewTarget(ref,bag,isPublic){
+    if(!ref?.archive_sha256)return null;
+    const matches=a=>a&&a.discovery!=='hidden'&&!a.legacy&&
+      (ref.kind==='asset'?a.id===ref.id:ref.kind==='concept'&&a.concept_id===ref.id);
+    if(isPublic){
+      const candidates=[...publicDiscoveryEntries.values()].filter(x=>x.digest===ref.archive_sha256&&matches(x.entry));
+      const target=candidates.sort((a,b)=>a.entry.id<b.entry.id?-1:a.entry.id>b.entry.id?1:0)[0];
+      return target?{entry:target.entry,identity:{filename:target.filename,id:target.entry.id,archive_sha256:target.digest}}:null;
+    }
+    if(bag.discovery?.digest!==ref.archive_sha256)return null;
+    const target=bag.assetIds.map(id=>library.get(id)).filter(matches).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)[0];
+    return target?{entry:target,bagId:bag.id}:null;
+  }
+  async function openDiscoveryPreview(target){
+    if(target.identity){await acceptPublished(target.identity);return;}
+    const bag=bags.get(target.bagId);
+    if(!bag?.assetIds.includes(target.entry.id))throw Error('The original local collection is no longer available.');
+    openBag(bag.id);selectAsset(target.entry.id);refreshList();renderControlPanel();
+    setStatus('Previewing '+target.entry.id+' in the original local collection.');
   }
   function renderDiscovery(a){
     const panel=$('builder-discovery'),body=$('builder-discovery-results');panel.hidden=true;body.replaceChildren();
@@ -278,6 +303,15 @@
           const other=direction==='subject'?m.offer:m.subject;
           const item=el('details');item.append(el('summary',m.role+' · '+other.id+(other.offer_id?' · '+other.offer_id:'')));
           item.append(el('p','Exact archive: '+other.archive_sha256));
+          if(status==='compatible'){
+            const target=discoveryPreviewTarget(other,bag,isPublic);
+            if(target){
+              const preview=el('button',(other.kind==='concept'?'Preview representative: ':'Preview asset: ')+metaName(target.entry));
+              preview.type='button';preview.className='compact';preview.dataset.discoveryPreview=target.entry.id;
+              preview.onclick=async()=>{preview.disabled=true;try{await openDiscoveryPreview(target);}catch(error){setStatus(error.message,true);}finally{preview.disabled=false;}};
+              item.append(preview);
+            }
+          }
           for(const row of m.evidence)item.append(el('p',row.requirement.scope+' · '+row.requirement.key+' · '+row.status+(row.evidence?' · '+row.evidence.source.path:'')));
           section.append(item);
         }
@@ -394,6 +428,8 @@
   function renderControlPanel(){
     const a=library.get(ui.selected),controls=$('input-controls');controls.replaceChildren();
     $('preview-name').textContent=ui.isScene?'Composition':a?metaName(a):'Select an asset';
+    $('show-composition').disabled=!scene.layers.length||ui.isScene;
+    $('edit-composition-copy').disabled=ui.isScene||!editableScene(a);
     updateDriveAvailability();
     $('stage').dataset.interactive=String(!ui.isScene&&Interactions.canPoint(a));
     $('preview-details').textContent=a?'ID: '+a.id+' · '+a.kind+' · License: '+(a.license||'unspecified'): 'Select any asset in the list';
@@ -414,15 +450,8 @@
         select.onchange=()=>{ui.preset=select.value||null;ui.slots={};ui.controls={};renderControlPanel();setStatus('Loaded preset: '+(ui.preset||'default'));};
         label.append(select);controls.append(label);
       }
-      const resolved=Slots.resolve(a,ui.preset,ui.slots);
-      for(const [key,slot] of Object.entries(a.slots||{})){
-        const label=document.createElement('label');label.textContent=slot.label||key;
-        const select=document.createElement('select');select.dataset.slotKey=key;
-        for(const id of slot.options){const target=library.get(id);select.add(new Option(metaName(target||{id}),id));}
-        select.value=resolved.slots[key];
-        select.onchange=()=>{ui.slots[key]=select.value;setStatus('Selected '+key+': '+metaName(library.get(select.value)));};
-        label.append(select);controls.append(label);
-      }
+      const picker=VisualAtlasSlotPicker.create({asset:a,preset:ui.preset,overrides:ui.slots,getAsset:id=>library.get(id),onChange:(key,id)=>{ui.slots[key]=id;setStatus('Selected '+key+': '+metaName(library.get(id)));}});
+      if(picker)controls.append(picker);
     }
     if(a.kind==='state_set'){
       const label=document.createElement('label');label.textContent='State';
@@ -691,6 +720,58 @@
       gamepadHeld[command]=Boolean(pressed[command]);
     }
   }
+  function showComposition(){
+    ui.isScene=true;
+    if(driveActive)stopDrive();
+    $('layer-list').closest('details').open=true;
+    layerInputs();refreshTimeline();renderControlPanel();
+  }
+  function addCompositionLayer(id){
+    const asset=library.get(id);if(!asset)throw Error('Select an asset first.');
+    const configured=!ui.isScene&&ui.selected===id;
+    let preset=null,state=null,values={};
+    if(configured){
+      if(asset.kind==='composition')preset=Slots.layerPreset(asset,ui.preset,ui.slots);
+      if(asset.kind==='state_set'&&Object.hasOwn(asset.states,ui.controls._state||''))state=ui.controls._state;
+      const previewOnly=new Set([...statProfiles.values()].filter(p=>p.asset===id).flatMap(p=>p.bindings.map(b=>b.input)));
+      const original=Slots.resolve(asset,ui.preset).inputs,next=Slots.resolve(asset,preset).inputs;
+      const effective=Inputs.reconcile(asset,ui.controls,original);
+      for(const [key,def] of Object.entries(asset.inputs||{}))
+        if(!previewOnly.has(key)&&effective[key]!==next[key]&&Slots.accepts(def,effective[key]))values[key]=effective[key];
+    }
+    const [w,h]=sizeFor(id,new Set(),values,preset);
+    scene.layers.push({asset:id,x:0,y:0,enabled:true,values,tracks:[],w:Math.min(w,2048),h:Math.min(h,2048),opacity:1,...(preset?{preset}:{}),...(state?{state}:{})});
+    scene.selectedLayer=scene.layers.length-1;showComposition();
+  }
+  // Editable copies are deliberately limited to the exact simple scene
+  // representation emitted by this Builder. More complex authored assets
+  // can be added as nested layers without destroying their semantics.
+  function editableScene(asset){
+    if(asset?.kind!=='composition'||!asset.id.startsWith('smi.user.')||!asset.layers?.length)return null;
+    const rootKeys=new Set(['id','kind','name','size_px','duration_ms','playback','layers','license','texture','source','ownerBag','sourcePack','sourceGroup','sourceLabel','pack']);
+    const layerKeys=new Set(['id','asset','offset_px','size_px','opacity','tracks','state','input_values','preset']);
+    const pair=(v,min,max)=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=min&&n<=max);
+    if(Object.keys(asset).some(k=>!rootKeys.has(k))||!pair(asset.size_px,16,4096)||!Number.isInteger(asset.duration_ms)||asset.duration_ms<100||asset.duration_ms>600000||!['loop','once','pingpong'].includes(asset.playback))return null;
+    const layers=[];
+    for(const l of asset.layers){
+      const target=library.get(l.asset);
+      if(Object.keys(l).some(k=>!layerKeys.has(k))||!target||!pair(l.offset_px,-4096,4096)||!pair(l.size_px,1,4096)||!Number.isFinite(l.opacity)||l.opacity<0||l.opacity>1)return null;
+      if(l.preset&&(target.kind!=='composition'||!Object.hasOwn(target.presets||{},l.preset)))return null;
+      if(l.state&&(target.kind!=='state_set'||!Object.hasOwn(target.states,l.state)))return null;
+      if(Object.entries(l.input_values||{}).some(([k,v])=>!Slots.accepts(target.inputs?.[k],v)))return null;
+      layers.push({asset:l.asset,x:l.offset_px[0],y:l.offset_px[1],w:l.size_px[0],h:l.size_px[1],opacity:l.opacity,enabled:true,values:structuredClone(l.input_values||{}),tracks:structuredClone(l.tracks||[]),...(l.state?{state:l.state}:{}),...(l.preset?{preset:l.preset}:{})});
+    }
+    return layers;
+  }
+  function editSceneCopy(){
+    const a=library.get(ui.selected),layers=editableScene(a);
+    if(!layers){setStatus('This asset must remain a nested composition; its authored semantics cannot be flattened into editable layers.',true);return;}
+    if(scene.layers.length&&!window.confirm('Replace the current editable composition? Export it first if you need to keep it.'))return;
+    scene.layers=layers;scene.selectedLayer=0;timeline.duration=a.duration_ms;timeline.playback=a.playback;
+    $('composition-name').value=(metaName(a)+' copy').slice(0,80);
+    $('canvas-width').value=a.size_px[0];$('canvas-height').value=a.size_px[1];$('duration-ms').value=timeline.duration;$('scene-playback').value=timeline.playback;
+    ui.clock=0;ui.playing=false;$('play').textContent='Play';showComposition();setStatus('Opened an editable copy. The imported source remains unchanged.');
+  }
   function layerInputs(){
     const container=$('layer-list');container.replaceChildren();
     if(!scene.layers.length){const msg=document.createElement('p');msg.className='helper';msg.textContent='No layers yet. Select an asset and click Add selected asset as layer.';container.append(msg);}
@@ -703,7 +784,7 @@
       for(const key of ['x','y']){const input=document.createElement('input');input.type='number';input.value=l[key];input.title=key+' offset in pixels';input.onchange=()=>{l[key]=range(input.value,-4096,4096);ui.isScene=true};row.append(input);}
       const up=document.createElement('button');up.textContent='↑';up.title='Move up';up.onclick=()=>{if(i){[scene.layers[i-1],scene.layers[i]]=[l,scene.layers[i-1]];scene.selectedLayer=i-1;layerInputs();refreshTimeline();}};row.append(up);
       const down=document.createElement('button');down.textContent='↓';down.title='Move down';down.onclick=()=>{if(i<scene.layers.length-1){[scene.layers[i+1],scene.layers[i]]=[l,scene.layers[i+1]];scene.selectedLayer=i+1;layerInputs();refreshTimeline();}};row.append(down);
-      const remove=document.createElement('button');remove.textContent='×';remove.title='Remove layer';remove.onclick=()=>{scene.layers.splice(i,1);scene.selectedLayer=Math.min(scene.selectedLayer,scene.layers.length-1);layerInputs();refreshTimeline()};row.append(remove);el.append(row);const sizing=document.createElement('div');sizing.className='layer-row';for(const key of ['w','h']){const label=document.createElement('label');label.textContent=key+' ';const input=document.createElement('input');input.type='number';input.min=1;input.max=4096;input.value=l[key];input.onchange=()=>{l[key]=range(input.value,1,4096);ui.isScene=true;};label.append(input);sizing.append(label);}const opacityLabel=document.createElement('label');opacityLabel.textContent='Opacity ';const opacity=document.createElement('input');opacity.type='range';opacity.min=0;opacity.max=1;opacity.step=.05;opacity.value=l.opacity;opacity.oninput=()=>{l.opacity=Number(opacity.value);ui.isScene=true;};opacityLabel.append(opacity);sizing.append(opacityLabel);el.append(sizing);const target=library.get(l.asset);if(target?.kind==='state_set'){const selector=document.createElement('select');for(const k of Object.keys(target.states))selector.add(new Option(k,k));selector.value=l.state||target.default_state;selector.onchange=()=>{l.state=selector.value;ui.isScene=true;};el.append(selector);}for(const [key,def] of Object.entries(target?.inputs||{})){const wrapper=document.createElement('label');wrapper.textContent=key+' ';let ctrl;if(def.type==='boolean'){ctrl=document.createElement('input');ctrl.type='checkbox';ctrl.checked=l.values[key]??def.default;ctrl.onchange=()=>{l.values[key]=ctrl.checked;ui.isScene=true;};}else if(def.type==='number'){ctrl=document.createElement('input');ctrl.type='range';ctrl.min=def.min??0;ctrl.max=def.max??1;ctrl.step='0.01';ctrl.value=l.values[key]??def.default;ctrl.oninput=()=>{l.values[key]=Number(ctrl.value);ui.isScene=true;};}else{ctrl=document.createElement('select');for(const v of def.values||[])ctrl.add(new Option(v,v));ctrl.value=l.values[key]??def.default;ctrl.onchange=()=>{l.values[key]=ctrl.value;ui.isScene=true;};}wrapper.append(ctrl);el.append(wrapper);}container.append(el);
+      const remove=document.createElement('button');remove.textContent='×';remove.title='Remove layer';remove.onclick=()=>{scene.layers.splice(i,1);scene.selectedLayer=Math.min(scene.selectedLayer,scene.layers.length-1);layerInputs();refreshTimeline()};row.append(remove);el.append(row);const sizing=document.createElement('div');sizing.className='layer-row';for(const key of ['w','h']){const label=document.createElement('label');label.textContent=key+' ';const input=document.createElement('input');input.type='number';input.min=1;input.max=4096;input.value=l[key];input.onchange=()=>{l[key]=range(input.value,1,4096);ui.isScene=true;};label.append(input);sizing.append(label);}const opacityLabel=document.createElement('label');opacityLabel.textContent='Opacity ';const opacity=document.createElement('input');opacity.type='range';opacity.min=0;opacity.max=1;opacity.step=.05;opacity.value=l.opacity;opacity.oninput=()=>{l.opacity=Number(opacity.value);ui.isScene=true;};opacityLabel.append(opacity);sizing.append(opacityLabel);el.append(sizing);const target=library.get(l.asset);if(target?.kind==='composition'&&Object.keys(target.presets||{}).length){const label=document.createElement('label');label.textContent='Layer preset';const select=document.createElement('select');select.dataset.layerPreset='';select.add(new Option('Authored default',''));for(const name of Object.keys(target.presets))select.add(new Option(name,name));select.value=l.preset||'';select.onchange=()=>{l.preset=select.value||null;l.values={};ui.isScene=true;layerInputs();renderControlPanel();};label.append(select);el.append(label);}if(target?.kind==='state_set'){const selector=document.createElement('select');for(const k of Object.keys(target.states))selector.add(new Option(k,k));selector.value=l.state||target.default_state;selector.onchange=()=>{l.state=selector.value;ui.isScene=true;};el.append(selector);}for(const [key,def] of Object.entries(target?.inputs||{})){const wrapper=document.createElement('label');wrapper.textContent=key+' ';let ctrl;if(def.type==='boolean'){ctrl=document.createElement('input');ctrl.type='checkbox';ctrl.checked=l.values[key]??Slots.resolve(target,l.preset).inputs[key];ctrl.onchange=()=>{l.values[key]=ctrl.checked;ui.isScene=true;};}else if(def.type==='number'){ctrl=document.createElement('input');ctrl.type='range';ctrl.min=def.min??0;ctrl.max=def.max??1;ctrl.step='0.01';ctrl.value=l.values[key]??Slots.resolve(target,l.preset).inputs[key];ctrl.oninput=()=>{l.values[key]=Number(ctrl.value);ui.isScene=true;};}else{ctrl=document.createElement('select');for(const v of def.values||[])ctrl.add(new Option(v,v));ctrl.value=l.values[key]??Slots.resolve(target,l.preset).inputs[key];ctrl.onchange=()=>{l.values[key]=ctrl.value;ui.isScene=true;};}wrapper.append(ctrl);el.append(wrapper);}container.append(el);
     });
   }
   async function renderAt(canvas,time,fullSize=false){
@@ -716,24 +797,31 @@
       if(ui.isScene&&scene.layers.length){for(const raw of scene.layers){if(!raw.enabled)continue;
         // Tracks describe additive X/Y displacement relative to the layer's base offset.
         // That matches composition manifests where offset_px and track motion are independent.
-        const l=Timeline.layerAt({...raw,x:0,y:0},time,timeline.duration,timeline.playback),[ww,hh]=sizeFor(l.asset);
+        const l=Timeline.layerAt({...raw,x:0,y:0},time,timeline.duration,timeline.playback),[ww,hh]=sizeFor(l.asset,new Set(),l.values,l.preset);
         const px=raw.x+(l.x||0),py=raw.y+(l.y||0);
         ctx.save();ctx.globalAlpha*=l.opacity??1;
         const lw=(l.w||ww)*(l.scale_x??1),lh=(l.h||hh)*(l.scale_y??1);
         if(l.rotation_deg){const cx=px+lw/2,cy=py+lh/2;ctx.translate(cx,cy);ctx.rotate(l.rotation_deg*Math.PI/180);ctx.translate(-cx,-cy);}
-        await drawAsset(l.asset,ctx,px,py,lw,lh,time,l.values||{},l.state||null);ctx.restore();}}
+        try{await drawAsset(l.asset,ctx,px,py,lw,lh,time,l.values||{},l.state||null,new Set(),null,l.preset||null);}finally{ctx.restore();}}}
       else if(ui.selected){const [aw,ah]=sizeFor(ui.selected,new Set(),ui.controls,ui.preset,ui.slots),factor=Math.min(cw/aw,ch/ah,3);await drawAsset(ui.selected,ctx,Math.max(0,(cw-aw*factor)/2),Math.max(0,(ch-ah*factor)/2),aw*factor,ah*factor,time,ui.controls,ui.controls._state||null,new Set(),ui.slots,ui.preset);}
     }catch(e){setStatus(e.message,true);}finally{ctx.restore();}
   }
   async function renderFrame(){await renderAt($('stage'),ui.clock,false);}
-  let rendering=false;
+  let rendering=false,visible=initialVisible,frameId=0;
+  function scheduleFrame(){if(visible&&!frameId&&!rendering)frameId=requestAnimationFrame(tick);}
   async function tick(now){
-    if(ui.last&&ui.playing)ui.clock+=(now-ui.last)*ui.speed;
-    ui.last=now;
-    updatePlayhead();
-    pollGamepad();
-    if(!rendering){rendering=true;try{await renderFrame()}finally{rendering=false;}}
-    requestAnimationFrame(tick);
+    frameId=0;if(!visible)return;
+    rendering=true;
+    try{
+      if(ui.last&&ui.playing)ui.clock+=(now-ui.last)*ui.speed;
+      ui.last=now;updatePlayhead();pollGamepad();await renderFrame();
+    }finally{rendering=false;scheduleFrame();}
+  }
+  function setVisible(next){
+    if(visible===Boolean(next))return;
+    visible=Boolean(next);ui.last=0;
+    if(!visible){if(frameId)cancelAnimationFrame(frameId);frameId=0;if(driveActive)stopDrive();}
+    else scheduleFrame();
   }
   function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
   function dependencies(id,closure=new Set()){
@@ -748,7 +836,7 @@
     let rootId=selected;
     const assets=[...all].map(id=>structuredClone(library.get(id)));
     if(hasLayers){rootId='smi.user.'+slug($('composition-name').value)+'.composition';if(all.has(rootId))throw Error('Composition ID conflicts with existing asset ID');
-      assets.push({id:rootId,name:$('composition-name').value||'My Visual Asset',kind:'composition',size_px:[range($('canvas-width').value,16,4096),range($('canvas-height').value,16,4096)],duration_ms:timeline.duration,playback:timeline.playback,layers:scene.layers.filter(l=>l.enabled).map((l,i)=>({id:'layer-'+i,asset:l.asset,offset_px:[l.x,l.y],size_px:[l.w,l.h],opacity:l.opacity,...(l.tracks?.length?{tracks:structuredClone(l.tracks)}:{}),...(Object.keys(l.values||{}).length?{input_values:l.values}:{}),...(l.state?{state:l.state}:{})}))});
+      assets.push({id:rootId,name:$('composition-name').value||'My Visual Asset',kind:'composition',size_px:[range($('canvas-width').value,16,4096),range($('canvas-height').value,16,4096)],duration_ms:timeline.duration,playback:timeline.playback,layers:scene.layers.filter(l=>l.enabled).map((l,i)=>({id:'layer-'+i,asset:l.asset,offset_px:[l.x,l.y],size_px:[l.w,l.h],opacity:l.opacity,...(l.tracks?.length?{tracks:structuredClone(l.tracks)}:{}),...(Object.keys(l.values||{}).length?{input_values:l.values}:{}),...(l.state?{state:l.state}:{}),...(l.preset?{preset:l.preset}:{})}))});
     }
     if(!hasLayers&&selected){
       const root=assets.find(a=>a.id===selected);
@@ -783,7 +871,7 @@
     const time=Timeline.timelineTime(ui.clock,timeline.duration,timeline.playback);
     $('time-display').textContent=(time/1000).toFixed(2)+'s / '+(timeline.duration/1000).toFixed(2)+'s';
     $('playhead').max=timeline.duration;
-    if(document.activeElement!==$('playhead'))$('playhead').value=Math.round(time);
+    if(root.activeElement!==$('playhead'))$('playhead').value=Math.round(time);
   }
   function refreshTimeline(){
     updatePlayhead();const container=$('keyframe-lanes');container.replaceChildren();
@@ -902,7 +990,9 @@
       }
     });
     canvas.addEventListener('blur',e=>{if(driveActive&&e.relatedTarget!==$('test-drive')&&e.relatedTarget!==$('test-drive-profile'))stopDrive();});
-    $('add-layer').addEventListener('click',()=>{if(!ui.selected){setStatus('Select an asset first.',true);return;}scene.layers.push({asset:ui.selected,x:0,y:0,enabled:true,values:{},tracks:[],w:Math.min(sizeFor(ui.selected)[0],2048),h:Math.min(sizeFor(ui.selected)[1],2048),opacity:1});scene.selectedLayer=scene.layers.length-1;ui.isScene=true;layerInputs();refreshTimeline();renderControlPanel();});
+    $('add-layer').addEventListener('click',()=>{try{addCompositionLayer(ui.selected);}catch(error){setStatus(error.message,true);}});
+    $('show-composition').addEventListener('click',showComposition);
+    $('edit-composition-copy').addEventListener('click',editSceneCopy);
     $('play').addEventListener('click',()=>{ui.playing=!ui.playing;$('play').textContent=ui.playing?'Pause':'Play';});
     $('step').addEventListener('click',()=>{ui.clock+=1000/12;ui.playing=false;$('play').textContent='Play';});
     $('speed').addEventListener('change',()=>{ui.speed=Number($('speed').value)||1;});
@@ -919,32 +1009,57 @@
   }
   addOfficialIcons();
   try{$('save-bag').checked=localStorage.getItem(bagPersistenceKey)==='yes';}catch{}
-  wire();renderBag();refreshList();renderControlPanel();layerInputs();refreshTimeline();requestAnimationFrame(tick);const restored=restoreBag();
+  wire();renderBag();refreshList();renderControlPanel();layerInputs();refreshTimeline();scheduleFrame();const restored=restoreBag();
   // One allowlisted entrypoint for manual selection and public deep links.
-  let publicPacks=[];
-  async function openPublished(requested,desired=null){
-    const pack=/^[a-z0-9-]+\.zip$/.test(requested)&&publicPacks.find(p=>p.zip==='demo/'+requested);
-    if(!pack)throw Error('Unknown or unpublished collection');
-    const blob=await VisualAtlasZip.fetchVerifiedArchive(VisualAtlasZip.packLocator(pack),{base:location.href});
-    const file=new File([blob],requested,{type:'application/zip'});
-    const bag=await importZip(file);
-    if(desired){
-      if(!bag.assetIds.includes(desired))throw Error('Asset not found in approved collection');
-      selectAsset(desired);refreshList();renderControlPanel();
-    }
-    setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
-    return bag;
+  let publicPacks=[],publicQueue=Promise.resolve();
+  function openPublished(requested,desired=null,expectedDigest=null,compose=false){
+    const job=publicQueue.then(async()=>{
+      const pack=/^[a-z0-9-]+\.zip$/.test(requested)&&publicPacks.find(p=>p.zip==='demo/'+requested);
+      if(!pack||expectedDigest&&pack.archive_sha256!==expectedDigest)throw Error('Unknown, outdated or unpublished collection');
+      let bag=desired&&[...bags.values()].find(b=>b.discovery?.digest===pack.archive_sha256&&b.assetIds.includes(desired));
+      if(!bag){
+        const blob=await VisualAtlasZip.fetchVerifiedArchive(VisualAtlasZip.packLocator(pack),{base:location.href});
+        bag=await importZip(new File([blob],requested,{type:'application/zip'}));
+      }else openBag(bag.id);
+      if(desired){
+        if(!bag.assetIds.includes(desired))throw Error('Asset not found in approved collection');
+        selectAsset(desired);refreshList();renderControlPanel();
+      }
+      if(compose){addCompositionLayer(desired);setStatus('Added '+desired+' to the composition. All files stay local to your browser.');}
+      else setStatus('Opened '+(desired||requested)+' from Browse. All files stay local to your browser.');
+    });
+    publicQueue=job.catch(()=>{});return job;
   }
-  (async()=>{
-    const requested=new URLSearchParams(location.search).get('example');
+  const ready=(async()=>{
+    const requested=deepLink?new URLSearchParams(location.search).get('example'):null;
     const select=$('public-example');
     try{
-      const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Published asset catalog unavailable');
-      const bytes=await response.arrayBuffer();const data=JSON.parse(new TextDecoder().decode(bytes));
+      let data,bytes;
+      if(catalog){({data,bytes}=catalog);}
+      else{
+        const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Published asset catalog unavailable');
+        bytes=await response.arrayBuffer();data=JSON.parse(new TextDecoder().decode(bytes));
+      }
+      if(data.schema!=='smi-public-catalog/1')throw Error('Unsupported public catalog');
       await preparePublicDiscovery(data,bytes);renderDiscovery(library.get(ui.selected));
       publicPacks=(data.packs||[]).filter(p=>/^demo\/[a-z0-9-]+\.zip$/.test(p.zip||''));
       for(const pack of publicPacks)select.add(new Option(pack.name||pack.id,pack.zip.split('/').at(-1)));
       if(requested){await restored;await openPublished(requested,new URLSearchParams(location.search).get('asset'));}
-    }catch(e){if(requested)setStatus('Could not open example: '+e.message,true);}
+      return true;
+    }catch(e){setStatus('Could not load published collections: '+e.message,true);return false;}
   })();
+  async function acceptPublished({filename,id,archive_sha256},compose=false){
+    if(typeof id!=='string'||!id||!/^[a-f0-9]{64}$/.test(archive_sha256||''))throw Error('Exact published asset identity required');
+    if(!await ready)throw Error('Published collections unavailable');
+    await restored;await openPublished(filename,id,archive_sha256,compose);
+  }
+  const api=Object.freeze({
+    setVisible,
+    openAsset:asset=>acceptPublished(asset),
+    addAsset:asset=>acceptPublished(asset,true)
+  });
+  mounted.set(root,api);return api;
+  }
+  window.VisualAtlasBuilder=Object.freeze({mount});
+  if(document.getElementById('tool-main'))mount();
 })();

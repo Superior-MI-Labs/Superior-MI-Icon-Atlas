@@ -61,3 +61,26 @@
 .atlas-builder .input-controls input,.atlas-builder .input-controls select{max-width:100%}
 .atlas-builder .export-options button{font-size:13px}
 @media(max-width:650px){.atlas-builder .builder-links{justify-content:flex-start}.atlas-builder .builder-bar>*{max-width:100%}.atlas-builder .bag-list{grid-template-columns:minmax(0,1fr)}.atlas-builder .builder-intro{padding:14px}}
+
+/* Adapt the shared Builder to the actual dock width, not browser width. */
+.builder-docked{container-type:inline-size;min-width:0}
+.builder-docked .builder-shell{padding:12px 0 24px;min-width:0}
+.builder-docked .builder-intro{display:block;padding:12px}
+.builder-docked .builder-intro h1{font-size:20px}
+.builder-docked .builder-links{justify-content:flex-start}
+.builder-docked .builder-grid{grid-template-columns:minmax(0,1fr)}
+.builder-docked .builder-grid>.builder-panel:last-child{grid-column:auto}
+.builder-docked .builder-panel{max-height:none;min-width:0;padding:12px}
+.builder-docked .builder-bar>*{max-width:100%;min-width:0}
+.builder-docked .bag-list{grid-template-columns:minmax(0,1fr)}
+.builder-docked .stage{min-height:180px}
+.builder-docked .layer-row{flex-wrap:wrap}
+@container (min-width:760px){
+  .builder-docked .builder-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .builder-docked .builder-grid>.builder-panel:last-child{grid-column:1/-1}
+  .builder-docked .bag-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width:1100px){
+  .builder-docked .builder-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}
+  .builder-docked .builder-grid>.builder-panel:last-child{grid-column:auto}
+}
