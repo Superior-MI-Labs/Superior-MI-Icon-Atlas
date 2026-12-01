@@ -3,12 +3,21 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {createHash}=require('node:crypto');
 const {createPublicCatalog}=require('../tools/public-catalog.cjs');
 const bytes=fs.readFileSync(path.join(__dirname,'../site/public-catalog.json'));
-const raw=JSON.parse(bytes),api=createPublicCatalog(bytes);
+const expected=createHash('sha256').update(bytes).digest('hex');
+const raw=JSON.parse(bytes),api=createPublicCatalog(bytes,{expectedCatalogSha256:expected});
 const {createFixture}=require('../tools/public-catalog-fixture.cjs');
 const fixture=createFixture(bytes,api.catalog_sha256);
 assert.equal(fixture.cases.length,6);
 assert.deepEqual(fixture,createFixture(bytes,api.catalog_sha256));
 assert.throws(()=>createFixture(bytes,'0'.repeat(64)),/SHA-256 mismatch/);
+assert.throws(()=>createFixture(bytes),/Expected catalog SHA-256/);
+assert.throws(()=>createPublicCatalog(bytes,{expectedCatalogSha256:undefined}),/Expected catalog SHA-256/);
+assert.throws(()=>createPublicCatalog(bytes,{expectedCatalogSha256:expected.toUpperCase()}),/Expected catalog SHA-256/);
+assert.throws(()=>createPublicCatalog(bytes,{url:'https://example.invalid'}),/Invalid request fields/);
+// Even semantically identical JSON with different bytes is a different revision.
+assert.throws(()=>createPublicCatalog(Buffer.concat([bytes,Buffer.from('\n')]),{expectedCatalogSha256:expected}),/SHA-256 mismatch/);
+// Reject substituted bytes before JSON parsing or graph construction.
+assert.throws(()=>createPublicCatalog(Buffer.from('not JSON'),{expectedCatalogSha256:expected}),/SHA-256 mismatch/);
 for(const c of fixture.cases)assert.deepEqual(api[c.operation](c.input),c.output);
 for(const c of fixture.negative)assert.throws(()=>api[c.operation](c.input));
 assert.equal(api.catalog_sha256,createHash('sha256').update(bytes).digest('hex'));
@@ -37,6 +46,13 @@ assert.equal(api.search({query:legacy.id}).items.length,0);
 const hidden=raw.assets.find(a=>a.discovery==='hidden'&&!a.legacy);
 if(hidden){const p=raw.packs.find(p=>p.id===hidden.pack);assert.throws(()=>api.inspect({kind:'asset',id:hidden.id,archive_sha256:p.archive_sha256}),/Unknown exact/);}
 const copy=api.inspect(item.ref);copy.item.name='changed';assert.notEqual(api.inspect(item.ref).item.name,'changed');
+const differentOwner=raw.packs.find(p=>p.zip&&p.archive_sha256!==item.ref.archive_sha256);
+assert.ok(differentOwner);
+assert.throws(()=>api.inspect({...item.ref,archive_sha256:differentOwner.archive_sha256}),/Unknown exact/);
+// Mutation of the input buffer after initialization cannot change a live snapshot.
+bytes.fill(0);
+assert.equal(api.catalog_sha256,expected);
+assert.deepEqual(api.inspect(item.ref).item.ref,item.ref);
 assert.throws(()=>createPublicCatalog(Buffer.from('{}')),/Invalid discovery catalog/);
 assert.throws(()=>createPublicCatalog(new Uint8Array(0)),/bounded/);
 console.log('Public catalog adapter: real published search, exact provenance, compatibility, bounded graph and isolation PASS');
