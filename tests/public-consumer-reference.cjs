@@ -7,8 +7,9 @@ const {createHash}=require('node:crypto');
 const Zip=require('../web/zip-core.js'),Collections=require('../web/collection-core.js');
 const JSZip=require('../web/vendor/jszip.min.js');
 const {createPublicCatalog}=require('../tools/public-catalog.cjs');
+const {WORLDS_PILOT,assertPilotMetadata}=require('../tools/public-catalog-fixture.cjs');
 const site=path.join(__dirname,'../site'),bytes=fs.readFileSync(path.join(site,'public-catalog.json'));
-const raw=JSON.parse(bytes),api=createPublicCatalog(bytes);
+const raw=JSON.parse(bytes),api=createPublicCatalog(bytes,{expectedCatalogSha256:createHash('sha256').update(bytes).digest('hex')});
 const base='https://atlas.test/catalog/public-catalog.json';
 const hash=async blob=>createHash('sha256').update(Buffer.from(await blob.arrayBuffer())).digest('hex');
 const loader={loadAsync:async(file,opts)=>JSZip.loadAsync(Buffer.from(await file.arrayBuffer()),opts)};
@@ -28,7 +29,12 @@ const supportedRegion=a=>current(a)&&a.kind==='region';
   const sprite=raw.assets.find(a=>supportedRegion(a)&&!a.material&&Number.isFinite(a.spatial?.height_ft)&&a.spatial.height_ft>0);
   assert.ok(material,'No authored surface candidate');
   assert.ok(sprite,'No authored spatial sprite candidate');
-  for(const entry of [material,sprite]){
+  const named=WORLDS_PILOT.map(subject=>{
+    const entry=raw.assets.find(a=>a.id===subject.id);
+    assert.ok(entry&&supportedRegion(entry),'Missing real Worlds pilot asset '+subject.id);
+    return entry;
+  });
+  for(const entry of new Map([material,sprite,...named].map(a=>[a.id,a])).values()){
     const hit=api.search({query:entry.id,limit:1}).items[0];
     assert.equal(hit.ref.id,entry.id);
     const inspect=api.inspect(hit.ref);
@@ -42,9 +48,12 @@ const supportedRegion=a=>current(a)&&a.kind==='region';
     assert.equal(result.value.license,entry.license);
     const t=result.resolved.pack.textures[result.value.texture];
     assert.ok(t&&result.zip.file(t.path),'Texture not in exact archive');
-    if(entry===material){
+    const subject=WORLDS_PILOT.find(s=>s.id===entry.id);
+    if(subject)assertPilotMetadata(subject,inspect);
+    if(entry.material){
       assert.deepEqual(result.value.material,inspect.material);
       assert.deepEqual(result.value.material.suggested_coverage_m,entry.material.suggested_coverage_m);
+      assert.deepEqual(result.value.material.seam_screen,entry.material.seam_screen);
     }else{
       assert.deepEqual(result.value.spatial,inspect.spatial);
       assert.equal(result.value.spatial.height_ft,entry.spatial.height_ft);

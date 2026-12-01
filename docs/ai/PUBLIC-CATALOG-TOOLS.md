@@ -1,4 +1,4 @@
-# Public catalog tools (Node integration candidate)
+# Public catalog tools
 
 Atlas owns its generated public catalog and existing search, compatibility and
 relationship engines. The read-only `tools/public-catalog.cjs` adapter exposes
@@ -61,8 +61,12 @@ workspace integration should use the existing Builder contracts, extension
 endpoint approval and authenticated gateway; no new bridge in Atlas.
 
 Qualification: `bash RUN-ALL.sh` builds the actual catalog then executes
-`tests/public-catalog-adapter.cjs`. This is an integration candidate, not an
-installed ChatGPT plugin, live MCP server or deployed network endpoint.
+`tests/public-catalog-adapter.cjs`. The independent Superior MI Hosted Plugin
+qualified actual authenticated search and inspect at release #17, catalog
+SHA-256 a85c74b3a22a4c435c9362e184c3bf8b71524a05b87d7bda639af158a205cb07.
+Plugin #18 qualified and deployed semantic projections; direct ChatGPT calls to
+those newly registered tools still require refreshed client metadata. Atlas
+itself remains a static catalog and canonical source adapter, not an MCP server.
 
 ## Cross-project parity fixture
 
@@ -76,8 +80,13 @@ download the official catalog independently and compare before generating eviden
 node tools/public-catalog-fixture.cjs public-catalog.json EXPECTED_SHA256 > atlas-parity.json
 ```
 
-The fixture contains six positive request/output pairs plus negative cases using
-actual HUD and fern entries. The catalog digest is a snapshot revision; each
+The fixture contains fourteen positive request/output pairs plus negative cases:
+the original six HUD and fern cases, plus named search/inspect pairs for the
+four real woodland/inn subjects (meadow grass, forest trail, broadleaf tree and
+weathered chest). The original named cases and schema remain unchanged.
+The pilot anchors identify test subjects only; all pins, scale, coverage, rights
+and seam-screening metadata come from the actual catalog. No scene, binding
+registry, second asset catalog or assertion of visual seam approval is added. The catalog digest is a snapshot revision; each
 asset reference carries its own immutable archive digest. Consumers compare
 canonical results from the same bytes rather than assuming stable query results
 across publications. The fixture is test evidence, not a general operation
@@ -107,6 +116,10 @@ that Atlas Worlds vendors. It verifies exact material and authored sprite
 references, checks real archive members, and rejects missing members,
 mismatched bytes and unsupported state-set placement assumptions. It is an
 upstream contract test, not a claim that Worlds itself passed new UI tests.
+The same named pilot subjects are resolved through real ZIP membership checks.
+The receiving Worlds application still owns binding admission, physical-unit
+conversion, material-layer weights, visual acceptance, and scene mutations.
+A `review-required` seam screen is not a repeatability pass.
 
 For host refresh, construct a new pinned adapter using the newly approved digest
 before replacing the current instance. If initialization fails, report the
