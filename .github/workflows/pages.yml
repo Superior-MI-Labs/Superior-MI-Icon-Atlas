@@ -146,4 +146,16 @@ jobs:
       - name: Verify exact hosted catalog and representative immutable archives
         env:
           EXPECTED_CATALOG_SHA256: ${{ needs.retain.outputs.catalog_sha256 }}
-        run: python3 -m tools.verify_deployed --expected-sha256 "$EXPECTED_CATALOG_SHA256"
+        run: |
+          mkdir -p /tmp/atlas-public-evidence
+          python3 -m tools.verify_deployed --expected-sha256 "$EXPECTED_CATALOG_SHA256" --catalog-out /tmp/atlas-public-evidence/public-catalog.json
+      - name: Generate exact hosted catalog interoperability fixture
+        env:
+          EXPECTED_CATALOG_SHA256: ${{ needs.retain.outputs.catalog_sha256 }}
+        run: node tools/public-catalog-fixture.cjs /tmp/atlas-public-evidence/public-catalog.json "$EXPECTED_CATALOG_SHA256" > /tmp/atlas-public-evidence/atlas-parity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-public-interoperability-evidence
+          path: /tmp/atlas-public-evidence/atlas-parity.json
+          if-no-files-found: error
+          retention-days: 30

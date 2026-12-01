@@ -13,9 +13,14 @@ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.protot
 function only(v,keys){if(!record(v)||Object.keys(v).some(k=>!keys.includes(k)))throw Error('Invalid request fields');}
 function str(v,max=256){if(typeof v!=='string'||!v.trim()||v.length>max||/[\x00-\x1f\x7f]/.test(v))throw Error('Invalid text value');return v;}
 function limit(v,def,max){if(v===undefined)return def;if(!Number.isInteger(v)||v<1||v>max)throw Error('Invalid result limit');return v;}
-function createPublicCatalog(bytes){
+function createPublicCatalog(bytes,options={}){
+  // Host configuration only: a caller cannot select the snapshot through a tool.
+  only(options,['expectedCatalogSha256']);
+  const pinned=Object.hasOwn(options,'expectedCatalogSha256');
+  if(pinned&&!digest(options.expectedCatalogSha256))throw Error('Expected catalog SHA-256 must be an exact lowercase digest');
   if(!(bytes instanceof Uint8Array)||!bytes.byteLength||bytes.byteLength>MAX_BYTES)throw Error('Expected bounded public catalog bytes');
   const snapshot=Buffer.from(bytes),catalog_sha256=createHash('sha256').update(snapshot).digest('hex');
+  if(pinned&&catalog_sha256!==options.expectedCatalogSha256)throw Error('Catalog SHA-256 mismatch');
   const catalog=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(snapshot));
   const discovery=Collections.createDiscoveryIndex(catalog,{catalog_sha256});
   const graph=Collections.createRelationshipExplorer(catalog,discovery);

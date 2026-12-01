@@ -5,10 +5,8 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {createPublicCatalog}=require('./public-catalog.cjs');
 function createFixture(bytes,expectedDigest){
-  const api=createPublicCatalog(bytes);
-  if(expectedDigest!==undefined){
-    if(!/^[a-f0-9]{64}$/.test(expectedDigest)||api.catalog_sha256!==expectedDigest)throw Error('Catalog SHA-256 mismatch');
-  }
+  // Evidence must always be bound to an independently supplied fingerprint.
+  const api=createPublicCatalog(bytes,{expectedCatalogSha256:expectedDigest});
   const cases=[];
   function run(name,operation,input){
     // Fixed test operations only, not a tool dispatcher.

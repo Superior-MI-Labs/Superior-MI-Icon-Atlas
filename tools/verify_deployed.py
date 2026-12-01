@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import time
+from pathlib import Path
 
 from tools.retain_archives import HEX, MAX_CATALOG, MAX_ZIP, approved_packs, fetch_live
 
@@ -54,11 +55,12 @@ def select_samples(catalog, packs, requested=()):
     return result
 
 
-def verify_once(expected, *, fetch=fetch_live, sample_packs=()):
+def verify_once(expected, *, fetch=fetch_live, sample_packs=(), catalog_out=None):
     data = fetch('public-catalog.json', MAX_CATALOG)
     if not 0 < len(data) <= MAX_CATALOG or digest(data) != expected:
         raise ValueError('Hosted catalog SHA-256 does not match qualified artifact')
-    catalog = json.loads(data)
+    catalog_bytes = data
+    catalog = json.loads(catalog_bytes)
     if not isinstance(catalog, dict):
         raise ValueError('Invalid hosted catalog object')
     assets = catalog.get('assets')
@@ -81,18 +83,20 @@ def verify_once(expected, *, fetch=fetch_live, sample_packs=()):
             raise ValueError('Hosted immutable archive SHA-256 mismatch: ' + pack['id'])
         checked.append({'pack': pack['id'], 'sha256': pack['archive_sha256'],
                         'path': path, 'bytes': len(data)})
+    if catalog_out is not None:
+        Path(catalog_out).write_bytes(catalog_bytes)
     return {'catalog_sha256': expected, 'distinct_assets': len(ids),
             'approved_archives': len(packs), 'verified_archives': checked}
 
 
-def verify(expected, *, fetch=fetch_live, sample_packs=(), attempts=3, sleep=time.sleep):
+def verify(expected, *, fetch=fetch_live, sample_packs=(), attempts=3, sleep=time.sleep, catalog_out=None):
     if not isinstance(expected, str) or not HEX.fullmatch(expected):
         raise ValueError('Expected exact qualified catalog SHA-256 is required')
     if not 1 <= attempts <= 3:
         raise ValueError('Verification attempts must be between 1 and 3')
     for attempt in range(1, attempts + 1):
         try:
-            return verify_once(expected, fetch=fetch, sample_packs=sample_packs)
+            return verify_once(expected, fetch=fetch, sample_packs=sample_packs, catalog_out=catalog_out)
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             if attempt == attempts:
                 raise
@@ -104,9 +108,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--expected-sha256', required=True)
     parser.add_argument('--sample-pack', action='append', default=[])
+    parser.add_argument('--catalog-out', type=Path, help='Write exact public catalog bytes only after all verification checks pass')
     args = parser.parse_args()
     try:
-        report = verify(args.expected_sha256, sample_packs=args.sample_pack)
+        report = verify(args.expected_sha256, sample_packs=args.sample_pack, catalog_out=args.catalog_out)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         parser.exit(1, f'FAIL: hosted verification: {exc}\n')
     print('PASS: exact hosted catalog and sampled immutable ZIPs')
