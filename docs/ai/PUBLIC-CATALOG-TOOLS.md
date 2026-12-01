@@ -8,7 +8,9 @@ dependency.
 ```js
 const {readFileSync}=require('node:fs');
 const {createPublicCatalog}=require('./tools/public-catalog.cjs');
-const atlas=createPublicCatalog(readFileSync('site/public-catalog.json'));
+const atlas=createPublicCatalog(readFileSync('site/public-catalog.json'),{
+  expectedCatalogSha256:process.env.SMI_ATLAS_CATALOG_SHA256
+});
 const found=atlas.search({query:'mana',scope:'all',limit:12});
 const ref=found.items[0].ref;
 const info=atlas.inspect(ref);
@@ -17,7 +19,14 @@ const graph=atlas.relationships({ref,depth:1,limit:16});
 ```
 
 The host/operator supplies trusted generated public catalog bytes (32 MiB max).
-The adapter performs no filesystem reads, network fetches, writes or uploads.
+For a pinned integration, require `expectedCatalogSha256` in host configuration,
+obtained from the qualified publication workflow, not from the downloaded
+catalog or model arguments. A missing/invalid configured digest or a mismatch
+fails before parsing or building indexes. The optional unpinned constructor
+remains available for existing local trusted build consumers; it does not prove
+publication identity. The fixture generator always requires a trusted expected
+digest. The adapter performs no filesystem reads, network fetches, writes or
+uploads.
 Every response includes the SHA-256 of the exact catalog snapshot and contract
 `smi-public-catalog-tools/1`. Asset/concept references require current exact
 archive SHA-256. Archive paths reuse the existing ZIP locator; a digest is not
@@ -98,3 +107,10 @@ that Atlas Worlds vendors. It verifies exact material and authored sprite
 references, checks real archive members, and rejects missing members,
 mismatched bytes and unsupported state-set placement assumptions. It is an
 upstream contract test, not a claim that Worlds itself passed new UI tests.
+
+For host refresh, construct a new pinned adapter using the newly approved digest
+before replacing the current instance. If initialization fails, report the
+requested revision unavailable; do not describe an older loaded snapshot as
+current or silently fall back to local/private resources. Individual calls
+continue to return the exact loaded catalog digest and archive references.
+This is host-side admission, not a fifth public operation or a new permission.
