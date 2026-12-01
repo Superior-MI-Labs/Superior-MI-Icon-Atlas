@@ -12,12 +12,15 @@ from tests.site_fixture import shared_site
 class BuilderContractTests(unittest.TestCase):
     def test_offline_site_contains_builder_and_demo(self):
         with shared_site() as site:
-            for rel in ('builder.html','builder.css','builder.js','slot-picker.js','timeline-core.js','visual-core.js','collection-core.js','bag-store.js','interaction-core.js','schemas/smi-visual-collection-v1.schema.json','ai-guide.html','vendor/jszip.min.js','vendor/JSZip-LICENSE.md','demo/starter-pack.zip'):
+            for rel in ('builder.html','builder.css','builder.js','composition-draft.js','slot-picker.js','timeline-core.js','visual-core.js','collection-core.js','bag-store.js','interaction-core.js','schemas/smi-visual-collection-v1.schema.json','ai-guide.html','vendor/jszip.min.js','vendor/JSZip-LICENSE.md','demo/starter-pack.zip'):
                 self.assertTrue((site/rel).is_file(),rel)
             html=(site/'builder.html').read_text()
             self.assertIn('Import ZIP',html)
             self.assertIn('vendor/jszip.min.js',html)
             self.assertIn('timeline-core.js',html)
+            self.assertLess(html.index('composition-draft.js'), html.index('builder.js'))
+            public_html=(site/'index.html').read_text()
+            self.assertLess(public_html.index('composition-draft.js'), public_html.index('builder.js'))
             self.assertIn('id="playhead"',html)
             self.assertIn('id="public-example"',html)
             self.assertIn('id="open-collection"',html)
