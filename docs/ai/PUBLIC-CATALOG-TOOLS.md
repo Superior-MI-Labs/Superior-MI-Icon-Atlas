@@ -114,3 +114,15 @@ requested revision unavailable; do not describe an older loaded snapshot as
 current or silently fall back to local/private resources. Individual calls
 continue to return the exact loaded catalog digest and archive references.
 This is host-side admission, not a fifth public operation or a new permission.
+
+## Node module boundary
+
+Keep the Atlas root `package.json` with its explicit `type: commonjs` when
+using a reviewed source checkout inside an ES-module host. The shared browser
+cores intentionally use a dual browser/CommonJS wrapper. Without an explicit
+package boundary, a parent host's `type: module` can make Node interpret those
+same `.js` files as ES modules, leaving the adapter without its exported
+resolver functions. The root package has no dependencies or build step. Import
+the `.cjs` adapter's default export in ESM hosts; do not rewrite the browser
+cores or modify global module loading. The nested-host regression exercises
+actual public catalog search, inspect, compatibility and relationships.

@@ -1,0 +1,6 @@
+{
+  "name": "superior-mi-visual-atlas",
+  "private": true,
+  "type": "commonjs",
+  "description": "Explicit Node module boundary for the browser-compatible Atlas shared cores. No npm dependencies."
+}
