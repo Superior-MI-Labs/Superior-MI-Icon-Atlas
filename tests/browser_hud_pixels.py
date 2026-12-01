@@ -42,7 +42,7 @@ with sync_playwright() as p:
         return new Response('',{status:404});
       };
     }''',data)
-    for name in ['vendor/jszip.min.js','timeline-core.js','visual-core.js','input-core.js','collection-core.js','zip-core.js','bag-store.js','interaction-core.js','stat-core.js','slot-core.js','asset-renderer.js','public-search.js','slot-picker.js','builder.js']:
+    for name in ['vendor/jszip.min.js','timeline-core.js','visual-core.js','input-core.js','collection-core.js','zip-core.js','bag-store.js','interaction-core.js','stat-core.js','slot-core.js','asset-renderer.js','public-search.js','slot-picker.js','composition-draft.js','builder.js']:
       src=(site/name).read_text()
       if name=='builder.js':src=src.replace("new URLSearchParams(location.search).get('example')", "'interactive-hud.zip'")
       page.add_script_tag(content=src)
