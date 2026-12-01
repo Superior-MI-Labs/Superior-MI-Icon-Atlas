@@ -93,3 +93,16 @@ The pure `web/timeline-core.js` handles interpolation and time normalization for
 Tracks are deliberately limited: no arbitrary code, event scripts, networking, shader expressions, or transitions requiring physics. Future texture-channel animation should extend the controlled property vocabulary rather than embedding executable expressions.
 
 X/Y keyframe values are **additive displacements** relative to a layer’s `offset_px`. The builder scene uses the same rule so exported and reimported manifests render at the same coordinates.
+
+## Relationship view boundary (modular evolution)
+
+`web/relationship-view.js` owns relationship presentation: focus history, viewport,
+filters, node/evidence rendering and pointer/keyboard navigation. `web/app.js`
+continues to own catalog acquisition, exact visible entry resolution, asset preview
+and the shared graph/Builder dock. The view accepts only the existing resolver
+and narrow presentation callbacks; it neither fetches archives nor derives
+relationships. The underlying `collection-core.js` remains the semantic authority.
+Browser smoke exercises actual catalog traversal, keyboard activation, back/forward,
+branch truncation, viewport retention, mobile and no neighbor ZIP loads. The public
+catalog and Builder APIs remain unchanged. This is an internal module boundary,
+not a generic graph SDK or independent service.
