@@ -79,3 +79,22 @@ instantiating or saving an asset. Do not substitute the catalog digest for an
 archive pin. For the proposed shared resource envelope, map application=atlas,
 location=public and the app-owned reference/revision without changing IDs;
 the organization envelope remains a draft, not an implemented wire protocol.
+
+## Verified publication evidence
+
+The read-only Pages verification job writes the exact hosted catalog bytes to
+its temporary directory only after the catalog and sampled immutable ZIPs
+pass their existing verification gates. The same fixture generator consumes
+those bytes with the expected SHA-256. The workflow attaches
+`atlas-public-interoperability-evidence` (the parity JSON only) to its run for
+30 days. This is generated test evidence tied to one catalog revision, not a
+new public asset registry or a stable network endpoint. A failed fixture
+generation fails qualification. No credentials, private archives or workspace
+data enter the fixture.
+
+The consumer-reference regression in `tests/public-consumer-reference.cjs`
+uses the actual built catalog, public adapter and the same ZIP/collection core
+that Atlas Worlds vendors. It verifies exact material and authored sprite
+references, checks real archive members, and rejects missing members,
+mismatched bytes and unsupported state-set placement assumptions. It is an
+upstream contract test, not a claim that Worlds itself passed new UI tests.
