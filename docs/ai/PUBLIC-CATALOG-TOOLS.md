@@ -54,3 +54,28 @@ endpoint approval and authenticated gateway; no new bridge in Atlas.
 Qualification: `bash RUN-ALL.sh` builds the actual catalog then executes
 `tests/public-catalog-adapter.cjs`. This is an integration candidate, not an
 installed ChatGPT plugin, live MCP server or deployed network endpoint.
+
+## Cross-project parity fixture
+
+See the organization [ADR 001](https://github.com/Superior-MI-Labs/.github/blob/main/docs/architecture/ADR-001-platform-capabilities.md)
+and [coordination issue](https://github.com/Superior-MI-Labs/.github/issues/2).
+The public route needs no account-owned resource, local device or extension.
+Use the exact catalog SHA-256 recorded by the retention/publication workflow;
+download the official catalog independently and compare before generating evidence:
+
+```sh
+node tools/public-catalog-fixture.cjs public-catalog.json EXPECTED_SHA256 > atlas-parity.json
+```
+
+The fixture contains six positive request/output pairs plus negative cases using
+actual HUD and fern entries. The catalog digest is a snapshot revision; each
+asset reference carries its own immutable archive digest. Consumers compare
+canonical results from the same bytes rather than assuming stable query results
+across publications. The fixture is test evidence, not a general operation
+dispatcher, permission grant or new public wire schema. The host controls
+trusted source acquisition; the script does not fetch network data. For
+Worlds, verify archive bytes and member identity independently before
+instantiating or saving an asset. Do not substitute the catalog digest for an
+archive pin. For the proposed shared resource envelope, map application=atlas,
+location=public and the app-owned reference/revision without changing IDs;
+the organization envelope remains a draft, not an implemented wire protocol.
