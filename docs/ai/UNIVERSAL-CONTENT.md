@@ -68,6 +68,33 @@ The seasonal fern metadata pilot maps its four existing regions to an explicit s
 
 ### Interactive relationship explorer
 
-The public Inspector opens a separate graph workspace from **Explore relationship web**. It derives static adjacency from the same public catalog's concept relationships, same-owner representations and direct render references (projected by the existing build traversal). On focus, the current discovery resolver evaluates capability offers in both directions; the existing material ranker supplies optional similarity suggestions. No new asset database, graph service, authored relationship duplication or automatic archive loading. A render dependency's graph endpoint is the canonical current catalog owner for navigation only; its source archive/member is recorded separately, so a bundled runtime reference is never silently replaced by the neighbor's archive. Historical or missing pins are unresolved nodes; hidden components may be displayed but cannot be opened through the graph.
+The public Inspector opens a contextual graph dock from **Explore relationship web**, alongside the same reusable Builder controller. It derives static adjacency from the same public catalog's concept relationships, same-owner representations and direct render references (projected by the existing build traversal). On focus, the current discovery resolver evaluates capability offers in both directions; the existing material ranker supplies optional similarity suggestions. No new asset database, graph service, authored relationship duplication or automatic archive loading. A render dependency's graph endpoint is the canonical current catalog owner for navigation only; its source archive/member is recorded separately, so a bundled runtime reference is never silently replaced by the neighbor's archive. Historical or missing pins are unresolved nodes; hidden components may be displayed but cannot be opened through the graph.
 
 The view is bounded to 32 nodes (core limit 40), one or two static hops and 160 displayed edges; dynamic evaluation is focus-local, sampled to eight matches per status/query and up to eight reverse offers. Full query counts may overlap; this is a neighborhood preview, not a complete global topology. Nodes are re-centered through click/keyboard, with back/forward history, zoom/pan, filters and an accessible list. The evidence panel distinguishes semantic declarations, representations, direct render dependencies, derived matches, incomplete/contradicted evidence and similarity. No graph link authorizes attachment, download or gameplay. Native browser qualification covers real published fern/HUD metadata, keyboard navigation, filters, exact preview navigation, no neighbor ZIP fetch during graph traversal and mobile bounds. Legacy entries without exact published ownership remain available through the normal browser; no artificial graph edges are invented.
+
+## Current implementation roadmap: platform alignment (2026-11-30)
+
+This updates execution order, not the manifest or rules authority above.
+Use [organization ADR 001](https://github.com/Superior-MI-Labs/.github/blob/main/docs/architecture/ADR-001-platform-capabilities.md)
+and [coordination #2](https://github.com/Superior-MI-Labs/.github/issues/2) for
+cross-project dependencies; [Atlas #53](https://github.com/Superior-MI-Labs/Superior-MI-Icon-Atlas/issues/53)
+tracks implementation. Live repository evidence supersedes older continuity
+snapshots.
+
+| Milestone | Status and exit gate |
+|---|---|
+| Qualified unified workspace | PR #69 includes #63–68 by ancestry; exact head 43bed2276ef7a1a63d563b047d3463d382120f94, CI 46379195974 success; merged at 9dd5c6ed0fac3c9199c1018db088b6881e28d8ba. Publication must separately pass retained-archive and hosted-byte verification. |
+| Public discovery / agent parity | Existing four bounded operations, exact catalog and archive provenance, shared parity fixture. Plugin/Worlds consume pinned qualified source and the same catalog bytes; compare exact positive/negative cases. Plugin owner controls tool exposure. Public lookup does not need extension or a cloud account resource. |
+| Creator usability and content quality | Verify deployed workspace manually, refine composition/editing and inspect actual assets; expand metadata only from qualified examples. Preserve local bag privacy and existing asset QA. |
+| Worlds and Tabletop pilots | Worlds owns scene, geometry, revisions and transactions; Tabletop owns rules/instances. Prove exact pinned material/state/assembly and equipment/recipe definitions through real downstream tests. No duplicated catalog, renderer or gameplay runtime. |
+| Account-owned collections | Design a small collection of immutable resource references only after Hub/account isolation and reviewed application authorization; revision-bound proposal/commit, no private upload or implicit sync. No new central database or service required. |
+| Local AI workspace | Wait for independent device proof, real authenticated gateway echo, local grant, revocation/cancellation and reviewed structured document exchange. First use explicit bounded proposal against current Builder revision; no automatic edits or private My Bag export. |
+| Broader asset semantics | Continue existing typed concept/functional/spatial pilots with host qualification, and governed content production. Avoid speculative migration and unsupported host behavior. |
+
+Reviewed interoperability baseline: OpenAI-Plugin main
+c65b7c7d8a98eb4e78036623ef7d28d5ca09c8a0 (hosted diagnostic works; hosted
+Nexus not exposed in the observed session); Browser-Extension main
+0939c7364b8fc9b5fe9936200c1adf4a088d93f1 (v0.4.13 local workspace);
+Atlas Worlds main a600f3a2042614d6f6cd0231d63f2931877dbf41 (creator workflow).
+Both connected MCP diagnostics reported browserBridge not-connected.
+Review live owners again before modifying any cross-project contract.
