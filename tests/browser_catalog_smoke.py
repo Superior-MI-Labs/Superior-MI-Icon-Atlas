@@ -901,6 +901,55 @@ def check_relationship_explorer(browser, url):
     print("Relationship explorer: authored fern/HUD, filtering, navigation, no neighbor ZIP loads and mobile PASS")
 
 
+def check_catalog_presentation(browser, url):
+    # This is an owner-local presentation mode, not an iframe security sandbox.
+    # Block access to browser-private stores so a regression cannot silently
+    # mount Builder or read My Bag while browsing the public catalog.
+    context=browser.new_context(viewport={"width":1280,"height":900})
+    context.add_init_script("""() => {
+        window.__catalogPrivateReads=[];
+        for(const name of ['indexedDB','localStorage','sessionStorage']){
+            Object.defineProperty(window,name,{configurable:true,get(){
+                window.__catalogPrivateReads.push(name);
+                throw Error('Private store unavailable in catalog fixture');
+            }});
+        }
+    }""")
+    page=context.new_page()
+    requests=[]; errors=[]
+    page.on('request',lambda request: requests.append(request.url))
+    page.on('pageerror',lambda error: errors.append(str(error)))
+    forbidden='#builder-panel,#builder-open,#send-builder,#add-builder-layer,#open-builder,a[href^="builder.html"],script[src="builder.js"],script[src="bag-store.js"],a.showcase-link'
+    try:
+        page.goto(url+'catalog.html?view=assets&query=healthbar',wait_until='domcontentloaded')
+        expect(page.locator('body')).to_have_attribute('data-presentation','catalog')
+        expect(page.locator('#gallery .asset-tile').first).to_be_visible(timeout=20000)
+        expect(page.locator(forbidden)).to_have_count(0)
+        card=page.locator('#gallery .asset-tile').first
+        assert not card.evaluate('(el)=>el.draggable')
+        card.click()
+        expect(page.locator('#download-png')).to_be_enabled(timeout=20000)
+        expect(page.locator('#detail')).to_be_visible()
+        expect(page.locator(forbidden)).to_have_count(0)
+        page.reload(wait_until='domcontentloaded')
+        expect(page.locator('#download-png')).to_be_enabled(timeout=20000)
+        expect(page.locator('#detail')).to_be_visible()
+        page.locator('#close').click()
+        expect(page.locator('#detail')).to_be_hidden()
+        page.locator('.browse-nav [data-view="collections"]').click()
+        expect(page.locator('#family-directory .collection-card').first).to_be_visible()
+        expect(page.locator(forbidden)).to_have_count(0)
+        page.set_viewport_size({"width":390,"height":844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+        assert '/catalog.html' in page.url
+        assert not page.evaluate('window.__catalogPrivateReads'), 'Private storage access in catalog'
+        assert not any(re.search(r'/(?:builder[.]html|builder[.]js|builder[.]css|bag-store[.]js)(?:[?]|$)',request) for request in requests), requests
+        assert not errors,errors
+    finally:
+        context.close()
+    print('Catalog-only presentation: real browse, preview, reload, collections, responsive layout and no Builder/store access PASS')
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--published-only',action='store_true');args=parser.parse_args()
     assert (SITE / "public-catalog.json").exists(), "Build site before browser smoke"
@@ -921,6 +970,7 @@ def main():
                 check_composition_template(browser, url)
                 check_relationship_explorer(browser, url)
                 check_docked_builder(browser, url)
+                check_catalog_presentation(browser, url)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)
