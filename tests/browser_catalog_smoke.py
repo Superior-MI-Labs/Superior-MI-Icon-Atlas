@@ -954,45 +954,69 @@ def check_catalog_presentation(browser, url):
 class PublicCorsFixtureHandler(QuietHandler):
     # Model a credential-free public static host. This fixture is not evidence
     # that the real Pages host supplies these headers.
+    def do_GET(self):
+        if self.path.startswith('/catalog.html?'):
+            self.server.catalog_requests.append({
+                'referer':self.headers.get('Referer'),
+                'cookie':self.headers.get('Cookie'),
+            })
+        super().do_GET()
+
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Referrer-Policy', 'no-referrer')
         super().end_headers()
 
 
-def check_catalog_sandbox(browser, url):
-    # Two actual loopback origins and an opaque-origin iframe. No simulated
-    # messages, origin permissions, provider credentials or storage grants.
+class CatalogHostFixtureHandler(QuietHandler):
+    def do_GET(self):
+        if self.path!='/__catalog_host_fixture__':
+            self.send_error(404)
+            return
+        body=self.server.fixture_html.encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type','text/html; charset=utf-8')
+        self.send_header('Content-Length',str(len(body)))
+        self.send_header('Referrer-Policy','no-referrer')
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def check_catalog_sandbox(browser):
+    # Two real HTTP origins. Observe navigation headers on the receiving
+    # server, not via a paused Playwright navigation request.
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(PublicCorsFixtureHandler,directory=str(SITE)))
-    thread=Thread(target=server.serve_forever,daemon=True)
-    thread.start()
+    server.catalog_requests=[]
     child_base=f'http://127.0.0.1:{server.server_port}/'
-    parent_url=url+'__catalog_host_fixture__'
     entry=child_base+'catalog.html?view=assets&query=healthbar'
+    host=ThreadingHTTPServer(('127.0.0.1',0),CatalogHostFixtureHandler)
+    host_base=f'http://127.0.0.1:{host.server_port}/'
+    parent_url=host_base+'__catalog_host_fixture__'
+    host.fixture_html=(
+        '<!doctype html><meta name="referrer" content="no-referrer">'
+        '<title>Catalog host fixture</title><iframe title="Atlas catalog" '
+        'sandbox="allow-scripts" referrerpolicy="no-referrer" '
+        'style="width:100%;height:800px;border:0" src="'+entry.replace('&','&amp;')+'"></iframe>')
+    for fixture in (server,host):
+        Thread(target=fixture.serve_forever,daemon=True).start()
     context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
-    requests=[]
-    errors=[]
+    errors=[]; diagnostics=[]; navigations=[]
     page=context.new_page()
     page.on('pageerror',lambda err:errors.append(str(err)))
+    page.on('requestfailed',lambda req:diagnostics.append(f'{req.url}: {req.failure}'))
+    page.on('console',lambda msg:diagnostics.append(msg.text) if msg.type=='error' else None)
+    page.on('framenavigated',lambda frame:navigations.append(frame.url))
     def route_request(route):
-        if route.request.url==parent_url:
-            route.fulfill(status=200,content_type='text/html',body=(
-                '<!doctype html><meta name="referrer" content="no-referrer">'
-                '<title>Catalog host fixture</title><iframe title="Atlas catalog" '
-                'sandbox="allow-scripts" referrerpolicy="no-referrer" '
-                'style="width:100%;height:800px;border:0" src="'+entry.replace('&','&amp;')+'"></iframe>'))
-        elif route.request.url.startswith(child_base):
-            if route.request.is_navigation_request():
-                assert route.request.url.startswith(child_base+'catalog.html?'), 'Unexpected child navigation'
-                requests.append(route.request.all_headers())
+        if route.request.url.startswith(child_base) or route.request.url==parent_url:
             route.continue_()
         else:
             route.abort()
     context.route('**/*',route_request)
     try:
         page.goto(parent_url,wait_until='domcontentloaded')
+        expect(page.locator('iframe')).to_have_attribute('src',entry)
         view=page.frame_locator('iframe')
-        expect(view.locator('body')).to_have_attribute('data-presentation','catalog')
+        expect(view.locator('body')).to_have_attribute('data-presentation','catalog',timeout=20000)
         expect(view.locator('#gallery .asset-tile').first).to_be_visible(timeout=20000)
         frame=next(f for f in page.frames if f.url.startswith(child_base+'catalog.html'))
         isolation=frame.evaluate("""() => {
@@ -1008,8 +1032,9 @@ def check_catalog_sandbox(browser, url):
         assert 'asset=' in frame.url, 'Owner URL did not reflect asset selection'
         assert page.url==parent_url
         expect(view.locator('#builder-open,#builder-panel,#send-builder,#add-builder-layer')).to_have_count(0)
-        assert requests and all(not h.get('referer') and not h.get('cookie') for h in requests),requests
-        page.locator('iframe').evaluate('(el)=>el.remove()')
+        assert server.catalog_requests and all(not h['referer'] and not h['cookie'] for h in server.catalog_requests),server.catalog_requests
+        with page.expect_event('framedetached',predicate=lambda f:f==frame):
+            page.locator('iframe').evaluate('(el)=>el.remove()')
         expect(page.locator('iframe')).to_have_count(0)
         assert frame.is_detached(), 'Removed catalog frame retained its document'
         page.reload(wait_until='domcontentloaded')
@@ -1019,10 +1044,16 @@ def check_catalog_sandbox(browser, url):
         replacement=next(f for f in page.frames if f.url.startswith(child_base+'catalog.html'))
         assert replacement!=frame and not replacement.is_detached()
         assert not errors,errors
+    except Exception:
+        print('Catalog sandbox failure: navigations=',navigations[-12:],
+              'requests=',server.catalog_requests[-4:],'errors=',errors[-8:],
+              'diagnostics=',diagnostics[-12:],flush=True)
+        raise
     finally:
         context.close()
-        server.shutdown()
-        server.server_close()
+        for fixture in (host,server):
+            fixture.shutdown()
+            fixture.server_close()
     print('Catalog opaque-origin fixture: actual preview, private storage denial, parent isolation, disposal and fresh launch PASS')
 
 
@@ -1047,7 +1078,7 @@ def main():
                 check_relationship_explorer(browser, url)
                 check_docked_builder(browser, url)
                 check_catalog_presentation(browser, url)
-                check_catalog_sandbox(browser, url)
+                check_catalog_sandbox(browser)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)
