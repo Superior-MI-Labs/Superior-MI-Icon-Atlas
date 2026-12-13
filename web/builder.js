@@ -7,6 +7,8 @@
   const $ = id => root.getElementById(id);
   const Timeline = window.VisualAtlasTimeline, VisualCore = window.VisualAtlasVisualCore;
   if(!VisualCore)throw Error('Missing visual-core.js');
+  const CompositionDraft=window.VisualAtlasCompositionDraft;
+  if(!CompositionDraft)throw Error('Missing composition-draft.js');
   const Collections = window.VisualAtlasCollections, BagStore = window.VisualAtlasBagStore, Interactions = window.VisualAtlasInteraction, Slots = window.VisualAtlasSlots, Inputs = window.VisualAtlasInputs, Search = window.VisualAtlasSearch, Stats = window.VisualAtlasStats;
   if(!Collections)throw Error('Missing collection-core.js');
   if(!Interactions)throw Error('Missing interaction-core.js');
@@ -743,26 +745,7 @@
     scene.layers.push({asset:id,x:0,y:0,enabled:true,values,tracks:[],w:Math.min(w,2048),h:Math.min(h,2048),opacity:1,...(preset?{preset}:{}),...(state?{state}:{})});
     scene.selectedLayer=scene.layers.length-1;showComposition();
   }
-  // Editable copies are deliberately limited to the exact simple scene
-  // representation emitted by this Builder. More complex authored assets
-  // can be added as nested layers without destroying their semantics.
-  function editableScene(asset){
-    if(asset?.kind!=='composition'||!asset.id.startsWith('smi.user.')||!asset.layers?.length)return null;
-    const rootKeys=new Set(['id','kind','name','size_px','duration_ms','playback','layers','license','texture','source','ownerBag','sourcePack','sourceGroup','sourceLabel','pack']);
-    const layerKeys=new Set(['id','asset','offset_px','size_px','opacity','tracks','state','input_values','preset']);
-    const pair=(v,min,max)=>Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=min&&n<=max);
-    if(Object.keys(asset).some(k=>!rootKeys.has(k))||!pair(asset.size_px,16,4096)||!Number.isInteger(asset.duration_ms)||asset.duration_ms<100||asset.duration_ms>600000||!['loop','once','pingpong'].includes(asset.playback))return null;
-    const layers=[];
-    for(const l of asset.layers){
-      const target=library.get(l.asset);
-      if(Object.keys(l).some(k=>!layerKeys.has(k))||!target||!pair(l.offset_px,-4096,4096)||!pair(l.size_px,1,4096)||!Number.isFinite(l.opacity)||l.opacity<0||l.opacity>1)return null;
-      if(l.preset&&(target.kind!=='composition'||!Object.hasOwn(target.presets||{},l.preset)))return null;
-      if(l.state&&(target.kind!=='state_set'||!Object.hasOwn(target.states,l.state)))return null;
-      if(Object.entries(l.input_values||{}).some(([k,v])=>!Slots.accepts(target.inputs?.[k],v)))return null;
-      layers.push({asset:l.asset,x:l.offset_px[0],y:l.offset_px[1],w:l.size_px[0],h:l.size_px[1],opacity:l.opacity,enabled:true,values:structuredClone(l.input_values||{}),tracks:structuredClone(l.tracks||[]),...(l.state?{state:l.state}:{}),...(l.preset?{preset:l.preset}:{})});
-    }
-    return layers;
-  }
+  const editableScene=asset=>CompositionDraft.editableLayers(asset,id=>library.get(id),Slots.accepts);
   function editSceneCopy(){
     const a=library.get(ui.selected),layers=editableScene(a);
     if(!layers){setStatus('This asset must remain a nested composition; its authored semantics cannot be flattened into editable layers.',true);return;}
@@ -836,7 +819,7 @@
     let rootId=selected;
     const assets=[...all].map(id=>structuredClone(library.get(id)));
     if(hasLayers){rootId='smi.user.'+slug($('composition-name').value)+'.composition';if(all.has(rootId))throw Error('Composition ID conflicts with existing asset ID');
-      assets.push({id:rootId,name:$('composition-name').value||'My Visual Asset',kind:'composition',size_px:[range($('canvas-width').value,16,4096),range($('canvas-height').value,16,4096)],duration_ms:timeline.duration,playback:timeline.playback,layers:scene.layers.filter(l=>l.enabled).map((l,i)=>({id:'layer-'+i,asset:l.asset,offset_px:[l.x,l.y],size_px:[l.w,l.h],opacity:l.opacity,...(l.tracks?.length?{tracks:structuredClone(l.tracks)}:{}),...(Object.keys(l.values||{}).length?{input_values:l.values}:{}),...(l.state?{state:l.state}:{}),...(l.preset?{preset:l.preset}:{})}))});
+      assets.push({id:rootId,name:$('composition-name').value||'My Visual Asset',kind:'composition',size_px:[range($('canvas-width').value,16,4096),range($('canvas-height').value,16,4096)],duration_ms:timeline.duration,playback:timeline.playback,layers:CompositionDraft.serializeLayers(scene.layers)});
     }
     if(!hasLayers&&selected){
       const root=assets.find(a=>a.id===selected);

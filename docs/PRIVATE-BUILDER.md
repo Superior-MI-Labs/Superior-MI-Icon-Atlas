@@ -36,3 +36,7 @@ Open `http://localhost:8000/builder.html`, or host the generated `site/` files f
 ## Architecture boundaries
 
 The site is a **read-only projection** of the authoritative Icon Atlas manifest, and a **user-owned ephemeral workspace** for newly authored packs. New private assets do **not** automatically edit the original 20 sheets. A published pack must be reviewed and committed through the normal source workflow. The same `smi-visual-pack/1` bundle can be loaded by a native renderer or browser, with host code owning application-specific input events.
+
+### Editable composition conversion
+
+`web/composition-draft.js` is a small Builder-owned pure module. It admits only the simple composition shapes the Builder can represent without losing authored behavior, and serializes enabled draft layers back to the existing manifest shape. It accepts the existing asset lookup and slot validation functions, never owns the library, draft session, renderer, ZIP writer or persistence. Complex authored compositions remain nested assets. Editable copies and export payloads copy mutable layer input/track data rather than sharing the source object. Standalone and docked Builder use the same module; existing pack schemas and identities do not change.
