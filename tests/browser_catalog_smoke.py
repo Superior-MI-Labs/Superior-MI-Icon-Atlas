@@ -906,7 +906,7 @@ def check_catalog_presentation(browser, url):
     # Block access to browser-private stores so a regression cannot silently
     # mount Builder or read My Bag while browsing the public catalog.
     context=browser.new_context(viewport={"width":1280,"height":900})
-    context.add_init_script("""() => {
+    context.add_init_script("""(() => {
         window.__catalogPrivateReads=[];
         for(const name of ['indexedDB','localStorage','sessionStorage']){
             Object.defineProperty(window,name,{configurable:true,get(){
@@ -914,7 +914,7 @@ def check_catalog_presentation(browser, url):
                 throw Error('Private store unavailable in catalog fixture');
             }});
         }
-    }""")
+    })()""")
     page=context.new_page()
     requests=[]; errors=[]
     page.on('request',lambda request: requests.append(request.url))
@@ -923,6 +923,7 @@ def check_catalog_presentation(browser, url):
     try:
         page.goto(url+'catalog.html?view=assets&query=healthbar',wait_until='domcontentloaded')
         expect(page.locator('body')).to_have_attribute('data-presentation','catalog')
+        assert page.evaluate('window.__catalogPrivateReads') == [], 'Private store fixture missing or storage access detected'
         expect(page.locator('#gallery .asset-tile').first).to_be_visible(timeout=20000)
         expect(page.locator(forbidden)).to_have_count(0)
         card=page.locator('#gallery .asset-tile').first
@@ -942,7 +943,7 @@ def check_catalog_presentation(browser, url):
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
         assert '/catalog.html' in page.url
-        assert not page.evaluate('window.__catalogPrivateReads'), 'Private storage access in catalog'
+        assert page.evaluate('window.__catalogPrivateReads') == [], 'Private store fixture missing or storage access detected'
         assert not any(re.search(r'/(?:builder[.]html|builder[.]js|builder[.]css|bag-store[.]js)(?:[?]|$)',request) for request in requests), requests
         assert not errors,errors
     finally:
