@@ -173,11 +173,32 @@ def check(page,published_only=False):
     expect(page.locator('#play')).to_have_text('Play')
     page.wait_for_timeout(250)
     expect(time_label).to_have_text(paused)
-    page.locator("#close").click()
-    page.locator('#gallery .asset-tile').first.click()
-    expect(page.locator('#play')).to_have_text('Pause')
-    expect(page.locator('#download-png')).to_be_enabled(timeout=20000)
-    page.locator('#close').click()
+    # Observe the existing inspector scheduler, not all browser animation work.
+    # Verify the active loop is real before asserting that closing stops it.
+    page.evaluate("""() => {
+        const original=window.requestAnimationFrame;
+        let scheduled=0;
+        window.requestAnimationFrame=function(callback){
+            if(callback.name==='tick')scheduled++;
+            return original.call(window,callback);
+        };
+        window.__atlasPreviewFrames={count:()=>scheduled,restore:()=>{window.requestAnimationFrame=original;delete window.__atlasPreviewFrames;}};
+    }""")
+    try:
+        page.wait_for_function('() => window.__atlasPreviewFrames.count()>0')
+        page.locator("#close").click()
+        expect(page.locator('#detail')).not_to_have_attribute('open','')
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+        idle=page.evaluate('() => window.__atlasPreviewFrames.count()')
+        page.wait_for_timeout(350)
+        assert page.evaluate('() => window.__atlasPreviewFrames.count()')==idle, 'Inspector scheduled frames after close'
+        page.locator('#gallery .asset-tile').first.click()
+        expect(page.locator('#play')).to_have_text('Pause')
+        expect(page.locator('#download-png')).to_be_enabled(timeout=20000)
+        page.wait_for_function('(idle) => window.__atlasPreviewFrames.count()>idle',arg=idle)
+        page.locator('#close').click()
+    finally:
+        page.evaluate('() => window.__atlasPreviewFrames.restore()')
 
     # A playable demo remains the canonical published Sky asset, but gets
     # a separate direct-play link in its normal search card and detail view.
