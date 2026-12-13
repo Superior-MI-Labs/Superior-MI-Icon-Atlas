@@ -106,3 +106,7 @@ Browser smoke exercises actual catalog traversal, keyboard activation, back/forw
 branch truncation, viewport retention, mobile and no neighbor ZIP loads. The public
 catalog and Builder APIs remain unchanged. This is an internal module boundary,
 not a generic graph SDK or independent service.
+
+## Hub integration preparation: public preview visibility
+
+The operator prioritizes Visual Atlas and Interactive Tabletop before Nexus for future Hub presentation integration. The public catalog retains its existing rendering clock, asset resolver and navigation. The browser preview frame loop now cancels its pending animation frame when the document becomes hidden and restarts with a fresh timestamp when visible, preserving user Play/Pause intent; a late offscreen detail result cannot repaint a hidden document. Builder has a separate existing owner-managed visibility control and is not changed by this slice. The browser smoke uses controlled visibility events and the real preview clock to verify freeze, resume and paused state. This is only owner-local rendering preparation: it is not a cross-origin Hub suspension contract, does not cancel all archive/network work, does not serialize private Builder state and does not authorize embedding or access to private bags. Independent launch remains the supported path until the owner and Hub qualify explicit presentation and lifecycle boundaries.
