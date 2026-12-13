@@ -156,14 +156,21 @@ def check(page,published_only=False):
     expect(page.locator('#play')).to_have_text('Pause')
     page.locator('#step').click()
     expect(page.locator('#play')).to_have_text('Play')
+    # Step updates the clock immediately but the label is painted on the next
+    # preview frame. Establish the paused baseline after that frame.
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    paused=time_label.inner_text()
     page.evaluate("""() => {
         Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
         document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_timeout(250)
+    expect(time_label).to_have_text(paused)
+    page.evaluate("""() => {
         delete document.hidden;
         document.dispatchEvent(new Event('visibilitychange'));
     }""")
     expect(page.locator('#play')).to_have_text('Play')
-    paused=time_label.inner_text()
     page.wait_for_timeout(250)
     expect(time_label).to_have_text(paused)
     page.locator("#close").click()
