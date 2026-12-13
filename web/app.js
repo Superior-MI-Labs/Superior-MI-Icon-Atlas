@@ -7,14 +7,15 @@
   const entryById=new Map();
   let entries=[],matches=[],shown=0,current=null,clock=0,playing=true,previous=0;
   let previewFrame=null;
-  // Document visibility is an owner-local rendering guard, not a Hub session
-  // or permission. Keep the existing animation clock and user Play/Pause state.
+  // Only an active, visible inspector owns the preview frame loop.
+  // This is owner-local rendering policy, not a Hub session or permission.
+  function previewActive(){return !document.hidden&&Boolean(current)&&$('detail').open;}
   function schedulePreviewFrame(){
-    if(!document.hidden&&previewFrame===null)previewFrame=requestAnimationFrame(tick);
+    if(previewActive()&&previewFrame===null)previewFrame=requestAnimationFrame(tick);
   }
   function updatePreviewVisibility(){
     previous=0;
-    if(document.hidden){
+    if(!previewActive()){
       if(previewFrame!==null)cancelAnimationFrame(previewFrame);
       previewFrame=null;
     }else schedulePreviewFrame();
@@ -695,7 +696,7 @@
     panel.hidden=!list.children.length;
   }
   async function openDetail(a,{fromGraph=false}={}){
-    const token=++activePreview;current=null;clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
+    const token=++activePreview;current=null;updatePreviewVisibility();clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
     lastDetailSignature=null;$('play').textContent='Pause';$('time-value').textContent='0.0s';
     const canvas=$('detail-canvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.dataset.interactive='false';
     $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;$('send-builder').disabled=true;$('add-builder-layer').disabled=true;
@@ -745,8 +746,8 @@
       $('send-builder').disabled=!builderAsset(a);$('add-builder-layer').disabled=$('send-builder').disabled;
       for(const id of ['download-asset','copy-id','copy-link'])$(id).disabled=false;
       const url=new URL(location.href);url.searchParams.set('asset',a.id);
-      history.replaceState(null,'',url);
-    }catch(e){if(token===activePreview){current=null;if($('detail').open)$('detail').close();notify('Preview failed: '+e.message);}}
+      history.replaceState(null,'',url);updatePreviewVisibility();
+    }catch(e){if(token===activePreview){current=null;updatePreviewVisibility();if($('detail').open)$('detail').close();notify('Preview failed: '+e.message);}}
   }
   async function downloadAsset(){if(!current)return;
     if(current.legacy){
@@ -778,7 +779,7 @@
   function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
   function tick(ts){
     previewFrame=null;
-    if(document.hidden){previous=0;return;}
+    if(!previewActive()){previous=0;return;}
     if(!previous)previous=ts;const dt=Math.min(80,ts-previous);previous=ts;if(playing)clock+=dt;
     const a=current;if(a&&$('detail').open&&!detailRendering){
       const data=context(a.pack);
@@ -794,7 +795,7 @@
           // Render offscreen so a slow previous selection cannot overwrite the new one.
           const canvas=document.createElement('canvas');
           paint(canvas,a,clock,{controls:{...controls},state:chosenState,preset,slots:{...slotChoices}}).then(()=>{
-            if(document.hidden||token!==activePreview||current?.id!==a.id)return;
+            if(!previewActive()||token!==activePreview||current?.id!==a.id)return;
             const target=$('detail-canvas');target.width=canvas.width;target.height=canvas.height;
             target.getContext('2d').drawImage(canvas,0,0);lastDetailSignature=signature;$('download-png').disabled=false;
             const repeat=$('controls').querySelector('canvas[data-material-repeat]');if(repeat){const ctx=repeat.getContext('2d'),w=repeat.width/2,h=repeat.height/2;ctx.clearRect(0,0,repeat.width,repeat.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)ctx.drawImage(canvas,x*w,y*h,w,h);}
@@ -853,7 +854,7 @@
   $('copy-id').onclick=()=>{if(current)navigator.clipboard.writeText(current.id).then(()=>notify('Asset ID copied')).catch(()=>notify('Clipboard unavailable'))};
   $('copy-link').onclick=()=>{if(current){const url=new URL(location.href);url.searchParams.set('asset',current.id);navigator.clipboard.writeText(url.href).then(()=>notify('Asset link copied')).catch(()=>notify('Clipboard unavailable'))}};
   $('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{
-    setDock(null);current=null;activePreview++;
+    setDock(null);current=null;activePreview++;updatePreviewVisibility();
     const url=new URL(location.href);url.searchParams.delete('asset');url.searchParams.delete('icon');history.replaceState(null,'',url);
   });
   $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
@@ -861,5 +862,5 @@
   $('download-png').onclick=()=>{if(!current)return;const id=current.id,canvas=$('detail-canvas');canvas.toBlob(b=>b?save(b,id+'.png'):notify('PNG unavailable'),'image/png')};
   $('download-asset').onclick=()=>downloadAsset().catch(e=>notify('ZIP unavailable: '+e.message));
   document.addEventListener('visibilitychange',updatePreviewVisibility);
-  wireWorkspace();schedulePreviewFrame();init().catch(e=>{$('browse-error').textContent=e.message;$('browse-error').hidden=false;$('count').textContent='Catalog unavailable';});
+  wireWorkspace();init().catch(e=>{$('browse-error').textContent=e.message;$('browse-error').hidden=false;$('count').textContent='Catalog unavailable';});
 })();
