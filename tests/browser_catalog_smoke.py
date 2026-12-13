@@ -1162,7 +1162,7 @@ def main():
                 check_docked_builder(browser, url)
                 check_catalog_presentation(browser, url)
                 check_catalog_checkpoint(browser, url)
-            check_catalog_sandbox(browser)
+                check_catalog_sandbox(browser)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)
