@@ -12,6 +12,7 @@ from pathlib import Path
 from threading import Thread
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+from urllib.parse import urlsplit, urlencode
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -951,6 +952,58 @@ def check_catalog_presentation(browser, url):
     print('Catalog-only presentation: real browse, preview, reload, collections, responsive layout and no Builder/store access PASS')
 
 
+def check_catalog_checkpoint(browser,url):
+    # Replay the actual owner URL produced by real browsing into a fresh
+    # document using a fragment, rather than importing a second state model.
+    context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
+    page=context.new_page()
+    marker='#smi-catalog-workspace-v1='
+    requests=[];errors=[]
+    page.on('request',lambda req:requests.append(req.url))
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    try:
+        page.goto(url+'catalog.html?view=assets&query=healthbar',wait_until='domcontentloaded')
+        expect(page.locator('#gallery .asset-tile').first).to_be_visible(timeout=20000)
+        page.locator('#sort').select_option('name')
+        page.locator('#gallery .asset-tile').first.click()
+        expect(page.locator('#download-png')).to_be_enabled(timeout=30000)
+        asset=page.locator('#detail-id').inner_text()
+        checkpoint=urlsplit(page.url).query
+        assert 'asset=' in checkpoint and 'query=healthbar' in checkpoint and 'sort=name' in checkpoint
+        requests.clear()
+        page.goto(url+'catalog.html'+marker+checkpoint,wait_until='domcontentloaded')
+        expect(page.locator('#search')).to_have_value('healthbar',timeout=20000)
+        expect(page.locator('#sort')).to_have_value('name')
+        expect(page.locator('#download-png')).to_be_enabled(timeout=30000)
+        expect(page.locator('#detail-id')).to_have_text(asset)
+        assert not urlsplit(page.url).fragment
+        assert urlsplit(page.url).query==checkpoint, (page.url,checkpoint)
+        # Initial request does not contain the saved route/query. The browser
+        # later canonicalizes the owner URL locally via history.replaceState.
+        docs=[r for r in requests if urlsplit(r).path.endswith('/catalog.html')]
+        assert docs and all(not urlsplit(r).query for r in docs),docs
+        expect(page.locator('meta[name="referrer"]')).to_have_attribute('content','no-referrer')
+        # A stale asset is not silently replaced by some other asset.
+        page.goto(url+'catalog.html'+marker+urlencode({'view':'assets','query':'healthbar','asset':'not-a-real-checkpoint-asset'}),wait_until='domcontentloaded')
+        expect(page.locator('#search')).to_have_value('healthbar',timeout=20000)
+        expect(page.locator('#notice')).to_contain_text('Saved asset is no longer available')
+        expect(page.locator('#detail')).to_be_hidden()
+        assert 'asset=' not in urlsplit(page.url).query
+        for bad in ('query=healthbar&query=other','next=https%3A%2F%2Fexample.org','view=invalid','query='+('x'*513),'query=%FF','query=%00'):
+            page.goto(url+'catalog.html'+marker+bad,wait_until='domcontentloaded')
+            expect(page.locator('#notice')).to_contain_text('Saved catalog view was invalid',timeout=20000)
+            expect(page.locator('#search')).to_have_value('')
+            expect(page.locator('#detail')).to_be_hidden()
+            assert not urlsplit(page.url).fragment
+        page.goto(url+'index.html'+marker+'view=assets&query=healthbar',wait_until='domcontentloaded')
+        expect(page.locator('#count')).to_have_text(published_matches(),timeout=20000)
+        expect(page.locator('#search')).to_have_value('')
+        assert not errors,errors
+    finally:
+        context.close()
+    print('Catalog checkpoint: real owner route replay, asset resolution, malformed/stale rejection and standalone isolation PASS')
+
+
 class PublicCorsFixtureHandler(QuietHandler):
     # Model a credential-free public static host. This fixture is not evidence
     # that the real Pages host supplies these headers.
@@ -1107,7 +1160,8 @@ def main():
                 check_relationship_explorer(browser, url)
                 check_docked_builder(browser, url)
                 check_catalog_presentation(browser, url)
-                check_catalog_sandbox(browser)
+                check_catalog_checkpoint(browser, url)
+            check_catalog_sandbox(browser)
                 mobile = browser.new_page(viewport={"width": 390, "height": 844}, base_url=url)
                 mobile.goto(url, wait_until="networkidle")
                 expect(mobile.locator("#count")).to_have_text(published_matches(), timeout=20000)
