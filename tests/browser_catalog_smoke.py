@@ -990,6 +990,7 @@ def check_catalog_checkpoint(browser,url):
         expect(page.locator('#detail')).to_be_hidden()
         assert 'asset=' not in urlsplit(page.url).query
         for bad in ('query=healthbar&query=other','next=https%3A%2F%2Fexample.org','view=invalid','query='+('x'*513),'query=%FF','query=%00'):
+            page.goto('about:blank')  # force a fresh document even when only the fragment differs
             page.goto(url+'catalog.html'+marker+bad,wait_until='domcontentloaded')
             expect(page.locator('#notice')).to_contain_text('Saved catalog view was invalid',timeout=20000)
             expect(page.locator('#search')).to_have_value('')
