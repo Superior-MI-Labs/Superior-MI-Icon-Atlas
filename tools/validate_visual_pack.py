@@ -4,9 +4,12 @@ from __future__ import annotations
 import re
 import argparse
 import io
+import hashlib
 import json
+import lzma
 import sys
 import zipfile
+import zlib
 from pathlib import Path, PurePosixPath
 from PIL import Image
 from jsonschema import Draft202012Validator
@@ -226,12 +229,18 @@ def check(pack_path: Path):
             if not safe_path(i.filename): errors.append('Unsafe path: ' + i.filename)
             if (i.external_attr >> 16) & 0o170000 == 0o120000: errors.append('Symlink entry forbidden: ' + i.filename)
         if errors:return errors
-        if z.testzip() is not None:return ['Corrupted ZIP member']
+        try:
+            corrupt = z.testzip()
+        except (OSError, EOFError, RuntimeError, zipfile.BadZipFile, zlib.error, lzma.LZMAError) as exc:
+            return [f'Corrupted ZIP member: {exc}']
+        if corrupt is not None:return [f'Corrupted ZIP member: {corrupt}']
         candidates, index, index_path = [], None, None
         for name in sorted(files):
             if not name.endswith('.json'): continue
             try: data = json.loads(z.read(name))
             except (ValueError, UnicodeDecodeError): continue
+            # Supplemental JSON may be an array, scalar or null, not a manifest.
+            if not isinstance(data, dict): continue
             if data.get('schema') == 'smi-visual-pack/1':candidates.append((name, data))
             elif data.get('schema') == 'smi-visual-collection/1':
                 if index is not None:errors.append('Multiple collection indexes')
@@ -269,9 +278,17 @@ def check(pack_path: Path):
                 if full not in files:errors.append(f'Missing image {full}');continue
                 if z.getinfo(full).file_size > MAX_TEXTURE_BYTES:errors.append(f'Oversized image {full}');continue
                 try:
-                    with Image.open(io.BytesIO(z.read(full))) as img:
+                    raw = z.read(full)
+                    if 'sha256' in tex and hashlib.sha256(raw).hexdigest() != tex['sha256']:
+                        errors.append(f'Texture SHA-256 mismatch {full}')
+                    with Image.open(io.BytesIO(raw)) as img:
                         if img.size != (tex['width_px'], tex['height_px']):errors.append(f'Wrong image dimensions {full}')
-                        if img.width * img.height > MAX_TEXTURE_PIXELS:errors.append(f'Excessive image pixels {full}')
+                        if img.width * img.height > MAX_TEXTURE_PIXELS:
+                            errors.append(f'Excessive image pixels {full}')
+                        else:
+                            # Opening an image only parses headers; decode pixel data
+                            # within the existing member and pixel limits.
+                            img.load()
                 except Exception as exc: errors.append(f'Invalid image {full}: {exc}')
             for asset in pack['assets']:
                 errors.extend(validate_material_profiles(asset, pack['textures'].get(asset.get('texture'))))
