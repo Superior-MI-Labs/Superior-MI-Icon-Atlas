@@ -134,8 +134,45 @@ def check(page,published_only=False):
     page.locator("#detail[open]").wait_for(timeout=20000)
     assert page.locator("#detail-tags span").count() >= 1, "No manifest keywords in inspector"
     expect(page.locator('#download-png')).to_be_enabled(timeout=20000)
+    # Exercise the actual visibility event handler with controlled visibility.
+    # Headless Chromium can keep all tabs visible; this is a deterministic
+    # visibility fixture, not a claim about an external Hub suspension.
+    time_label=page.locator('#time-value')
+    initial=time_label.inner_text()
+    expect(time_label).not_to_have_text(initial,timeout=3000)
+    page.evaluate("""() => {
+        Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    frozen=time_label.inner_text()
+    page.wait_for_timeout(350)
+    expect(time_label).to_have_text(frozen)
+    page.evaluate("""() => {
+        Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});
+        document.dispatchEvent(new Event('visibilitychange'));
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    expect(time_label).not_to_have_text(frozen,timeout=3000)
+    expect(page.locator('#play')).to_have_text('Pause')
     page.locator('#step').click()
     expect(page.locator('#play')).to_have_text('Play')
+    # Step updates the clock immediately but the label is painted on the next
+    # preview frame. Establish the paused baseline after that frame.
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    paused=time_label.inner_text()
+    page.evaluate("""() => {
+        Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_timeout(250)
+    expect(time_label).to_have_text(paused)
+    page.evaluate("""() => {
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    expect(page.locator('#play')).to_have_text('Play')
+    page.wait_for_timeout(250)
+    expect(time_label).to_have_text(paused)
     page.locator("#close").click()
     page.locator('#gallery .asset-tile').first.click()
     expect(page.locator('#play')).to_have_text('Pause')

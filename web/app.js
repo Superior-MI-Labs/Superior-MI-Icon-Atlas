@@ -6,6 +6,19 @@
   const legacyAssets=new Map(),collections=new Map(),conceptIndex=new Map(),pending=new Map(),loaded=new Map();
   const entryById=new Map();
   let entries=[],matches=[],shown=0,current=null,clock=0,playing=true,previous=0;
+  let previewFrame=null;
+  // Document visibility is an owner-local rendering guard, not a Hub session
+  // or permission. Keep the existing animation clock and user Play/Pause state.
+  function schedulePreviewFrame(){
+    if(!document.hidden&&previewFrame===null)previewFrame=requestAnimationFrame(tick);
+  }
+  function updatePreviewVisibility(){
+    previous=0;
+    if(document.hidden){
+      if(previewFrame!==null)cancelAnimationFrame(previewFrame);
+      previewFrame=null;
+    }else schedulePreviewFrame();
+  }
   let preset=null,chosenState=null,controls={},slotChoices={};
   let activePreview=0,cardObserver,detailRendering=false,lastDetailSignature=null;
   let synonyms={},styleLabels={},taxonomy={dimensions:{},families:{}},view='discover';
@@ -763,7 +776,10 @@
     save(out,rootId+'.zip');
   }
   function save(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
-  function tick(ts){if(!previous)previous=ts;const dt=Math.min(80,ts-previous);previous=ts;if(playing)clock+=dt;
+  function tick(ts){
+    previewFrame=null;
+    if(document.hidden){previous=0;return;}
+    if(!previous)previous=ts;const dt=Math.min(80,ts-previous);previous=ts;if(playing)clock+=dt;
     const a=current;if(a&&$('detail').open&&!detailRendering){
       const data=context(a.pack);
       if(data){
@@ -778,7 +794,7 @@
           // Render offscreen so a slow previous selection cannot overwrite the new one.
           const canvas=document.createElement('canvas');
           paint(canvas,a,clock,{controls:{...controls},state:chosenState,preset,slots:{...slotChoices}}).then(()=>{
-            if(token!==activePreview||current?.id!==a.id)return;
+            if(document.hidden||token!==activePreview||current?.id!==a.id)return;
             const target=$('detail-canvas');target.width=canvas.width;target.height=canvas.height;
             target.getContext('2d').drawImage(canvas,0,0);lastDetailSignature=signature;$('download-png').disabled=false;
             const repeat=$('controls').querySelector('canvas[data-material-repeat]');if(repeat){const ctx=repeat.getContext('2d'),w=repeat.width/2,h=repeat.height/2;ctx.clearRect(0,0,repeat.width,repeat.height);for(let y=0;y<2;y++)for(let x=0;x<2;x++)ctx.drawImage(canvas,x*w,y*h,w,h);}
@@ -787,7 +803,7 @@
       }
       $('time-value').textContent=(clock/1000).toFixed(1)+'s';
     }
-    requestAnimationFrame(tick);
+    schedulePreviewFrame();
   }
   async function init(){
     const response=await fetch('public-catalog.json');if(!response.ok)throw Error('Public catalog unavailable');const bytes=await response.arrayBuffer();const index=JSON.parse(new TextDecoder().decode(bytes));if(index.schema!=='smi-public-catalog/1')throw Error('Unsupported public catalog');publicSnapshot={data:index,bytes};
@@ -844,5 +860,6 @@
   $('step').onclick=()=>{clock+=1000/12;playing=false;$('play').textContent='Play'};
   $('download-png').onclick=()=>{if(!current)return;const id=current.id,canvas=$('detail-canvas');canvas.toBlob(b=>b?save(b,id+'.png'):notify('PNG unavailable'),'image/png')};
   $('download-asset').onclick=()=>downloadAsset().catch(e=>notify('ZIP unavailable: '+e.message));
-  wireWorkspace();requestAnimationFrame(tick);init().catch(e=>{$('browse-error').textContent=e.message;$('browse-error').hidden=false;$('count').textContent='Catalog unavailable';});
+  document.addEventListener('visibilitychange',updatePreviewVisibility);
+  wireWorkspace();schedulePreviewFrame();init().catch(e=>{$('browse-error').textContent=e.message;$('browse-error').hidden=false;$('count').textContent='Catalog unavailable';});
 })();
