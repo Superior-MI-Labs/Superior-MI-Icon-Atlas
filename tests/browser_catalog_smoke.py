@@ -982,12 +982,16 @@ class CatalogHostFixtureHandler(QuietHandler):
         self.wfile.write(body)
 
 
-def check_catalog_sandbox(browser):
-    # Two real HTTP origins. Observe navigation headers on the receiving
-    # server, not via a paused Playwright navigation request.
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(PublicCorsFixtureHandler,directory=str(SITE)))
-    server.catalog_requests=[]
-    child_base=f'http://127.0.0.1:{server.server_port}/'
+def check_catalog_sandbox(browser, *, hosted_base=None):
+    # The same actual browser assertions run against the local CORS fixture
+    # and the official published child, without modifying hosted responses.
+    server=None
+    if hosted_base is None:
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(PublicCorsFixtureHandler,directory=str(SITE)))
+        server.catalog_requests=[]
+        child_base=f'http://127.0.0.1:{server.server_port}/'
+    else:
+        child_base=hosted_base
     entry=child_base+'catalog.html?view=assets&query=healthbar'
     host=ThreadingHTTPServer(('127.0.0.1',0),CatalogHostFixtureHandler)
     host_base=f'http://127.0.0.1:{host.server_port}/'
@@ -997,11 +1001,14 @@ def check_catalog_sandbox(browser):
         '<title>Catalog host fixture</title><iframe title="Atlas catalog" '
         'sandbox="allow-scripts" referrerpolicy="no-referrer" '
         'style="width:100%;height:800px;border:0" src="'+entry.replace('&','&amp;')+'"></iframe>')
-    for fixture in (server,host):
+    fixtures=(host,) if server is None else (host,server)
+    for fixture in fixtures:
         Thread(target=fixture.serve_forever,daemon=True).start()
     context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
-    errors=[]; diagnostics=[]; navigations=[]
+    errors=[]; diagnostics=[]; navigations=[]; catalog_requests=[]
     page=context.new_page()
+    page.on('request',lambda req:catalog_requests.append(req)
+            if req.is_navigation_request() and req.url.startswith(child_base+'catalog.html?') else None)
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.on('requestfailed',lambda req:diagnostics.append(f'{req.url}: {req.failure}'))
     page.on('console',lambda msg:diagnostics.append(msg.text) if msg.type=='error' else None)
@@ -1032,7 +1039,13 @@ def check_catalog_sandbox(browser):
         assert 'asset=' in frame.url, 'Owner URL did not reflect asset selection'
         assert page.url==parent_url
         expect(view.locator('#builder-open,#builder-panel,#send-builder,#add-builder-layer')).to_have_count(0)
-        assert server.catalog_requests and all(not h['referer'] and not h['cookie'] for h in server.catalog_requests),server.catalog_requests
+        # Observe browser request headers only after the navigation completes.
+        # No paused request header reads or synthetic hosted CORS headers.
+        assert catalog_requests, 'No observed catalog navigation'
+        assert all(not req.header_value('referer') and not req.header_value('cookie')
+                   for req in catalog_requests), 'Unexpected catalog navigation credentials or referrer'
+        if server is not None:
+            assert server.catalog_requests and all(not h['referer'] and not h['cookie'] for h in server.catalog_requests),server.catalog_requests
         with page.expect_event('framedetached',predicate=lambda f:f==frame):
             page.locator('iframe').evaluate('(el)=>el.remove()')
         expect(page.locator('iframe')).to_have_count(0)
@@ -1046,19 +1059,35 @@ def check_catalog_sandbox(browser):
         assert not errors,errors
     except Exception:
         print('Catalog sandbox failure: navigations=',navigations[-12:],
-              'requests=',server.catalog_requests[-4:],'errors=',errors[-8:],
+              'requests=',server.catalog_requests[-4:] if server is not None else len(catalog_requests),'errors=',errors[-8:],
               'diagnostics=',diagnostics[-12:],flush=True)
         raise
     finally:
         context.close()
-        for fixture in (host,server):
+        for fixture in fixtures:
             fixture.shutdown()
             fixture.server_close()
-    print('Catalog opaque-origin fixture: actual preview, private storage denial, parent isolation, disposal and fresh launch PASS')
+    mode='official hosted catalog' if hosted_base is not None else 'local CORS fixture'
+    print(f'Catalog opaque-origin {mode}: actual preview, private storage denial, parent isolation, disposal and fresh launch PASS')
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--published-only',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser()
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--published-only',action='store_true')
+    mode.add_argument('--hosted-catalog',action='store_true')
+    args=parser.parse_args()
+    if args.hosted_catalog:
+        # The release workflow runs with PYTHONPATH=. and no persisted Git
+        # credentials. The official URL stays owned by the existing verifier.
+        from tools.retain_archives import LIVE
+        with sync_playwright() as playwright:
+            browser=playwright.chromium.launch(headless=True,args=['--no-sandbox'])
+            try:
+                check_catalog_sandbox(browser,hosted_base=LIVE)
+            finally:
+                browser.close()
+        return
     assert (SITE / "public-catalog.json").exists(), "Build site before browser smoke"
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(SITE)))
     thread = Thread(target=server.serve_forever, daemon=True)
