@@ -120,6 +120,19 @@ def build_one_collection(slug, archive):
     return build_collection_archive(folder, archive, matches[0] if matches else None, records)
 
 
+def catalog_presentation(markup):
+    """Project the same public browser shell without standalone-only tools."""
+    start, end = '<!-- atlas-standalone -->', '<!-- /atlas-standalone -->'
+    count = markup.count(start)
+    if not count or markup.count(end) != count:
+        raise ValueError('Unbalanced Atlas presentation markers')
+    rendered, removed = re.subn(re.escape(start)+r'.*?'+re.escape(end), '', markup, flags=re.S)
+    body = '<body class="atlas-theme atlas-app">'
+    if removed != count or start in rendered or end in rendered or rendered.count(body) != 1:
+        raise ValueError('Invalid Atlas catalog presentation')
+    return rendered.replace(body, '<body class="atlas-theme atlas-app" data-presentation="catalog">', 1)
+
+
 def build(dest:Path|None=None):
     dest=Path(dest or ROOT/'site').resolve()
     m=load(ROOT)
@@ -130,6 +143,7 @@ def build(dest:Path|None=None):
     dest.mkdir(parents=True,exist_ok=True)
     for name in ('index.html','styles.css','public-search.js','relationship-view.js','app.js','builder.html','builder.css','timeline-core.js','visual-core.js','input-core.js','collection-core.js','zip-core.js','bag-store.js','interaction-core.js','stat-core.js','slot-core.js','slot-picker.js','asset-renderer.js','builder.js','ai-guide.html','sky-motion-lab.html'):
         shutil.copy2(ROOT/'web'/name,dest/name)
+    (dest/'catalog.html').write_text(catalog_presentation((ROOT/'web'/'index.html').read_text(encoding='utf-8')),encoding='utf-8')
     # Experimental preview sources; not a second Visual Atlas asset registry.
     motion_source=ROOT/'web'/'sky-motion-lab'
     motion_target=dest/'sky-motion-lab'
