@@ -148,7 +148,7 @@
     if(!catalogOnly||!location.hash.startsWith(CHECKPOINT_PREFIX))return;
     const url=new URL(location.href),raw=url.hash.slice(CHECKPOINT_PREFIX.length);
     url.hash='';
-    const p=new URLSearchParams(raw),seen=new Set();
+    const p=new URLSearchParams(raw.length<=4096?raw:''),seen=new Set();
     let valid=!url.search&&raw.length<=4096&&p.toString()===raw;
     for(const [key,value] of p){
       if(!CHECKPOINT_KEYS.has(key)||seen.has(key)||!value||
