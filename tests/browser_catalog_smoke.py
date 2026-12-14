@@ -12,7 +12,7 @@ from pathlib import Path
 from threading import Thread
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-from urllib.parse import urlsplit, urlencode
+from urllib.parse import urlsplit, urlencode, parse_qsl
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -977,7 +977,9 @@ def check_catalog_checkpoint(browser,url):
         expect(page.locator('#download-png')).to_be_enabled(timeout=30000)
         expect(page.locator('#detail-id')).to_have_text(asset)
         assert not urlsplit(page.url).fragment
-        assert urlsplit(page.url).query==checkpoint, (page.url,checkpoint)
+        # Parameter order can change when the owner rewrites browse state.
+        # Compare all decoded pairs (including multiplicity), not byte order.
+        assert sorted(parse_qsl(urlsplit(page.url).query,keep_blank_values=True))==sorted(parse_qsl(checkpoint,keep_blank_values=True)), (page.url,checkpoint)
         # Initial request does not contain the saved route/query. The browser
         # later canonicalizes the owner URL locally via history.replaceState.
         docs=[r for r in requests if urlsplit(r).path.endswith('/catalog.html')]
@@ -1009,8 +1011,9 @@ class PublicCorsFixtureHandler(QuietHandler):
     # Model a credential-free public static host. This fixture is not evidence
     # that the real Pages host supplies these headers.
     def do_GET(self):
-        if self.path.startswith('/catalog.html?'):
+        if urlsplit(self.path).path=='/catalog.html':
             self.server.catalog_requests.append({
+                'query':urlsplit(self.path).query,
                 'referer':self.headers.get('Referer'),
                 'cookie':self.headers.get('Cookie'),
             })
@@ -1062,7 +1065,7 @@ def check_catalog_sandbox(browser, *, hosted_base=None):
     errors=[]; diagnostics=[]; navigations=[]; catalog_requests=[]
     page=context.new_page()
     page.on('request',lambda req:catalog_requests.append(req)
-            if req.is_navigation_request() and req.url.startswith(child_base+'catalog.html?') else None)
+            if req.is_navigation_request() and urlsplit(req.url)._replace(query='',fragment='').geturl()==child_base+'catalog.html' else None)
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.on('requestfailed',lambda req:diagnostics.append(f'{req.url}: {req.failure}'))
     page.on('console',lambda msg:diagnostics.append(msg.text) if msg.type=='error' else None)
@@ -1091,6 +1094,8 @@ def check_catalog_sandbox(browser, *, hosted_base=None):
         expect(view.locator('#download-png')).to_be_enabled(timeout=30000)
         expect(view.locator('#detail')).to_be_visible()
         assert 'asset=' in frame.url, 'Owner URL did not reflect asset selection'
+        checkpoint=urlsplit(frame.url).query
+        selected=view.locator('#detail-id').inner_text()
         assert page.url==parent_url
         expect(view.locator('#builder-open,#builder-panel,#send-builder,#add-builder-layer')).to_have_count(0)
         # Observe browser request headers only after the navigation completes.
@@ -1110,6 +1115,38 @@ def check_catalog_sandbox(browser, *, hosted_base=None):
         expect(view.locator('#detail')).to_be_hidden()
         replacement=next(f for f in page.frames if f.url.startswith(child_base+'catalog.html'))
         assert replacement!=frame and not replacement.is_detached()
+        # Restore the exact owner route into a THIRD document, with the same
+        # sandbox flags. Both local and post-publication hosted modes exercise
+        # this path. Only the test runner observes the opaque frame's URL;
+        # the real parent has no such privilege and needs a separate contract.
+        with page.expect_event('framedetached',predicate=lambda f:f==replacement):
+            page.locator('iframe').evaluate('(el)=>el.remove()')
+        restored_url=child_base+'catalog.html#smi-catalog-workspace-v1='+checkpoint
+        assert host.fixture_html.count(entry.replace('&','&amp;'))==1
+        host.fixture_html=host.fixture_html.replace(entry.replace('&','&amp;'),restored_url.replace('&','&amp;'))
+        before=len(catalog_requests)
+        page.reload(wait_until='domcontentloaded')
+        view=page.frame_locator('iframe')
+        expect(view.locator('#search')).to_have_value('healthbar',timeout=20000)
+        expect(view.locator('#download-png')).to_be_enabled(timeout=30000)
+        expect(view.locator('#detail-id')).to_have_text(selected)
+        restored=next(f for f in page.frames if f.url.startswith(child_base+'catalog.html'))
+        assert restored!=replacement and not restored.is_detached()
+        assert restored.evaluate('self.origin')=='null'
+        assert restored.evaluate("""() => {
+            const denied=fn=>{try{fn();return false;}catch(e){return e.name==='SecurityError';}};
+            return denied(()=>parent.document)&&denied(()=>localStorage)&&denied(()=>sessionStorage)&&denied(()=>indexedDB.open('atlas-sandbox-probe'));
+        }""")
+        assert sorted(parse_qsl(urlsplit(restored.url).query,keep_blank_values=True))==sorted(parse_qsl(checkpoint,keep_blank_values=True))
+        assert not urlsplit(restored.url).fragment
+        assert len(catalog_requests)==before+1, 'Restore must use exactly one catalog document navigation'
+        assert not urlsplit(catalog_requests[-1].url).query, 'Checkpoint transmitted as HTTP query'
+        assert all(not req.header_value('referer') and not req.header_value('cookie') for req in catalog_requests)
+        if server is not None:
+            assert len(server.catalog_requests)==len(catalog_requests)
+            assert not server.catalog_requests[-1]['query']
+            assert all(not h['referer'] and not h['cookie'] for h in server.catalog_requests)
+        assert page.url==parent_url
         assert not errors,errors
     except Exception:
         print('Catalog sandbox failure: navigations=',navigations[-12:],
