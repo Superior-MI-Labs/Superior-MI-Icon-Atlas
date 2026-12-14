@@ -143,22 +143,52 @@
   // state model. A fragment avoids sending the saved search on initial HTTP
   // navigation. Only the catalog presentation consumes this versioned input.
   const CHECKPOINT_PREFIX='#smi-catalog-workspace-v1=';
+  const HUB_PREFIX='#smi-catalog-hub-v1=';
+  const HUB_ORIGIN='https://superior-mi-hub.onrender.com';
+  const CHECKPOINT_TYPE='smi.atlas.catalog.checkpoint.v1';
   const CHECKPOINT_KEYS=new Set(['view','query','scope','sort',...FACETS,'asset']);
-  function consumeCatalogCheckpoint(){
-    if(!catalogOnly||!location.hash.startsWith(CHECKPOINT_PREFIX))return;
-    const url=new URL(location.href),raw=url.hash.slice(CHECKPOINT_PREFIX.length);
-    url.hash='';
-    const p=new URLSearchParams(raw.length<=4096?raw:''),seen=new Set();
-    let valid=!url.search&&raw.length<=4096&&p.toString()===raw;
+  let checkpointInstance=null,checkpointReady=false,checkpointPending=false;
+  function parseCheckpoint(raw){
+    if(typeof raw!=='string'||raw.length>4096)return null;
+    const p=new URLSearchParams(raw),seen=new Set();
+    if(p.toString()!==raw)return null;
     for(const [key,value] of p){
       if(!CHECKPOINT_KEYS.has(key)||seen.has(key)||!value||
-        value.length>(key==='query'?512:256)||/[\x00-\x1f\x7f-\x9f]/.test(value))valid=false;
+        value.length>(key==='query'?512:256)||/[\x00-\x1f\x7f-\x9f]/.test(value))return null;
       seen.add(key);
     }
     for(const [key,allowed] of [['view',['discover','assets','collections']],['scope',['components','all']],['sort',['recommended','newest','name']]]){
-      if(p.has(key)&&!allowed.includes(p.get(key)))valid=false;
+      if(p.has(key)&&!allowed.includes(p.get(key)))return null;
     }
-    if(!valid){
+    return p;
+  }
+  function sendCatalogCheckpoint(route){
+    if(!checkpointInstance||!checkpointReady)return;
+    // Fixed recipient only. The fragment never supplies a target or command.
+    // The opaque frame has no authority and does not accept messages.
+    parent.postMessage({type:CHECKPOINT_TYPE,instance:checkpointInstance,route},HUB_ORIGIN);
+  }
+  function publishCatalogCheckpoint(){
+    if(!checkpointInstance||!checkpointReady)return;
+    const route=location.search.slice(1),params=parseCheckpoint(route);
+    sendCatalogCheckpoint(!checkpointPending&&params?route:null);
+  }
+  function consumeCatalogCheckpoint(){
+    if(!catalogOnly)return;
+    const url=new URL(location.href);
+    let raw;
+    if(url.hash.startsWith(HUB_PREFIX)){
+      if(parent===self)return;
+      const payload=url.hash.slice(HUB_PREFIX.length),instance=payload.slice(0,32);
+      if(!/^[0-9a-f]{32}$/.test(instance)||payload[32]!==':')return;
+      checkpointInstance=instance;
+      raw=payload.slice(33);
+    }else if(url.hash.startsWith(CHECKPOINT_PREFIX)){
+      raw=url.hash.slice(CHECKPOINT_PREFIX.length);
+    }else return;
+    url.hash='';
+    const p=!url.search?parseCheckpoint(raw):null;
+    if(!p){
       history.replaceState(null,'',url);
       notify('Saved catalog view was invalid. Open a fresh view.');
       return;
@@ -180,6 +210,7 @@
     if(view!=='discover')url.searchParams.set('view',view);
     for(const key of ['query','scope','sort',...FACETS])if(params[key]&&!(key==='sort'&&params[key]==='recommended'))url.searchParams.set(key,params[key]);
     history.replaceState(null,'',url);
+    publishCatalogCheckpoint();
   }
   const compactNav=window.matchMedia('(max-width:900px)'),compactFilters=window.matchMedia('(max-width:760px)');
   function setNavigation(open,restoreFocus=false){
@@ -733,7 +764,9 @@
     panel.hidden=!list.children.length;
   }
   async function openDetail(a,{fromGraph=false}={}){
-    const token=++activePreview;current=null;updatePreviewVisibility();clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
+    const token=++activePreview;current=null;
+    if(checkpointInstance){checkpointPending=true;publishCatalogCheckpoint();}
+    updatePreviewVisibility();clock=0;playing=true;preset=null;chosenState=null;controls={};slotChoices={};
     lastDetailSignature=null;$('play').textContent='Pause';$('time-value').textContent='0.0s';
     const canvas=$('detail-canvas');canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);canvas.dataset.interactive='false';
     $('controls').replaceChildren();$('detail-related').replaceChildren();$('detail-components').hidden=true;$('relationship-open').hidden=true;
@@ -784,8 +817,8 @@
       if(!catalogOnly){$('send-builder').disabled=!builderAsset(a);$('add-builder-layer').disabled=$('send-builder').disabled;}
       for(const id of ['download-asset','copy-id','copy-link'])$(id).disabled=false;
       const url=new URL(location.href);url.searchParams.set('asset',a.id);
-      history.replaceState(null,'',url);updatePreviewVisibility();
-    }catch(e){if(token===activePreview){current=null;updatePreviewVisibility();if($('detail').open)$('detail').close();notify('Preview failed: '+e.message);}}
+      history.replaceState(null,'',url);checkpointPending=false;publishCatalogCheckpoint();updatePreviewVisibility();
+    }catch(e){if(token===activePreview){current=null;updatePreviewVisibility();if($('detail').open)$('detail').close();if(checkpointInstance){const url=new URL(location.href);url.searchParams.delete('asset');url.searchParams.delete('icon');history.replaceState(null,'',url);checkpointPending=false;publishCatalogCheckpoint();}notify('Preview failed: '+e.message);}}
   }
   async function downloadAsset(){if(!current)return;
     if(current.legacy){
@@ -866,7 +899,8 @@
     readRoute();
     const requested=new URLSearchParams(location.search).get('asset')||new URLSearchParams(location.search).get('icon');
     const found=requested&&entries.find(a=>a.id===requested);
-    if(found)openDetail(found);
+    if(found)await openDetail(found);
+    checkpointReady=true;publishCatalogCheckpoint();
   }
   const previewCanvas=$('detail-canvas');let detailPointer=null;
   previewCanvas.addEventListener('pointerdown',e=>{try{if(directPointer(e,false)){e.preventDefault();detailPointer=e.pointerId;previewCanvas.setPointerCapture(e.pointerId);}}catch(err){notify(err.message)}});
@@ -895,6 +929,7 @@
   $('close').onclick=()=>$('detail').close();$('detail').addEventListener('close',()=>{
     setDock(null);current=null;activePreview++;updatePreviewVisibility();
     const url=new URL(location.href);url.searchParams.delete('asset');url.searchParams.delete('icon');history.replaceState(null,'',url);
+    checkpointPending=false;publishCatalogCheckpoint();
   });
   $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
   $('step').onclick=()=>{clock+=1000/12;playing=false;$('play').textContent='Play'};
