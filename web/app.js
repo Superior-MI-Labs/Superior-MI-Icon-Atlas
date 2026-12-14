@@ -139,6 +139,36 @@
     update();
     if(push){closeNavigation();window.scrollTo({top:0,behavior:'instant'});}
   }
+  // Owner-defined workspace checkpoint: the existing route, not a second
+  // state model. A fragment avoids sending the saved search on initial HTTP
+  // navigation. Only the catalog presentation consumes this versioned input.
+  const CHECKPOINT_PREFIX='#smi-catalog-workspace-v1=';
+  const CHECKPOINT_KEYS=new Set(['view','query','scope','sort',...FACETS,'asset']);
+  function consumeCatalogCheckpoint(){
+    if(!catalogOnly||!location.hash.startsWith(CHECKPOINT_PREFIX))return;
+    const url=new URL(location.href),raw=url.hash.slice(CHECKPOINT_PREFIX.length);
+    url.hash='';
+    const p=new URLSearchParams(raw.length<=4096?raw:''),seen=new Set();
+    let valid=!url.search&&raw.length<=4096&&p.toString()===raw;
+    for(const [key,value] of p){
+      if(!CHECKPOINT_KEYS.has(key)||seen.has(key)||!value||
+        value.length>(key==='query'?512:256)||/[\x00-\x1f\x7f-\x9f]/.test(value))valid=false;
+      seen.add(key);
+    }
+    for(const [key,allowed] of [['view',['discover','assets','collections']],['scope',['components','all']],['sort',['recommended','newest','name']]]){
+      if(p.has(key)&&!allowed.includes(p.get(key)))valid=false;
+    }
+    if(!valid){
+      history.replaceState(null,'',url);
+      notify('Saved catalog view was invalid. Open a fresh view.');
+      return;
+    }
+    const missing=p.has('asset')&&!entryById.has(p.get('asset'));
+    if(missing)p.delete('asset');
+    url.search=p.toString();
+    history.replaceState(null,'',url);
+    if(missing)notify('Saved asset is no longer available in the current public catalog.');
+  }
   function readRoute(){
     const p=new URLSearchParams(location.search),v=p.get('view');
     const filters=Object.fromEntries(['query','scope','sort',...FACETS].filter(k=>p.has(k)).map(k=>[k,p.get(k)]));
@@ -832,6 +862,7 @@
     $('count').title=`${index.discoverable_count??index.approved_count} standalone listings; ${index.approved_count||0} addressable published assets; ${index.legacy_count||0} legacy icons`;
 
     cardObserver=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cardObserver.unobserve(e.target);const a=entryById.get(e.target.dataset.assetId);if(a)paintCard(e.target.querySelector('canvas'),a).catch(()=>{e.target.querySelector('.art').textContent='Preview unavailable'});}}, {rootMargin:'260px'});
+    consumeCatalogCheckpoint();
     readRoute();
     const requested=new URLSearchParams(location.search).get('asset')||new URLSearchParams(location.search).get('icon');
     const found=requested&&entries.find(a=>a.id===requested);

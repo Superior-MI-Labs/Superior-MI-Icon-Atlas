@@ -130,6 +130,9 @@ def catalog_presentation(markup):
     body = '<body class="atlas-theme atlas-app">'
     if removed != count or start in rendered or end in rendered or rendered.count(body) != 1:
         raise ValueError('Invalid Atlas catalog presentation')
+    if rendered.count('<head>') != 1:
+        raise ValueError('Invalid Atlas catalog head')
+    rendered=rendered.replace('<head>', '<head><meta name="referrer" content="no-referrer">', 1)
     return rendered.replace(body, '<body class="atlas-theme atlas-app" data-presentation="catalog">', 1)
 
 
