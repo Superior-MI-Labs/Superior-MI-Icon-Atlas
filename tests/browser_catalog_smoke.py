@@ -1039,6 +1039,105 @@ class CatalogHostFixtureHandler(QuietHandler):
         self.wfile.write(body)
 
 
+def check_checkpoint_sender(browser,child_base,*,local_fixture=False):
+    # The parent response is synthetic, at the exact approved origin. The
+    # local branch serves the actual built site over intercepted HTTPS paths;
+    # the post-publication branch uses unmodified official Pages responses.
+    # Neither branch contacts the real Hub or uses credentials.
+    target='https://superior-mi-hub.onrender.com/__atlas_checkpoint_fixture__'
+    unrelated='https://unrelated.example.test/__atlas_checkpoint_fixture__'
+    child='https://superior-mi-labs.github.io/Superior-MI-Icon-Atlas/' if local_fixture else child_base
+    instance='a'*32
+    marker='#smi-catalog-hub-v1='
+    launch=child+'catalog.html'+marker+instance+':view=assets&query=healthbar'
+    context=browser.new_context(viewport={'width':1280,'height':900},service_workers='block')
+    page=context.new_page()
+    errors=[]; requests=[]
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    page.on('request',lambda req:requests.append(req.url) if req.is_navigation_request() else None)
+    parent_html=lambda src: ('<!doctype html><meta name="referrer" content="no-referrer">'
+        '<script>window.receipts=[];window.addEventListener("message",e=>{if(e.origin==="null"&&e.source===document.querySelector("iframe")?.contentWindow)window.receipts.push(e.data);});</script>'
+        '<iframe title="Atlas catalog" sandbox="allow-scripts" credentialless referrerpolicy="no-referrer" '
+        'style="width:100%;height:800px;border:0" src="'+src.replace('&','&amp;')+'"></iframe>')
+    def route_request(route):
+        url=route.request.url
+        if url in (target,unrelated):
+            route.fulfill(status=200,content_type='text/html',body=parent_html(launch))
+        elif url.startswith(child):
+            if not local_fixture:
+                route.continue_()
+                return
+            # Actual built files, not fake owner scripts or catalog records.
+            # Resolve beneath SITE and reject any path outside the build.
+            from urllib.parse import unquote
+            relative=unquote(urlsplit(url).path[len(urlsplit(child).path):])
+            file=(SITE/relative).resolve()
+            if not file.is_relative_to(SITE.resolve()) or not file.is_file():
+                route.fulfill(status=404,body='Not found')
+                return
+            route.fulfill(path=file,headers={'access-control-allow-origin':'*','referrer-policy':'no-referrer'})
+        else:
+            route.abort()
+    context.route('**/*',route_request)
+    def receipt_with(query=None,asset=None,sort=None):
+        return page.wait_for_function("""({instance,query,asset,sort})=>{
+          const m=window.receipts.at(-1);
+          if(!m||m.type!=='smi.atlas.catalog.checkpoint.v1'||m.instance!==instance||typeof m.route!=='string')return false;
+          const p=new URLSearchParams(m.route);
+          return p.get('query')===query&&p.get('asset')===asset&&p.get('sort')===sort;
+        }""",arg={'instance':instance,'query':query,'asset':asset,'sort':sort},timeout=30000)
+    try:
+        page.goto(target,wait_until='domcontentloaded')
+        view=page.frame_locator('iframe')
+        expect(view.locator('#search')).to_have_value('healthbar',timeout=30000)
+        expect(view.locator('#gallery .asset-tile').first).to_be_visible(timeout=30000)
+        receipt_with(query='healthbar')
+        view.locator('#sort').select_option('name')
+        receipt_with(query='healthbar',sort='name')
+        view.locator('#gallery .asset-tile').first.click()
+        expect(view.locator('#download-png')).to_be_enabled(timeout=30000)
+        asset=view.locator('#detail-id').inner_text()
+        receipt_with(query='healthbar',asset=asset,sort='name')
+        receipt=page.evaluate('window.receipts.at(-1)')
+        assert set(receipt)=={'type','instance','route'}
+        assert all(set(m)=={'type','instance','route'} and m['instance']==instance for m in page.evaluate('window.receipts'))
+        checkpoint=receipt['route']
+        assert any(m['route'] is None for m in page.evaluate('window.receipts')), 'Pending inspector must invalidate prior checkpoint'
+        frame=next(f for f in page.frames if f.url.startswith(child+'catalog.html'))
+        assert frame.evaluate('self.origin')=='null'
+        assert frame.evaluate("() => {try{parent.document;return false}catch(e){return e.name==='SecurityError'}}")
+        # Replace the document/frame using only the actual message receipt.
+        instance='b'*32
+        launch=child+'catalog.html'+marker+instance+':'+checkpoint
+        page.goto('about:blank')
+        page.goto(target,wait_until='domcontentloaded')
+        view=page.frame_locator('iframe')
+        expect(view.locator('#search')).to_have_value('healthbar',timeout=30000)
+        expect(view.locator('#download-png')).to_be_enabled(timeout=30000)
+        expect(view.locator('#detail-id')).to_have_text(asset)
+        receipt_with(query='healthbar',asset=asset,sort='name')
+        view.locator('#close').click()
+        receipt_with(query='healthbar',sort='name')
+        # Bound invalid state must invalidate the previously recoverable view.
+        view.locator('#search').fill('x'*513)
+        page.wait_for_function("window.receipts.at(-1)?.route===null",timeout=30000)
+        view.locator('#search').fill('healthbar')
+        receipt_with(query='healthbar',sort='name')
+        page.goto(unrelated,wait_until='domcontentloaded')
+        expect(page.frame_locator('iframe').locator('#download-png')).to_be_enabled(timeout=30000)
+        assert page.evaluate('window.receipts')==[], 'Checkpoint leaked to unrelated parent'
+        # Ordinary catalog launch without the Hub fragment does not publish.
+        launch=child+'catalog.html?view=assets&query=healthbar'
+        page.goto('about:blank')
+        page.goto(target,wait_until='domcontentloaded')
+        expect(page.frame_locator('iframe').locator('#gallery .asset-tile').first).to_be_visible(timeout=30000)
+        assert page.evaluate('window.receipts')==[]
+        assert not errors,errors
+    finally:
+        context.close()
+    print('Catalog checkpoint sender: exact target, actual browse/asset receipts, new frame replay, invalidation and unrelated-parent denial PASS')
+
+
 def check_catalog_sandbox(browser, *, hosted_base=None):
     # The same actual browser assertions run against the local CORS fixture
     # and the official published child, without modifying hosted responses.
@@ -1160,6 +1259,7 @@ def check_catalog_sandbox(browser, *, hosted_base=None):
             fixture.server_close()
     mode='official hosted catalog' if hosted_base is not None else 'local CORS fixture'
     print(f'Catalog opaque-origin {mode}: actual preview, private storage denial, parent isolation, disposal and fresh launch PASS')
+    check_checkpoint_sender(browser,child_base,local_fixture=hosted_base is None)
 
 
 def main():
