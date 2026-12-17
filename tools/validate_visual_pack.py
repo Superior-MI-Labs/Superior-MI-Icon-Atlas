@@ -28,6 +28,64 @@ def discovery_offer_errors(concept):
     return errors
 
 
+def narrative_profile_errors(packs, concepts):
+    """Cross-reference/graph constraints after the strict profile schema gate."""
+    errors, profiles, used = [], {}, set()
+    items = [profile for pack in packs for profile in pack.get('narrative_profiles', [])]
+    if len(items) > 128:
+        return ['Invalid narrative profile collection']
+    for profile in items:
+        pid = profile['id']
+        if pid in profiles:
+            errors.append('Duplicate narrative profile ' + pid)
+        profiles[pid] = profile
+        if profile['schema'] != 'smi-dialogue-profile/1':
+            continue
+        lines = {line['id']: line for line in profile['lines']}
+        if len(lines) != len(profile['lines']):
+            errors.append('Duplicate dialogue line ' + pid)
+            continue
+        if profile['entry'] not in lines:
+            errors.append('Missing dialogue entry ' + pid)
+            continue
+        bad = False
+        for line in lines.values():
+            labels = [choice['label'] for choice in line['choices']]
+            if len(labels) != len(set(labels)) or any(choice['next'] not in lines for choice in line['choices']):
+                errors.append('Invalid dialogue choice ' + pid)
+                bad = True
+        if bad:
+            continue
+        visited, active = set(), set()
+
+        def visit(key):
+            if key in active:
+                errors.append('Dialogue cycle ' + pid)
+                return
+            if key in visited:
+                return
+            active.add(key)
+            for choice in lines[key]['choices']:
+                visit(choice['next'])
+            active.remove(key)
+            visited.add(key)
+
+        visit(profile['entry'])
+        if len(visited) != len(lines):
+            errors.append('Unreachable dialogue line ' + pid)
+    for concept in concepts.values():
+        narrative = concept.get('narrative', {})
+        references = ([(narrative['personality'], 'smi-personality-profile/1')] if 'personality' in narrative else [])
+        references.extend((pid, 'smi-dialogue-profile/1') for pid in narrative.get('dialogues', []))
+        for pid, schema in references:
+            if profiles.get(pid, {}).get('schema') != schema:
+                errors.append('Missing or wrong-kind narrative profile ' + pid)
+            used.add(pid)
+    for pid in profiles.keys() - used:
+        errors.append('Unreferenced narrative profile ' + pid)
+    return errors
+
+
 def safe_path(name):
     return isinstance(name, str) and 0 < len(name) < 512 and not name.startswith('/') and not any(x in name for x in ('\\', ':', '\x00')) and all(p not in ('', '.', '..') for p in name.split('/'))
 
@@ -378,6 +436,7 @@ def check(pack_path: Path):
                     target = relation['target']
                     if target['kind'] == 'concept' and not re.fullmatch(r'[a-z][a-z0-9_.-]{0,127}', target['id']):
                         errors.append('Invalid relationship concept ID ' + cid)
+        errors.extend(narrative_profile_errors(valid_packs, concept_defs))
         for asset in ids.values():
             representation = asset.get('representation')
             if representation is None: continue
