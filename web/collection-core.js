@@ -211,16 +211,113 @@
     const ids=pool.filter(a=>Object.keys(a.representation.when||{}).length===best).map(a=>a.id).sort();
     return {status:ids.length>1?'ambiguous':ids.length===0?'unavailable':best===0&&Object.keys(concept.state_axes||{}).length?'fallback':'matched',asset:ids.length===1?ids[0]:null,candidates:ids,states,missing};
   }
+  // Portable narrative content is data, not a host action or AI instruction.
+  // A profile ID lives in its own namespace; the owning archive pins its revision.
+  const narrativeText=(v,max)=>typeof v==='string'&&Array.from(v).length<=max&&/\S/u.test(v);
+  const dialogueId=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(v);
+  function narrativeRefs(concept){
+    const n=concept.narrative;
+    if(n===undefined)return [];
+    if(!only(n,['personality','dialogues'])||!Object.keys(n).length||
+       (Object.hasOwn(n,'personality')&&!conceptId(n.personality))||
+       (Object.hasOwn(n,'dialogues')&&!uniqueIds(n.dialogues,16)))throw Error('Invalid narrative references '+concept.id);
+    return [...(n.personality?[{id:n.personality,schema:'smi-personality-profile/1'}]:[]),
+      ...(n.dialogues||[]).map(id=>({id,schema:'smi-dialogue-profile/1'}))];
+  }
+  function dialogueLines(profile){
+    if(!dialogueId(profile.entry)||!Array.isArray(profile.lines)||!profile.lines.length||profile.lines.length>64)
+      throw Error('Invalid dialogue '+profile.id);
+    const lines=new Map();
+    for(const line of profile.lines){
+      if(!only(line,['id','text','choices'])||!dialogueId(line.id)||lines.has(line.id)||
+         !narrativeText(line.text,2000)||!Array.isArray(line.choices)||line.choices.length>8)
+        throw Error('Invalid dialogue line '+profile.id);
+      lines.set(line.id,line);
+    }
+    if(!lines.has(profile.entry))throw Error('Missing dialogue entry '+profile.id);
+    for(const line of lines.values()){
+      const labels=new Set();
+      for(const choice of line.choices){
+        if(!only(choice,['label','next'])||!narrativeText(choice.label,160)||labels.has(choice.label)||!lines.has(choice.next))
+          throw Error('Invalid dialogue choice '+profile.id);
+        labels.add(choice.label);
+      }
+    }
+    const visited=new Set(),active=new Set();
+    function visit(id){
+      if(active.has(id))throw Error('Dialogue cycle '+profile.id);
+      if(visited.has(id))return;
+      active.add(id);for(const c of lines.get(id).choices)visit(c.next);
+      active.delete(id);visited.add(id);
+    }
+    visit(profile.entry);
+    if(visited.size!==lines.size)throw Error('Unreachable dialogue line '+profile.id);
+    return lines;
+  }
+  function validateNarrativeProfile(profile){
+    const common=['schema','id','name','license'];
+    if(!record(profile)||!conceptId(profile.id)||!narrativeText(profile.name,160)||!narrativeText(profile.license,128))
+      throw Error('Invalid narrative profile');
+    if(profile.schema==='smi-personality-profile/1'){
+      if(!only(profile,[...common,'traits','motivation','speaking_style'])||
+         !Array.isArray(profile.traits)||!profile.traits.length||profile.traits.length>16||
+         new Set(profile.traits).size!==profile.traits.length||!profile.traits.every(t=>narrativeText(t,80))||
+         (Object.hasOwn(profile,'motivation')&&!narrativeText(profile.motivation,1000))||
+         (Object.hasOwn(profile,'speaking_style')&&!narrativeText(profile.speaking_style,500)))
+        throw Error('Invalid personality profile '+profile.id);
+    }else if(profile.schema==='smi-dialogue-profile/1'){
+      if(!only(profile,[...common,'entry','lines']))throw Error('Invalid dialogue profile '+profile.id);
+      dialogueLines(profile);
+    }else throw Error('Unknown narrative profile schema '+profile.id);
+  }
+  function validateNarrativeProfiles(items=[],concepts=[]){
+    if(!Array.isArray(items)||items.length>128)throw Error('Invalid narrative profile collection');
+    const profiles=new Map(),used=new Set();
+    for(const p of items){
+      validateNarrativeProfile(p);
+      if(profiles.has(p.id))throw Error('Duplicate narrative profile '+p.id);
+      profiles.set(p.id,p);
+    }
+    for(const c of concepts||[])for(const ref of narrativeRefs(c)){
+      if(profiles.get(ref.id)?.schema!==ref.schema)throw Error('Missing or wrong-kind narrative profile '+ref.id);
+      used.add(ref.id);
+    }
+    for(const id of profiles.keys())if(!used.has(id))throw Error('Unreferenced narrative profile '+id);
+  }
+  function selectNarrativeProfiles(concepts,items=[]){
+    const ids=new Set(concepts.flatMap(c=>narrativeRefs(c).map(r=>r.id)));
+    const selected=items.filter(p=>ids.has(p.id)).map(p=>{
+      const copy=structuredClone(p);delete copy.ownerBag;return copy;
+    });
+    validateNarrativeProfiles(selected,concepts);
+    return selected;
+  }
+  function previewDialogue(profile,choices=[]){
+    validateNarrativeProfile(profile);
+    if(profile.schema!=='smi-dialogue-profile/1'||!Array.isArray(choices)||choices.length>64)
+      throw Error('Invalid dialogue preview');
+    const lines=new Map(profile.lines.map(line=>[line.id,line])),history=[];
+    let current=lines.get(profile.entry);
+    for(const choice of choices){
+      if(!Number.isSafeInteger(choice)||choice<0||choice>=current.choices.length)
+        throw Error('Invalid preview choice');
+      const selected=current.choices[choice];
+      history.push({line:current.id,choice:selected.label});
+      current=lines.get(selected.next);
+    }
+    return {profile:profile.id,history,line:structuredClone(current),terminal:current.choices.length===0};
+  }
   function validateConcepts(items,assets=null){
     if(items===undefined)return;
     if(!Array.isArray(items)||items.length>3000)throw Error('Invalid concept collection');
     const ids=new Set(),linked=assets===null?null:new Set(assets.map(a=>a.concept_id));
     for(const item of items){
-      if(!only(item,['schema','id','name','description','license','physical','defaults','capabilities','relationships','state_axes','actions','discovery_offers'])||item.schema!=='smi-concept/1'||!conceptId(item.id)||!shortString(item.name,160)||!shortString(item.license,128)||ids.has(item.id))throw Error('Invalid or duplicate concept '+item?.id);
+      if(!only(item,['schema','id','name','description','license','physical','defaults','capabilities','relationships','state_axes','actions','discovery_offers','narrative'])||item.schema!=='smi-concept/1'||!conceptId(item.id)||!shortString(item.name,160)||!shortString(item.license,128)||ids.has(item.id))throw Error('Invalid or duplicate concept '+item?.id);
       if(item.description!==undefined&&(typeof item.description!=='string'||item.description.length>4000))throw Error('Invalid concept description '+item.id);
       if(item.physical!==undefined&&(!only(item.physical,['width_m','depth_m','height_m','mass_kg','capacity_l'])||!Object.keys(item.physical).length||Object.values(item.physical).some(v=>!bounded(v,0,1e9)||v===0)))throw Error('Invalid physical properties '+item.id);
       if(item.defaults!==undefined&&(!record(item.defaults)||!Object.keys(item.defaults).length||Object.keys(item.defaults).length>32||Object.entries(item.defaults).some(([k,v])=>!ruleId(k)||!validMap(v))))throw Error('Invalid ruleset defaults '+item.id);
       checkConceptExtensions(item);
+      narrativeRefs(item);
       if(linked&&!linked.has(item.id))throw Error('Unreferenced concept '+item.id);
       ids.add(item.id);
     }
@@ -454,6 +551,7 @@
   function createArchiveDiscoveryIndex(pack,archive_sha256) {
     if(!digestId(archive_sha256)||!record(pack)||!shortString(pack.pack_id,256)||!Array.isArray(pack.assets))throw Error('Invalid archive discovery input');
     validateConcepts(pack.concepts,pack.assets);
+    validateNarrativeProfiles(pack.narrative_profiles,pack.concepts);
     validateRepresentations(pack.concepts||[],pack.assets);
     const owner=pack.pack_id;
     const projection={schema:'smi-public-catalog/1',packs:[{id:owner,archive_sha256}],
@@ -692,7 +790,7 @@
     }else{
       groups=[...manifests.keys()].sort().map(path=>({path,label:manifests.get(path).pack_id,category:''}));
     }
-    const assets=[],textures={},interfaces={},previewProfiles=[],profileIds=new Set(),statProfiles=[],statIds=new Set(),concepts=[],conceptIds=new Set(),assetIds=new Set(),packIds=new Set(),texturePaths=new Set(),groupInfo=[];
+    const assets=[],textures={},interfaces={},previewProfiles=[],profileIds=new Set(),statProfiles=[],statIds=new Set(),concepts=[],narrativeProfiles=[],conceptIds=new Set(),assetIds=new Set(),packIds=new Set(),texturePaths=new Set(),groupInfo=[];
     const licenseSet=new Set();
     for(let n=0;n<groups.length;n++){
       const group=groups[n],pack=manifests.get(group.path),prefix='p'+n+'_';
@@ -703,6 +801,10 @@
       for(const item of pack.concepts||[]){
         if(conceptIds.has(item.id))throw Error('Duplicate concept '+item.id);
         conceptIds.add(item.id);concepts.push(structuredClone(item));licenseSet.add(item.license);
+      }
+      if(pack.narrative_profiles!==undefined){
+        if(!Array.isArray(pack.narrative_profiles)||pack.narrative_profiles.length>128||narrativeProfiles.length+pack.narrative_profiles.length>128)throw Error('Invalid narrative profile collection');
+        narrativeProfiles.push(...pack.narrative_profiles.map(p=>structuredClone(p)));
       }
       for(const profile of pack.preview_profiles||[]){
         if(profileIds.has(profile.id))throw Error('Duplicate preview profile '+profile.id);
@@ -745,6 +847,8 @@
     if(assets.length>MAX_ASSETS||Object.keys(textures).length>MAX_TEXTURES)throw Error('Collection exceeds asset or texture limit');
     // Legacy concept_id links may remain unresolved; authored definitions may not be orphaned.
     validateConcepts(concepts,assets);
+    validateNarrativeProfiles(narrativeProfiles,concepts);
+    for(const profile of narrativeProfiles)licenseSet.add(profile.license);
     validateRepresentations(concepts,assets);
     const exists=id=>assetIds.has(id);
     for(const profile of previewProfiles)if(!exists(profile.asset))throw Error('Unknown preview profile asset '+profile.asset);
@@ -758,7 +862,7 @@
     const name=(index&&typeof index.name==='string'&&index.name.trim()&&index.name)||fallbackName;
     const collectionId=index?.collection_id||'smi.local.'+String(fallbackName).replace(/[^a-zA-Z0-9.-]/g,'-');
     return {
-      pack:{schema:'smi-visual-pack/1',pack_id:collectionId,version:index?.version||'1.0.0',description:'Resolved collection: '+name,license:licenseSet.size===1?[...licenseSet][0]:'MIXED',interfaces,preview_profiles:previewProfiles,stat_profiles:statProfiles,...(concepts.length?{concepts}:{}),textures,assets},
+      pack:{schema:'smi-visual-pack/1',pack_id:collectionId,version:index?.version||'1.0.0',description:'Resolved collection: '+name,license:licenseSet.size===1?[...licenseSet][0]:'MIXED',interfaces,preview_profiles:previewProfiles,stat_profiles:statProfiles,...(concepts.length?{concepts}:{}),...(narrativeProfiles.length?{narrative_profiles:narrativeProfiles}:{}),textures,assets},
       bag:{id:collectionId,name,version:index?.version||'1.0.0',description:index?.description||'',entry,groups:groupInfo,assetIds:[...assetIds],textureCount:texturePaths.size}
     };
   }
@@ -803,7 +907,7 @@
     return x.every((v,i)=>v===y[i]);
   }
   // Selection state belongs to the host. The portable archive contract is shared.
-  async function writeSelection(zip,{assets,rootId,packId,version='1.0.0',getTexture,getInterfaces,previewProfiles=[],statProfiles=[],concepts=[],licenseText=null,sourceNotices=[],maxEntry=24*1024*1024}){
+  async function writeSelection(zip,{assets,rootId,packId,version='1.0.0',getTexture,getInterfaces,previewProfiles=[],statProfiles=[],concepts=[],narrativeProfiles=[],licenseText=null,sourceNotices=[],maxEntry=24*1024*1024}){
     if(!assets.some(a=>a.id===rootId))throw Error('Missing export root '+rootId);
     const ids=new Set(assets.map(a=>a.id)),textures={},mapping=new Map(),interfaces={};
     const chosen=assets.map(a=>structuredClone(a));
@@ -834,10 +938,11 @@
     const definitions=concepts.filter(item=>conceptLinks.has(item.id)).map(item=>{const copy=structuredClone(item);delete copy.ownerBag;return copy;});
     validateConcepts(definitions,chosen);
     validateRepresentations(definitions,chosen);
-    const licenses=new Set([...chosen.map(a=>a.license||'UNSPECIFIED'),...definitions.map(item=>item.license)]);
+    const narrative=selectNarrativeProfiles(definitions,narrativeProfiles);
+    const licenses=new Set([...chosen.map(a=>a.license||'UNSPECIFIED'),...definitions.map(item=>item.license),...narrative.map(item=>item.license)]);
     const manifest={schema:'smi-visual-pack/1',pack_id:packId,version,description:'Portable asset: '+rootId,
       license:licenses.size===1?[...licenses][0]:'MIXED',interfaces,textures,assets:chosen,
-      ...(previews.length?{preview_profiles:previews}:{}),...(stats.length?{stat_profiles:stats}:{}),...(definitions.length?{concepts:definitions}:{})};
+      ...(previews.length?{preview_profiles:previews}:{}),...(stats.length?{stat_profiles:stats}:{}),...(definitions.length?{concepts:definitions}:{}),...(narrative.length?{narrative_profiles:narrative}:{})};
     zip.file('manifest.json',JSON.stringify(manifest,null,2)+'\n');
     zip.file('collection.json',JSON.stringify({schema:'smi-visual-collection/1',collection_id:packId,name:chosen.find(a=>a.id===rootId).name||rootId,version,entry_asset:rootId,packs:[{manifest:'manifest.json'}]},null,2)+'\n');
     // Preserve original notice bytes, namespaced by source; never silently
@@ -847,9 +952,9 @@
       if(!safePath(notice.path)||!notice.blob||notice.blob.size>maxEntry)throw Error('Invalid source notice');
       zip.file('LICENSES/source-'+(++noticeIndex)+'/'+notice.path,notice.blob);
     }
-    zip.file('SOURCE-NOTICES.txt','Root asset: '+rootId+'\n\nPer-asset licenses:\n'+chosen.map(a=>a.id+' : '+(a.license||'UNSPECIFIED')).join('\n')+'\n\nConcept licenses:\n'+definitions.map(item=>item.id+' : '+item.license).join('\n')+'\nPreserve source rights and notices. Unknown license is not equivalent to CC0.\n');
+    zip.file('SOURCE-NOTICES.txt','Root asset: '+rootId+'\n\nPer-asset licenses:\n'+chosen.map(a=>a.id+' : '+(a.license||'UNSPECIFIED')).join('\n')+'\n\nConcept licenses:\n'+definitions.map(item=>item.id+' : '+item.license).join('\n')+(narrative.length?'\n\nNarrative profile licenses:\n'+narrative.map(item=>item.id+' : '+item.license).join('\n'):'')+'\nPreserve source rights and notices. Unknown license is not equivalent to CC0.\n');
     if(licenseText&&licenses.has('Apache-2.0')){const notice=await licenseText();if(notice)zip.file('LICENSES/Apache-2.0.txt',notice);}
     return manifest;
   }
-  return Object.freeze({createRelationshipExplorer,validateDiscoveryOffers,createDiscoveryIndex,createArchiveDiscoveryIndex,validateMaterialProfiles,rankRelated,safePath,join,resolveCollection,dependencyClosure,writeSelection,equivalent,sameAsset,sameBytes,validateConcepts,validateRepresentations,conceptGraph,projectStates,selectRepresentation,planConceptAction,resolveDefaults,validateRuleRegistry,resolveContributors,MAX_PACKS,MAX_ASSETS,MAX_TEXTURES});
+  return Object.freeze({createRelationshipExplorer,validateDiscoveryOffers,createDiscoveryIndex,createArchiveDiscoveryIndex,validateMaterialProfiles,rankRelated,safePath,join,resolveCollection,dependencyClosure,writeSelection,equivalent,sameAsset,sameBytes,validateConcepts,validateNarrativeProfiles,selectNarrativeProfiles,previewDialogue,validateRepresentations,conceptGraph,projectStates,selectRepresentation,planConceptAction,resolveDefaults,validateRuleRegistry,resolveContributors,MAX_PACKS,MAX_ASSETS,MAX_TEXTURES});
 });
