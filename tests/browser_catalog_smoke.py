@@ -1262,6 +1262,69 @@ def check_catalog_sandbox(browser, *, hosted_base=None):
     check_checkpoint_sender(browser,child_base,local_fixture=hosted_base is None)
 
 
+def check_narrative_profiles(browser, url):
+    """Exercise the actual private bag lifecycle, not a public art release."""
+    source=SITE.parent/'examples/character-animations'
+    fixture=json.loads((SITE.parent/'tests/fixtures/narrative-character.json').read_text())
+    manifest=json.loads((source/'manifest.json').read_text())
+    manifest['concepts']=[fixture['concepts'][0]]
+    manifest['narrative_profiles']=fixture['narrative_profiles'][:2]
+    next(a for a in manifest['assets'] if a['id']=='smi.example.robot.actor')['concept_id']=manifest['concepts'][0]['id']
+    context=browser.new_context(viewport={'width':1280,'height':900},accept_downloads=True)
+    page=context.new_page()
+    errors=[]
+    page.on('pageerror',lambda err:errors.append(str(err)))
+    try:
+        with TemporaryDirectory() as temp:
+            folder=Path(temp)
+            def archive(name, pack):
+                target=folder/name
+                with ZipFile(target,'w') as z:
+                    z.writestr('manifest.json',json.dumps(pack))
+                    z.write(source/'textures/atlas.png','textures/atlas.png')
+                    z.writestr('SOURCE-NOTICES.txt','Private narrative fixture; no publication.')
+                return target
+            first=archive('narrative-first.zip',manifest)
+            second=archive('narrative-second.zip',manifest)
+            changed=json.loads(json.dumps(manifest))
+            changed['narrative_profiles'][0]['motivation']='Conflicting definition.'
+            conflict=archive('narrative-conflict.zip',changed)
+            page.goto(url+'builder.html',wait_until='networkidle')
+            for file,count in [(first,'1 ZIP'),(second,'2 ZIPs')]:
+                page.locator('#upload').set_input_files(str(file))
+                expect(page.locator('#bag-count')).to_have_text(count,timeout=20000)
+            page.locator('#upload').set_input_files(str(conflict))
+            expect(page.locator('#builder-status')).to_contain_text('Conflicting profile ID',timeout=20000)
+            expect(page.locator('#bag-count')).to_have_text('2 ZIPs')
+            # The second bag retains identical profiles after the first owner leaves.
+            page.locator('#bag-list .bag-card').first.get_by_role('button',name='Remove').click()
+            expect(page.locator('#bag-count')).to_have_text('1 ZIP')
+            page.locator('#asset-list button[data-asset-id="smi.example.robot.actor"]').click()
+            with page.expect_download(timeout=20000) as saved:
+                page.locator('#export').click()
+            exported=folder/'narrative-selection.zip'
+            saved.value.save_as(str(exported))
+            with ZipFile(exported) as z:
+                result=json.loads(z.read('manifest.json'))
+                assert result['narrative_profiles']==manifest['narrative_profiles']
+                assert result['concepts']==manifest['concepts']
+                assert 'test.personality.guide : CC0-1.0' in z.read('SOURCE-NOTICES.txt').decode()
+                assert any(name.startswith('LICENSES/source-') for name in z.namelist())
+            # Exercise the same pure operation in the real browser.
+            preview=page.evaluate("(profile) => VisualAtlasCollections.previewDialogue(profile,[1])",result['narrative_profiles'][1])
+            assert preview['line']['id']=='farewell' and preview['terminal']
+            page.goto(url+'builder.html',wait_until='networkidle')
+            page.locator('#upload').set_input_files(str(exported))
+            expect(page.locator('#bag-count')).to_have_text('1 ZIP',timeout=20000)
+            expect(page.locator('#preview-name')).to_have_text('Robot stat action preview')
+            page.locator('#clear-imports').click()
+            expect(page.locator('#bag-count')).to_have_text('0 ZIPs')
+        assert not errors,errors
+    finally:
+        context.close()
+    print('Private narrative profiles: import, duplicate ownership, conflict rejection, selected export, browser dialogue preview, reimport and clear PASS')
+
+
 def main():
     parser=argparse.ArgumentParser()
     mode=parser.add_mutually_exclusive_group()
@@ -1291,6 +1354,8 @@ def main():
                 page = browser.new_page(viewport={"width": 1440, "height": 1000}, base_url=url)
                 page.goto(url, wait_until="networkidle")
                 print("Desktop:", check(page,args.published_only))
+                if not args.published_only:
+                    check_narrative_profiles(browser, url)
                 check_capability_discovery(browser, url)
                 check_authored_discovery(browser, url)
                 check_shared_slot_picker(browser, url)
