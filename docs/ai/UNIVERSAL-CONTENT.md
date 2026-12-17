@@ -98,3 +98,25 @@ Nexus not exposed in the observed session); Browser-Extension main
 Atlas Worlds main a600f3a2042614d6f6cd0231d63f2931877dbf41 (creator workflow).
 Both connected MCP diagnostics reported browserBridge not-connected.
 Review live owners again before modifying any cross-project contract.
+
+## Superior MI Atlas — character and narrative pilot
+
+The operator-approved broader product direction is **Superior MI Atlas**.
+Repository, site, package and asset IDs stay stable until an explicit migration
+is qualified. Prefer independently identified, typed personality/dialogue
+profiles linked to a canonical concept, over a monolithic character manifest,
+duplicated host content catalog or arbitrary behavior scripts. The first
+bounded candidate uses the [narrative profile contract](FORMAT-API.md#character-narrative-profiles--initial-bounded-slice),
+existing ZIP validation, collection resolver, private bag lifecycle and selected
+export. The existing robot actor is used only as a private qualification
+fixture; no new art or public pack approval.
+
+Host applications choose placement, character instance state, conversation
+progress and permissions. The pure dialogue preview merely selects authored
+lines; personality is descriptive, not a rules engine or AI authorization.
+Consolidate the first consuming host's existing acyclic dialogue semantics with
+this operation once cross-project qualification passes. Human editors and AI
+adapters must consume the same contract. Do not add application-specific
+financial awards or live state to portable content. Next: qualify actual
+character preview and a line/choice editor, then reuse the same pipeline in a
+second consumer before generalizing content-only archives.
