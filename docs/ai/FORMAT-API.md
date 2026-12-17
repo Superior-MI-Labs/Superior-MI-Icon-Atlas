@@ -186,3 +186,73 @@ See [content graph and state projection](CONTENT-GRAPH.md) for optional `capabil
 ### Optional concept action definitions
 
 See [declarative concept actions](CONCEPT-ACTIONS.md). The pure action planner resolves data, not gameplay state or permissions.
+
+## Character narrative profiles — initial bounded slice
+
+Optional pack-level `narrative_profiles` contains independently identified
+`smi-personality-profile/1` and `smi-dialogue-profile/1` definitions. A concept
+may reference one personality and up to sixteen dialogues. References resolve
+by profile ID inside the same **resolved archive**, not by name, path, network
+URL or another imported bag. Different concepts may share a profile. The
+owning archive's version and exact digest pin authored revisions; profile IDs
+are not host instance IDs. Existing visual-only packs are unchanged.
+
+Example (excerpt from one pack; normal textures, assets linked to the concept,
+and other required fields are omitted):
+
+```json
+{
+  "concepts": [{
+    "schema": "smi-concept/1",
+    "id": "example.character.beacon",
+    "name": "Beacon",
+    "license": "CC0-1.0",
+    "narrative": {
+      "personality": "example.personality.guide",
+      "dialogues": ["example.dialogue.greeting"]
+    }
+  }],
+  "narrative_profiles": [{
+    "schema": "smi-personality-profile/1",
+    "id": "example.personality.guide",
+    "name": "Helpful guide",
+    "license": "CC0-1.0",
+    "traits": ["curious", "patient"],
+    "motivation": "Help visitors explore safely.",
+    "speaking_style": "Short, friendly explanations."
+  }, {
+    "schema": "smi-dialogue-profile/1",
+    "id": "example.dialogue.greeting",
+    "name": "Greeting",
+    "license": "CC0-1.0",
+    "entry": "hello",
+    "lines": [
+      {"id":"hello","text":"Welcome!","choices":[{"label":"Thanks","next":"bye"}]},
+      {"id":"bye","text":"Safe travels.","choices":[]}
+    ]
+  }]
+}
+```
+
+These are strict typed data, not executable expressions or model prompts.
+Personality is descriptive only (one to sixteen nonblank unique traits plus
+optional text). Dialogue uses one entry, up to 64 reachable lines and eight
+choices per line. Choice targets must exist; choice labels within a line and
+line IDs must be unique; cycles reject. Up to 128 profiles per resolved archive;
+all must be referenced by a declared concept, and references must match the
+profile kind. JSON Schema checks shape, Python ZIP validation and the JS
+collection resolver check graph/reference invariants. Use
+`VisualAtlasCollections.previewDialogue(profile, choiceIndexes)` to preview
+a copied line/history and terminal status; it cannot mutate a host or grant
+anything. An empty choice list restarts the preview.
+
+The canonical private Builder and public selection export carry only profiles
+referenced by the exported concepts, preserve source notices and profile
+licenses, and reject missing references. Narrative data remains in the exact
+archive; no public catalog metadata projection or remote resolver is added.
+The initial proof is character-linked content, so the existing rule that
+declared concepts have associated visual assets still applies. Independently
+packaged narrative-only content, cross-archive profile resolution, localization,
+conditions, voice, rules and AI-generated conversation are future work. No
+visual dialogue editor, conversational AI, host state, inventory or economy
+authority is implied by these schemas.
