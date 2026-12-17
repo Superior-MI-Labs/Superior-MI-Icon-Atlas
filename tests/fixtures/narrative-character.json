@@ -1,0 +1,49 @@
+{
+  "concepts": [
+    {
+      "schema": "smi-concept/1",
+      "id": "test.character.beacon",
+      "name": "Beacon",
+      "license": "CC0-1.0",
+      "narrative": {"personality": "test.personality.guide", "dialogues": ["test.dialogue.beacon"]}
+    },
+    {
+      "schema": "smi-concept/1",
+      "id": "test.character.second",
+      "name": "Second guide",
+      "license": "CC0-1.0",
+      "narrative": {"personality": "test.personality.guide", "dialogues": ["test.dialogue.second"]}
+    }
+  ],
+  "narrative_profiles": [
+    {
+      "schema": "smi-personality-profile/1",
+      "id": "test.personality.guide",
+      "name": "Helpful guide",
+      "license": "CC0-1.0",
+      "traits": ["curious", "patient"],
+      "motivation": "Help visitors explore safely.",
+      "speaking_style": "Short, friendly explanations."
+    },
+    {
+      "schema": "smi-dialogue-profile/1",
+      "id": "test.dialogue.beacon",
+      "name": "First greeting",
+      "license": "CC0-1.0",
+      "entry": "greeting",
+      "lines": [
+        {"id": "greeting", "text": "Hello, traveler. Can I help?", "choices": [{"label":"Where is the mine?", "next":"mine"}, {"label":"Not right now.", "next":"farewell"}]},
+        {"id": "mine", "text": "The mine is beyond the square.", "choices": []},
+        {"id": "farewell", "text": "Safe travels!", "choices": []}
+      ]
+    },
+    {
+      "schema": "smi-dialogue-profile/1",
+      "id": "test.dialogue.second",
+      "name": "Second greeting",
+      "license": "TEST-FIXTURE-ONLY",
+      "entry": "hello",
+      "lines": [{"id": "hello", "text":"Welcome to the archive.", "choices":[]}]
+    }
+  ]
+}
