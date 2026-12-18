@@ -29,6 +29,28 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(audit(root)["errors"],[])
             policy["collections"].clear();(root/"publications.json").write_text(json.dumps(policy))
             self.assertEqual(audit(root)["summary"]["unpublished_collections"],1)
+    def test_rights_hold_blocks_unlisted_source_and_copied_ids(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);held=root/"examples"/"held";held.mkdir(parents=True)
+            other=root/"examples"/"other";other.mkdir()
+            (other/"manifest.json").write_text(json.dumps({
+                "schema":"smi-visual-pack/1","assets":[{"id":"restricted.example"}],"textures":{}}))
+            policy={"schema":"smi-publications/1","collections":[],
+                "public_source_holds":{"examples/held":"Rights review pending"},
+                "held_asset_id_prefixes":["restricted."]}
+            (root/"publications.json").write_text(json.dumps(policy))
+            errors=audit(root)["errors"]
+            self.assertTrue(any("Held public source path present" in e for e in errors))
+            self.assertTrue(any("held asset ID in public source" in e for e in errors))
+            held.rmdir()
+            (other/"manifest.json").write_text(json.dumps({
+                "schema":"smi-visual-pack/1","assets":[{"id":"generic.example"}],"textures":{}}))
+            self.assertEqual(audit(root)["errors"],[])
+            policy["collections"].append({"path":"examples/held","expected_assets":1,
+                "approval":"owner","rights":"owned","visual_qa":"pending"})
+            (root/"publications.json").write_text(json.dumps(policy))
+            self.assertTrue(any("Held collection cannot be published" in e for e in audit(root)["errors"]))
+
     def test_multi_manifest_source_and_payload_agree(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);folder=root/"examples"/"multi"
