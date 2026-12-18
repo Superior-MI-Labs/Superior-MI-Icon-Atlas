@@ -1,5 +1,15 @@
 {
   "schema": "smi-publications/1",
+  "public_source_holds": {
+    "examples/milink-coupon-icons-20261218": "Mixed merchant-branded artwork: do not commit or distribute until authorized; public generic-only replacement uses a separate texture and path.",
+    "examples/milink-world-assets-20261218": "Temporary hold for individual visual/IP review; recognizable franchise-like artwork must be excluded or cleared before release."
+  },
+  "held_asset_id_prefixes": [
+    "smi.milink.coupon.standard.d2bg-",
+    "smi.milink.coupon.color-coded.d2bg-",
+    "smi.milink.coupon.standard.anytime-fitness-",
+    "smi.milink.coupon.color-coded.anytime-fitness-"
+  ],
   "collections": [
     {
       "path": "examples/fantasy-rpg-hud-wave1",
