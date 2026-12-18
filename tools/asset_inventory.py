@@ -109,11 +109,23 @@ def audit(root):
     root=Path(root);errors=[];warnings=[]
     policy=json.loads((root/"publications.json").read_text())
     if policy.get("schema")!="smi-publications/1":errors.append("Bad publication schema")
+    # This repository is public: an unpublished source is still public disclosure.
+    holds=policy.get("public_source_holds",{})
+    if not isinstance(holds,dict):errors.append("Invalid public source holds");holds={}
+    for key,reason in holds.items():
+        parts=Path(key)
+        if parts.is_absolute() or len(parts.parts)!=2 or parts.parts[0]!="examples" or ".." in parts.parts or not isinstance(reason,str) or not reason.strip():
+            errors.append("Invalid public source hold: "+key);continue
+        if (root/parts).exists():errors.append("Held public source path present: "+key)
+    prefixes=policy.get("held_asset_id_prefixes",[])
+    if not isinstance(prefixes,list) or any(not isinstance(p,str) or not p.strip() for p in prefixes):
+        errors.append("Invalid held asset ID prefixes");prefixes=[]
     pub={}
     for record in policy.get("collections",[]):
         key=record.get("path","");parts=Path(key)
         if parts.is_absolute() or ".." in parts.parts or len(parts.parts)!=2 or parts.parts[0]!="examples" or key in pub:
             errors.append("Invalid or duplicate publication path: "+key);continue
+        if key in holds:errors.append("Held collection cannot be published: "+key)
         if record.get("visual_qa") not in REVIEWS:errors.append("Missing explicit visual review for "+key)
         if not record.get("approval") or not record.get("rights"):errors.append("Missing release approval/rights for "+key)
         pub[key]=record
@@ -139,7 +151,11 @@ def audit(root):
             if type(record.get("expected_assets")) is not int or record["expected_assets"]!=len(items):
                 errors.append(key+": published asset count mismatch")
             reviews[record.get("visual_qa")]+=1
-        for item in items:seen[item.get("id")].append(key)
+        for item in items:
+            ident=item.get("id")
+            if isinstance(ident,str) and any(ident.startswith(prefix) for prefix in prefixes):
+                errors.append(key+": held asset ID in public source: "+ident)
+            seen[ident].append(key)
         groups.append({"path":key,"published":bool(record),"visual_qa":record.get("visual_qa") if record else "unpublished",
             "assets":len(items),"textures":len(textures),"unreferenced_textures":unreferenced,
             "missing_names":sum(not a.get("name") for a in items),
