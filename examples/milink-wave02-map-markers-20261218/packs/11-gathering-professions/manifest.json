@@ -1,0 +1,1448 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.gathering-professions",
+  "version": "0.1.0",
+  "description": "Gathering profession markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "d6b2b879e3680aac82788b9e4be30e64040af027b4bc5df4bb54f287cfb6bae8",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stone outcrop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "stone",
+        "outcrop"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coal deposit",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "coal",
+        "deposit"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Copper vein",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "copper",
+        "vein"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tin vein",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "tin",
+        "vein"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Iron vein",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "iron",
+        "vein"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Silver vein",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "silver",
+        "vein"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gold vein",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "gold",
+        "vein"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Quartz crystal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "quartz",
+        "crystal"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ruby crystal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "ruby",
+        "crystal"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Blue crystal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "blue",
+        "crystal"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Green gemstone",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "green",
+        "gemstone"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mystic mineral",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "mystic",
+        "mineral"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Common herb",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "common",
+        "herb"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mint leaves",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "mint",
+        "leaves"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flowering herb",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "flowering",
+        "herb"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Medicinal roots",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "medicinal",
+        "roots"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wild berries",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "wild",
+        "berries"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Red mushroom",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "red",
+        "mushroom"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tan mushroom",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "tan",
+        "mushroom"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Luminous mushroom",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "luminous",
+        "mushroom"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Thorn bush",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "thorn",
+        "bush"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wild grain",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "wild",
+        "grain"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lavender",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "lavender"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rare sprout",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "rare",
+        "sprout"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Oak log",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "oak",
+        "log"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pine log",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "pine",
+        "log"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Birch log",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "birch",
+        "log"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hardwood stump",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "hardwood",
+        "stump"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fallen branch",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "fallen",
+        "branch"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fiber plant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "fiber",
+        "plant"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flax bundle",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "flax",
+        "bundle"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cotton",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "cotton"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Reeds",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "reeds"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bamboo",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "bamboo"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fruit tree",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "fruit",
+        "tree"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sap bucket",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "sap",
+        "bucket"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Freshwater fishing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "freshwater",
+        "fishing"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coastal fishing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "coastal",
+        "fishing"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Deepwater fishing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "deepwater",
+        "fishing"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "River fishing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "river",
+        "fishing"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Shellfish",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "shellfish"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crab",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "crab"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lobster",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "lobster"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Seaweed",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "seaweed"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clay",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "clay"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sand",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "sand"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Honey",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "honey"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.gathering-professions.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Animal tracks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "gathering",
+        "gathering-professions",
+        "preview",
+        "animal",
+        "tracks"
+      ],
+      "subjects": [
+        "milink.gathering"
+      ]
+    }
+  ]
+}

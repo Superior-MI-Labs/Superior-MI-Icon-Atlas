@@ -1,0 +1,1433 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.quests-objectives",
+  "version": "0.1.0",
+  "description": "Quest and objective markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "00cb11e7468bc1fb314093e54c85bdc96abd37cf19b53685d603203c9e2b5e94",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Main story scroll",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "main",
+        "story",
+        "scroll"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Side quest scroll",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "side",
+        "scroll"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Community quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "community"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Daily quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "daily"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Weekly quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "weekly"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Repeatable quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "repeatable"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Exploration quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "exploration"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gathering quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "gathering"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crafting quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "crafting"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Delivery quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "delivery"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Escort quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "escort"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Puzzle quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "puzzle"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Available quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "available"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Accepted quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "accepted"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "In progress",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "progress"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ready to turn in",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "ready",
+        "turn"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Completed quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "completed"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Blocked quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "blocked"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Failed quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "failed"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Optional objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "optional",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "New lead",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "new",
+        "lead"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hidden clue",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "hidden",
+        "clue"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Urgent objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "urgent",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Goal waypoint",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "goal",
+        "waypoint"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Retrieve chest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "retrieve",
+        "chest"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Speak to NPC",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "speak",
+        "npc"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Visit location",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "visit",
+        "location"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Collect item",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "collect",
+        "item"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Explore footprints",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "explore",
+        "footprints"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Inspect object",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "inspect",
+        "object"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Activate switch",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "activate",
+        "switch"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Defend objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "defend",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fantasy encounter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "fantasy",
+        "encounter"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Healing objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "healing",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rescue objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "rescue",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Return objective",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "return",
+        "objective"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cooperative quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "cooperative"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Solo quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "solo"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Group quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "group"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Faction quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "faction"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Discovery quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "discovery"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tutorial quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "tutorial"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Challenge medal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "challenge",
+        "medal"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Achievement",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "achievement"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Timed quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "timed"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mystery quest",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "mystery"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Quest chain",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "chain"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.quests-objectives.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Quest board",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "quest",
+        "quests-objectives",
+        "preview",
+        "board"
+      ],
+      "subjects": [
+        "milink.quest"
+      ]
+    }
+  ]
+}

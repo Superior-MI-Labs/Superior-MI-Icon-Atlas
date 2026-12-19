@@ -1,0 +1,80 @@
+{
+  "schema": "smi-visual-collection/1",
+  "collection_id": "smi.milink.wave02.map",
+  "name": "MiLink Map Markers — Wave 02",
+  "version": "0.1.0",
+  "description": "Original fantasy, community and AR map markers, workshop, discovery and trainer symbols plus reusable backplates and status modifiers. Candidate preview artwork.",
+  "packs": [
+    {
+      "manifest": "packs/07-quests-objectives/manifest.json",
+      "label": "Quest and objective markers",
+      "category": "quest"
+    },
+    {
+      "manifest": "packs/08-navigation-discoveries/manifest.json",
+      "label": "Navigation and discovery markers",
+      "category": "navigation"
+    },
+    {
+      "manifest": "packs/09-settlements-points-of-interest/manifest.json",
+      "label": "Settlement and landmark markers",
+      "category": "landmark"
+    },
+    {
+      "manifest": "packs/10-merchants-shops/manifest.json",
+      "label": "Merchant and shop map markers",
+      "category": "merchant"
+    },
+    {
+      "manifest": "packs/11-gathering-professions/manifest.json",
+      "label": "Gathering profession markers",
+      "category": "gathering"
+    },
+    {
+      "manifest": "packs/12-crafting-professions-workshops/manifest.json",
+      "label": "Crafting workshop markers",
+      "category": "crafting"
+    },
+    {
+      "manifest": "packs/13-dungeons-fantasy-encounters/manifest.json",
+      "label": "Dungeon and fantasy encounter markers",
+      "category": "dungeon"
+    },
+    {
+      "manifest": "packs/14-npcs-companions-social-mysteries/manifest.json",
+      "label": "NPC and social interaction markers",
+      "category": "npc"
+    },
+    {
+      "manifest": "packs/15-events-activities/manifest.json",
+      "label": "Events and activity markers",
+      "category": "event"
+    },
+    {
+      "manifest": "packs/16-transportation-travel/manifest.json",
+      "label": "Transport and travel markers",
+      "category": "transport"
+    },
+    {
+      "manifest": "packs/17-treasure-chests-exploration-lore/manifest.json",
+      "label": "Treasure and lore discovery markers",
+      "category": "treasure"
+    },
+    {
+      "manifest": "packs/18-mieconomy-ar-community-nodes/manifest.json",
+      "label": "MiEconomy and AR community markers",
+      "category": "community-node"
+    },
+    {
+      "manifest": "packs/19-ability-trainers-services/manifest.json",
+      "label": "Ability trainer and service markers",
+      "category": "trainer"
+    },
+    {
+      "manifest": "packs/20-map-modifiers-overlays/manifest.json",
+      "label": "Map marker backplates and modifiers",
+      "category": "map-overlay"
+    }
+  ],
+  "entry_asset": "smi.milink.wave02.quests-objectives.r01c01"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "smi-visual-collection/1",
+  "collection_id": "smi.milink.wave02.coupons",
+  "name": "MiLink Coupon Design Toolkit — Wave 02",
+  "version": "0.1.0",
+  "description": "Original generic coupon components: paper, textures, frames, thematic backgrounds and status overlays. Illustrative only; no offer or affiliation.",
+  "packs": [
+    {
+      "manifest": "packs/01-paper-ticket-shapes/manifest.json",
+      "label": "Coupon paper and ticket shapes",
+      "category": "coupon-paper"
+    },
+    {
+      "manifest": "packs/02-materials-textures/manifest.json",
+      "label": "Coupon materials and textures",
+      "category": "coupon-material"
+    },
+    {
+      "manifest": "packs/03-decorative-coupon-frames/manifest.json",
+      "label": "Decorative coupon frames",
+      "category": "coupon-frame"
+    },
+    {
+      "manifest": "packs/04-themed-coupon-designs/manifest.json",
+      "label": "Themed coupon frames",
+      "category": "coupon-theme"
+    },
+    {
+      "manifest": "packs/05-modern-commercial-designs/manifest.json",
+      "label": "Modern commercial coupon designs",
+      "category": "coupon-background"
+    },
+    {
+      "manifest": "packs/06-coupon-overlays-indicators/manifest.json",
+      "label": "Coupon overlays and indicators",
+      "category": "coupon-overlay"
+    }
+  ],
+  "entry_asset": "smi.milink.wave02.paper-ticket-shapes.r01c01"
+}

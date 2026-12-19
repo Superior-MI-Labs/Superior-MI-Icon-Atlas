@@ -1,0 +1,1427 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.crafting-professions-workshops",
+  "version": "0.1.0",
+  "description": "Crafting workshop markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "6e3c3e4e1a1596b455a10ed4c05fe355f86b31fd0f5d4d0c28b28f4a1365ed71",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Blacksmith",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "blacksmith"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Smelting furnace",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "smelting",
+        "furnace"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Forge fire",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "forge",
+        "fire"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Casting mold",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "casting",
+        "mold"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Metal tongs",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "metal",
+        "tongs"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Polishing wheel",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "polishing",
+        "wheel"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stonemason",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "stonemason"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gemcutter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "gemcutter"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Jewelry bench",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "jewelry",
+        "bench"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Armor crafting",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "armor"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Toolmaking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "toolmaking"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Farrier",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "farrier"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sewing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "sewing"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Loom",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "loom"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Leatherworker",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "leatherworker"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cobbler",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "cobbler"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Carpenter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "carpenter"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Woodcarver",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "woodcarver"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cabinetmaker",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "cabinetmaker"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bowyer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "bowyer"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Basket weaving",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "basket",
+        "weaving"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rope making",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "rope",
+        "making"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dye vat",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "dye",
+        "vat"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Papermaking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "papermaking"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cooking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "cooking"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bakery oven",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "bakery",
+        "oven"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Butcher counter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "butcher",
+        "counter"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Food preserving",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "food",
+        "preserving"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Herbal preparation",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "herbal",
+        "preparation"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Alchemy",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "alchemy"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Distillation",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "distillation"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Apothecary",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "apothecary"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Candlemaking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "candlemaking"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Soapmaking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "soapmaking"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Confectionery",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "confectionery"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fermentation",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "fermentation"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Engineering",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "engineering"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mechanic",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "mechanic"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Electronics bench",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "electronics",
+        "bench"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clockmaker",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "clockmaker"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Glassblower",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "glassblower"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pottery kiln",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "pottery",
+        "kiln"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ceramics",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "ceramics"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Painting",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "painting"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Engraving",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "engraving"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Scribe",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "scribe"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Enchanting",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "enchanting"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.crafting-professions-workshops.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Multi crafting station",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "crafting",
+        "crafting-professions-workshops",
+        "preview",
+        "multi",
+        "station"
+      ],
+      "subjects": [
+        "milink.crafting"
+      ]
+    }
+  ]
+}

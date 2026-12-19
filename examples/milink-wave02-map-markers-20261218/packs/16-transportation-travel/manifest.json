@@ -1,0 +1,1442 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.transportation-travel",
+  "version": "0.1.0",
+  "description": "Transport and travel markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "6b06e1785e5903634c8e298bc46377d5fc6ed0bf5d55bc48735c6e1386678c64",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pedestrian path",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "pedestrian",
+        "path"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bicycle",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "bicycle"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Accessible ramp",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "accessible",
+        "ramp"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Horse travel",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "horse",
+        "travel"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wagon",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "wagon"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Carriage",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "carriage"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crossing",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "crossing"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Footbridge",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "footbridge"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Road tunnel",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "road",
+        "tunnel"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bus stop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "bus",
+        "stop"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Transit station",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "transit",
+        "station"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Train station",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "train",
+        "station"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dock",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "dock"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Boat launch",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "boat",
+        "launch"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sailboat",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "sailboat"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Passenger ship",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "passenger",
+        "ship"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fishing pier",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "fishing",
+        "pier"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Harbor",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "harbor"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ferry",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "ferry"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Canal locks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "canal",
+        "locks"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Seaplane",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "seaplane"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Airship",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "airship"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Balloon",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "balloon"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Airport",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "airport"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Teleport crystal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "teleport",
+        "crystal"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stone portal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "stone",
+        "portal"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Arcane gateway",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "arcane",
+        "gateway"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Magic waypoint",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "magic",
+        "waypoint"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Return portal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "return",
+        "portal"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Transport obelisk",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "obelisk"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mount stable",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "mount",
+        "stable"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Carriage depot",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "carriage",
+        "depot"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flight path",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "flight",
+        "path"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Floating platform",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "floating",
+        "platform"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Subterranean lift",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "subterranean",
+        "lift"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Magic ferry",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "magic",
+        "ferry"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Trailhead",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "trailhead"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Camp",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "camp"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rest area",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "rest",
+        "area"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Parking",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "parking"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bicycle racks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "bicycle",
+        "racks"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Charging point",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "charging",
+        "point"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Map kiosk",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "map",
+        "kiosk"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ticket booth",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "ticket",
+        "booth"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Passenger pickup",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "passenger",
+        "pickup"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Shuttle dropoff",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "shuttle",
+        "dropoff"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Repair depot",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "repair",
+        "depot"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.transportation-travel.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Route transfer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "transport",
+        "transportation-travel",
+        "preview",
+        "route",
+        "transfer"
+      ],
+      "subjects": [
+        "milink.transport"
+      ]
+    }
+  ]
+}

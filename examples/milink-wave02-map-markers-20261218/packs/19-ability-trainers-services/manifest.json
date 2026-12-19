@@ -1,0 +1,1430 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.ability-trainers-services",
+  "version": "0.1.0",
+  "description": "Ability trainer and service markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "a691df9d919fce23c1b709655ae130a2e31612a5d09d9312e0b170b7eb86ee72",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Melee trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "melee"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ranged trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "ranged"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Defense trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "defense"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Martial arts trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "martial",
+        "arts"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Elemental trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "elemental"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Restoration trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "restoration"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Spiritual trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "spiritual"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Enchanting trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "enchanting"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Summoning trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "summoning"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tactical trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "tactical"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Agility trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "agility"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "General ability trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "general",
+        "ability"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Blacksmith trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "blacksmith"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mining trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "mining"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Herbalist trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "herbalist"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fishing trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "fishing"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Logging trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "logging"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cooking trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "cooking"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tailoring trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "tailoring"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Alchemy trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "alchemy"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Engineering trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "engineering"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Survival trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "survival"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Trading trainer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "trading"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Advanced skill master",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "advanced",
+        "skill",
+        "master"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Inn",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "inn"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Healer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "healer"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Storage",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "storage"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bank",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "bank"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Repair",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "repair"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mailbox",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "mailbox"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Courier",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "courier"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stable",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "stable"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crafting station",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "crafting",
+        "station"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Respec service",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "respec",
+        "service"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ability research",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "ability",
+        "research"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Information desk",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "information",
+        "desk"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ability available",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "ability",
+        "available"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Skill unlocked",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "skill",
+        "unlocked"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Upgrade available",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "upgrade",
+        "available"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Advanced training",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "advanced",
+        "training"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Practice area",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "practice",
+        "area"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sparring arena",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "sparring",
+        "arena"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tutorial center",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "tutorial",
+        "center"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Certification",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "certification"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Achievement mentor",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "achievement",
+        "mentor"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Training appointment",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "training",
+        "appointment"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Prerequisite unmet",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "prerequisite",
+        "unmet"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.ability-trainers-services.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Skill completed",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "trainer",
+        "ability-trainers-services",
+        "preview",
+        "skill",
+        "completed"
+      ],
+      "subjects": [
+        "milink.trainer"
+      ]
+    }
+  ]
+}

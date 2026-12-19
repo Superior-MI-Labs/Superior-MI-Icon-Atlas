@@ -1,0 +1,1403 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.settlements-points-of-interest",
+  "version": "0.1.0",
+  "description": "Settlement and landmark markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "faf32392df8e74ddac768b39edcde662ea83840d6941dbb5fec6c525ce5961f3",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hamlet",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "hamlet"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Village",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "village"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Town hall",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "town",
+        "hall"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "City",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "city"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Capital",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "capital"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fortified town",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "fortified",
+        "town"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Outpost",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "outpost"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Frontier cabin",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "frontier",
+        "cabin"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coastal village",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "coastal",
+        "village"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mountain settlement",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "mountain",
+        "settlement"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Desert settlement",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "desert",
+        "settlement"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Forest village",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "forest",
+        "village"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Windmill",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "windmill"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Watermill",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "watermill"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clocktower",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "clocktower"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lighthouse",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "lighthouse"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Abbey",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "abbey"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Temple",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "temple"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Castle",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "castle"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Watchtower",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "watchtower"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gatehouse",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "gatehouse"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Farmstead",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "farmstead"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Barn",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "barn"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stone bridge",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "stone",
+        "bridge"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ancient tree",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "ancient",
+        "tree"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stone arch",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "stone",
+        "arch"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Obelisk",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "obelisk"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fountain",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "fountain"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Classical statue",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "classical",
+        "statue"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Standing stones",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "standing",
+        "stones"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cliff overlook",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "cliff",
+        "overlook"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Waterfall",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "waterfall"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hot spring",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "hot",
+        "spring"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Volcanic peak",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "volcanic",
+        "peak"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Island",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "island"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crystal formation",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "crystal",
+        "formation"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Market square",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "market",
+        "square"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Central plaza",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "central",
+        "plaza"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Town park",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "town",
+        "park"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Playground",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "playground"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Public garden",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "public",
+        "garden"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Library",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "library"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Museum",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "museum"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Schoolhouse",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "schoolhouse"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Meeting hall",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "meeting",
+        "hall"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Amphitheater",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "amphitheater"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.settlements-points-of-interest.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sanctuary",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "landmark",
+        "settlements-points-of-interest",
+        "preview",
+        "sanctuary"
+      ],
+      "subjects": [
+        "milink.landmark"
+      ]
+    }
+  ]
+}
