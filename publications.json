@@ -318,6 +318,22 @@
       "published": "2026-11-28",
       "approval": "Contributor authorized preview publication; automated metadata and integrity checks; artistic and host review pending.",
       "rights": "Contributor explicitly confirmed ownership/control and authorized CC0-1.0 publication."
+    },
+    {
+      "path": "examples/milink-wave02-coupons-20261218",
+      "published": "2026-12-18",
+      "approval": "Operator explicitly requested publication of Wave 02 unbranded candidate artwork; measured cell isolation, manifest/pixel QA and authored acceptance passed. Artistic/semantic sign-off remains pending.",
+      "rights": "Operator-directed public evaluation-only preview of original generated generic artwork. No third-party trademark permission or CC0 dedication implied.",
+      "expected_assets": 288,
+      "visual_qa": "pending"
+    },
+    {
+      "path": "examples/milink-wave02-map-markers-20261218",
+      "published": "2026-12-18",
+      "approval": "Operator explicitly requested publication of Wave 02 unbranded candidate artwork; measured cell isolation, manifest/pixel QA and authored acceptance passed. Artistic/semantic sign-off remains pending.",
+      "rights": "Operator-directed public evaluation-only preview of original generated generic artwork. No third-party trademark permission or CC0 dedication implied.",
+      "expected_assets": 670,
+      "visual_qa": "pending"
     }
   ]
 }

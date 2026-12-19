@@ -1,0 +1,1475 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.paper-ticket-shapes",
+  "version": "0.1.0",
+  "description": "Coupon paper and ticket shapes; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "6f197d72cd2031d7f69720d5b99d62733f5ff4be962e32730abe6fec2d7e7d06",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Plain rectangular paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "plain",
+        "rectangular",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rounded paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "rounded",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Scalloped paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "scalloped",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Side-notched ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "side-notched",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fine perforated ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "fine",
+        "perforated",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coarse perforated ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "coarse",
+        "perforated",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rounded admission stub",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "rounded",
+        "admission",
+        "stub"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Double stub",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "double",
+        "stub"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clipped-corner ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "clipped-corner",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Beveled voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "beveled",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Serrated border",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "serrated",
+        "border"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Inset corner voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "inset",
+        "corner",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Narrow receipt",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "narrow",
+        "receipt"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wide receipt",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "wide",
+        "receipt"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tall receipt",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "tall",
+        "receipt"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Torn left edge",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "torn",
+        "left",
+        "edge"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Torn right edge",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "torn",
+        "right",
+        "edge"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Torn bottom edge",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "torn",
+        "bottom",
+        "edge"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Aged rough paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "aged",
+        "rough",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Alternating notch ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "alternating",
+        "notch",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Asymmetric torn ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "asymmetric",
+        "torn",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Deckled parchment",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "deckled",
+        "parchment"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wavy scroll",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "wavy",
+        "scroll"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Curled corner",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "curled",
+        "corner"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fold top right",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "fold",
+        "top",
+        "right"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fold lower right",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "fold",
+        "lower",
+        "right"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fold top left",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "fold",
+        "top",
+        "left"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fold lower left",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "fold",
+        "lower",
+        "left"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Center crease",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "center",
+        "crease"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Triple fold",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "triple",
+        "fold"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Folded flap",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "folded",
+        "flap"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stacked paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "stacked",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Layered ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "layered",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Envelope voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "envelope",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rolled paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "rolled",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tabbed paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "tabbed",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ivory paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "ivory",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Kraft paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "kraft",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mint paper",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "mint",
+        "paper"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pink stub",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "pink",
+        "stub"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Blue stub",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "blue",
+        "stub"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Green scalloped voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "green",
+        "scalloped",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Yellow voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "yellow",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lavender voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "lavender",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cream voucher",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "cream",
+        "voucher"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dark cardstock",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "dark",
+        "cardstock"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gray ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "gray",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.paper-ticket-shapes.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Peach ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-paper",
+        "paper-ticket-shapes",
+        "preview",
+        "peach",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-paper"
+      ]
+    }
+  ]
+}

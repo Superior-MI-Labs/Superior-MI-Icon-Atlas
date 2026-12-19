@@ -1,0 +1,1447 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.npcs-companions-social-mysteries",
+  "version": "0.1.0",
+  "description": "NPC and social interaction markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "5f3b77e20690323a4e8677c860df0b7c78a45c46a849c465a0aa56011ebbd5e4",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Travel guide",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "travel",
+        "guide"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Quest giver",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "quest",
+        "giver"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Information host",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "information",
+        "host"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lorekeeper",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "lorekeeper"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Village elder",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "village",
+        "elder"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Messenger",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "messenger"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wandering trader",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "wandering",
+        "trader"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Craftsman",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "craftsman"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Caretaker",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "caretaker"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Librarian",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "librarian"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Storyteller",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "storyteller"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Historian",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "historian"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Guild emblem",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "guild",
+        "emblem"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Guild organizer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "guild",
+        "organizer"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Party leader",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "party",
+        "leader"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Teammate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "teammate"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Friendly player",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "friendly",
+        "player"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cooperative group",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "cooperative",
+        "group"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Looking for group",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "looking",
+        "for",
+        "group"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Meeting spot",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "meeting",
+        "spot"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Public gathering",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "public",
+        "gathering"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Notice board",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "notice",
+        "board"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Conversation",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "conversation"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mentor connection",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "mentor",
+        "connection"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unknown wanderer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "unknown",
+        "wanderer"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Shadowed stranger",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "shadowed",
+        "stranger"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hidden quest giver",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "hidden",
+        "quest",
+        "giver"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Masked traveler",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "masked",
+        "traveler"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Enigmatic sage",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "enigmatic",
+        "sage"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Glowing entity",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "glowing",
+        "entity"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lost spirit",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "lost",
+        "spirit"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unknown merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "unknown",
+        "merchant"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Disguised traveler",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "disguised",
+        "traveler"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unidentified silhouette",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "unidentified",
+        "silhouette"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unknown creature",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "unknown",
+        "creature"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Elusive visitor",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "elusive",
+        "visitor"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dialogue",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "dialogue"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Group dialogue",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "group",
+        "dialogue"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mystery dialogue",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "mystery",
+        "dialogue"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Greeting",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "greeting"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Handshake",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "handshake"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Help request",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "help",
+        "request"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Trade request",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "trade",
+        "request"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Follow companion",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "follow",
+        "companion"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Escort destination",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "escort",
+        "destination"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "NPC available",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "available"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "NPC away",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "away"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.npcs-companions-social-mysteries.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Relationship heart",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "npc",
+        "npcs-companions-social-mysteries",
+        "preview",
+        "relationship",
+        "heart"
+      ],
+      "subjects": [
+        "milink.npc"
+      ]
+    }
+  ]
+}

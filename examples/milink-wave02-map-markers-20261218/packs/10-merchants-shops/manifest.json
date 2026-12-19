@@ -1,0 +1,1436 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.merchants-shops",
+  "version": "0.1.0",
+  "description": "Merchant and shop map markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "9a26984e8190759fbcd54df87ba993d97167e702481cfa6c76495f03943d9f8a",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "General store",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "general",
+        "store"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Grocery",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "grocery"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clothing shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "clothing",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Footwear",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "footwear"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Headwear",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "headwear"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Textile shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "textile",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Accessories",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "accessories"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Home goods",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "home",
+        "goods"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Electronics",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "electronics"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bookshop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "bookshop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pet supply",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "pet",
+        "supply"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gift shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "gift",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bakery",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "bakery"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Butcher",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "butcher"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Produce",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "produce"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fishmonger",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "fishmonger"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cafe",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "cafe"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tea merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "tea"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Restaurant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "restaurant"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tavern",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "tavern"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Inn",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "inn"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sweets shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "sweets",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Food stall",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "food",
+        "stall"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Farmers market",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "farmers",
+        "market"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Armor merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "armor"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Fantasy weapon merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "fantasy",
+        "weapon"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Jewelry",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "jewelry"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Potion seller",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "potion",
+        "seller"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Scroll merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "scroll"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tool merchant",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "tool"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Magic supplies",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "magic",
+        "supplies"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crafting materials",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "crafting",
+        "materials"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dye shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "dye",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mount stable",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "mount",
+        "stable"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Tailor",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "tailor"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Artifact dealer",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "artifact",
+        "dealer"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bank",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "bank"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Auction",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "auction"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Trade exchange",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "trade",
+        "exchange"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pawn shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "pawn",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Repair shop",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "repair",
+        "shop"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Rental",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "rental"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Delivery cart",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "delivery",
+        "cart"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Postal service",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "postal",
+        "service"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Package pickup",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "package",
+        "pickup"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coupon redemption",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "coupon",
+        "redemption"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Loyalty reward",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "loyalty",
+        "reward"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.merchants-shops.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Information desk",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "merchant",
+        "merchants-shops",
+        "preview",
+        "information",
+        "desk"
+      ],
+      "subjects": [
+        "milink.merchant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1453 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.dungeons-fantasy-encounters",
+  "version": "0.1.0",
+  "description": "Dungeon and fantasy encounter markers; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "08ab80e70fa5f3f2e9c394b10f8d9b5c0cb43e4cf1be735ac94b81bef6732e29",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stone dungeon entrance",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "stone",
+        "entrance"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wooden dungeon gate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "wooden",
+        "gate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Portcullis",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "portcullis"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crypt entrance",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "crypt",
+        "entrance"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Mine entrance",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "mine",
+        "entrance"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ruin doorway",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "ruin",
+        "doorway"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flooded cave",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "flooded",
+        "cave"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ice cave",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "ice",
+        "cave"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lava cave",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "lava",
+        "cave"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Overgrown temple",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "overgrown",
+        "temple"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Crystal cavern",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "crystal",
+        "cavern"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sewer entrance",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "sewer",
+        "entrance"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lone creature",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "lone",
+        "creature"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Creature pair",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "creature",
+        "pair"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Creature tracks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "creature",
+        "tracks"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Elite encounter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "elite",
+        "encounter"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Boss gate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "boss",
+        "gate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Raid gate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "raid",
+        "gate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Arena",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "arena"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Wandering tracks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "wandering",
+        "tracks"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Spirit flame",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "spirit",
+        "flame"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Elemental encounter",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "elemental",
+        "encounter"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Giant tracks",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "giant",
+        "tracks"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flying creature",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "flying",
+        "creature"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Locked gate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "locked",
+        "gate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dungeon key",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "key"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pressure plate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "pressure",
+        "plate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Lever switch",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "lever",
+        "switch"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sealed stone door",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "sealed",
+        "stone",
+        "door"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Puzzle mechanism",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "puzzle",
+        "mechanism"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Checkpoint crystal",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "checkpoint",
+        "crystal"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Treasure vault",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "treasure",
+        "vault"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Secret alcove",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "secret",
+        "alcove"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Exit gate",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "exit",
+        "gate"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Safe campfire",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "safe",
+        "campfire"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Adventurer memorial",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "adventurer",
+        "memorial"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dungeon discovered",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "discovered"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unknown dungeon",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "unknown"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dungeon active",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "active"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Dungeon completed",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "completed"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Boss active",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "boss",
+        "active"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Boss defeated",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "boss",
+        "defeated"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Raid available",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "raid",
+        "available"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Raid locked",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "raid",
+        "locked"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Raid completed",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "raid",
+        "completed"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Group ready",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "group",
+        "ready"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Group beacon",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "group",
+        "beacon"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.dungeons-fantasy-encounters.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Encounter alert",
+      "description": "Original map marker candidate; gameplay, real-world location, earning and access rules are defined by the host, not the icon.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "dungeon",
+        "dungeons-fantasy-encounters",
+        "preview",
+        "encounter",
+        "alert"
+      ],
+      "subjects": [
+        "milink.dungeon"
+      ]
+    }
+  ]
+}

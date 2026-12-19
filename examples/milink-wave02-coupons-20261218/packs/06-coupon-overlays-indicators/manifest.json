@@ -1,0 +1,1446 @@
+{
+  "schema": "smi-visual-pack/1",
+  "pack_id": "smi.milink.wave02.coupon-overlays-indicators",
+  "version": "0.1.0",
+  "description": "Coupon overlays and indicators; evaluation-only preview.",
+  "license": "PROTOTYPE-EVALUATION-ONLY",
+  "textures": {
+    "atlas": {
+      "path": "textures/atlas.webp",
+      "width_px": 2304,
+      "height_px": 768,
+      "sha256": "0674fe460c76b4551c970dc4cd017d6c3007e138d79473d99808d388ee3028dc",
+      "alpha": "straight",
+      "color_space": "srgb"
+    }
+  },
+  "assets": [
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Standard tier chevron",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "standard",
+        "tier",
+        "chevron"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Enhanced tier chevrons",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "enhanced",
+        "tier",
+        "chevrons"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Complimentary gift",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "complimentary",
+        "gift"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Shopping basket sparkle",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "shopping",
+        "basket",
+        "sparkle"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ticket pair",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "ticket",
+        "pair"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Store bag star",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "store",
+        "bag",
+        "star"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coin stack down arrow",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "coin",
+        "stack",
+        "down",
+        "arrow"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Loyalty punch card",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "loyalty",
+        "punch",
+        "card"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Reward medal",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "reward",
+        "medal"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Prize ribbon",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "prize",
+        "ribbon"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Parcel bundle",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "parcel",
+        "bundle"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r01c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        0,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Surprise gift",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "surprise",
+        "gift"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Bronze star",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "bronze",
+        "star"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Silver star",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "silver",
+        "star"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Gold star",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "gold",
+        "star"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Diamond gem",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "diamond",
+        "gem"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Laurel wreath",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "laurel",
+        "wreath"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Heart token",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "heart",
+        "token"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Ribbon bow",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "ribbon",
+        "bow"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Flower rosette",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "flower",
+        "rosette"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Medallion",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "medallion"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Sparkles",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "sparkles"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Coin return arrow",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "coin",
+        "return",
+        "arrow"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r02c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        192,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Stamp",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "stamp"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Individual",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "individual"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pair",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "pair"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Family",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "family"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Graduate",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "graduate"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Senior",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "senior"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Community group",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "community",
+        "group"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Member card",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "member",
+        "card"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Calendar",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "calendar"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Clock",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "clock"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Location",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "location"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Online",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "online"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r03c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        384,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Accessibility",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "accessibility"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c01",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Confirmed",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "confirmed"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c02",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Locked",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "locked"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c03",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Unlocked",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "unlocked"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c04",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Hourglass",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "hourglass"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c05",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Countdown",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "countdown"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c06",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Warning",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "warning"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c07",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1152,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Cancelled ticket",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "cancelled",
+        "ticket"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c08",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1344,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Redeemed seal",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "redeemed",
+        "seal"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c09",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1536,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Refresh",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "refresh"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c10",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1728,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Expired clock",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "expired",
+        "clock"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c11",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        1920,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Pause",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "pause"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    },
+    {
+      "id": "smi.milink.wave02.coupon-overlays-indicators.r04c12",
+      "kind": "region",
+      "texture": "atlas",
+      "rect_px": [
+        2112,
+        576,
+        192,
+        192
+      ],
+      "logical_size_px": [
+        192,
+        192
+      ],
+      "name": "Confirmation shield",
+      "description": "Original generic coupon design candidate. Illustrative artwork, not a live offer or merchant endorsement.",
+      "style": "milink-pixel-art",
+      "tags": [
+        "milink",
+        "wave02",
+        "coupon-overlay",
+        "coupon-overlays-indicators",
+        "preview",
+        "confirmation",
+        "shield"
+      ],
+      "subjects": [
+        "milink.coupon-overlay"
+      ]
+    }
+  ]
+}
