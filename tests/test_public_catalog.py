@@ -111,13 +111,23 @@ class PublicCatalogTests(unittest.TestCase):
             for field in ('domain','style','subject','review','status','license','animated'):
                 self.assertIn('id="'+field+'"',(site/'index.html').read_text())
             self.assertEqual(check(site/'demo/fantasy-rpg-hud-wave1.zip'),[])
-            # Existing commercial-ready packs remain CC0; Sky is a deliberately
-            # restricted prototype, not an implicit CC0 license grant.
+            # Existing commercial-ready packs remain CC0. Explicitly named
+            # preview collections are evaluation-only, not implicit CC0 grants.
             licensed=[a for a in public['assets'] if not a.get('legacy')]
             self.assertTrue(all(a.get('license') not in ('','UNKNOWN','UNSPECIFIED') for a in licensed))
-            self.assertEqual({a['license'] for a in licensed if a['pack']=='sky-prototype'},
-                             {'PROTOTYPE-EVALUATION-ONLY'})
-            self.assertTrue(all(a['license']=='CC0-1.0' for a in licensed if a['pack']!='sky-prototype'))
+            evaluation_packs={'sky-prototype','milink-wave02-coupons-20261218',
+                              'milink-wave02-map-markers-20261218'}
+            for preview in evaluation_packs:
+                with self.subTest(preview=preview):
+                    self.assertEqual({a['license'] for a in licensed if a['pack']==preview},
+                                     {'PROTOTYPE-EVALUATION-ONLY'})
+            self.assertTrue(all(a['license']=='CC0-1.0' for a in licensed if a['pack'] not in evaluation_packs))
+            for pack,count in (('milink-wave02-coupons-20261218',288),
+                               ('milink-wave02-map-markers-20261218',670)):
+                entries=[a for a in licensed if a['pack']==pack]
+                self.assertEqual(len(entries),count)
+            self.assertNotIn('smi.milink.wave02.settlements-points-of-interest.r04c12',by_asset)
+            self.assertNotIn('smi.milink.wave02.mieconomy-ar-community-nodes.r03c02',by_asset)
             self.assertEqual(sum(a.get('legacy',False) for a in public['assets']),2073)
             home=(site/'index.html').read_text().lower()
             self.assertNotIn('browse the 2,073-icon library',home)
