@@ -16,3 +16,7 @@ Collection iteration: `bash RUN-ALL.sh --collection SLUG` runs the registered su
 **Pixel-art RPG icon tasks:** Read [the dedicated raster icon standard](docs/ai/icons/GAME-PIXEL-ART.md) in addition to the general icon/GUI recipes. Preserve painted pixel-art source; do not turn item creation into vector glyph generation. Do not publish a concept-board extraction without explicit art review and full visual/ZIP QA.
 
 **Universal content architecture:** Read [the roadmap and contract](docs/ai/UNIVERSAL-CONTENT.md) before changing concept, ruleset, relationship or spatial data. Optional authored concept defaults never authorize gameplay or replace host state. Preserve legacy asset IDs and distinguish proposed from implemented features.
+
+## Shared coding practice
+
+For coding and documentation maintenance, use the [Superior MI agent-assisted engineering standard](https://github.com/Superior-MI-Labs/.github/blob/main/docs/architecture/AGENT-CODING.md). Keep this repository's existing owner, verification and release gates; use focused context, reproducible acceptance evidence and exact-revision review.
